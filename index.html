@@ -1,7 +1,547 @@
 <!DOCTYPE html>
 <html lang="bn">
-<body style="background:#8a1222; color:#ffe3a3; text-align:center; padding-top:80px; font-family:sans-serif;">
-  <h1>🎄 লিঙ্ক সফলভাবে চালু হয়েছে! 🎄</h1>
-  <p>এখন এখানে তোমার আসল বড়দিনের কার্ড বসানো যাবে।</p>
-</body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>শুভ বড়দিন ২০২৬ 🎄</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top, #183b2d 0%, #0d1f18 45%, #19070b 100%);
+      color: #fff8eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 44px 16px 28px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ওপরের টুনি লাইট */
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 6px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .lights::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 224, 150, 0.35);
+    }
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: 6px;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd84d; box-shadow: 0 0 12px #ffd84d; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 12px #4dff88; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #5cd6ff; box-shadow: 0 0 12px #5cd6ff; animation-delay: 1.2s; }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    canvas#fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* সাউন্ড বাটন */
+    .sound-btn {
+      position: fixed;
+      top: 28px;
+      right: 14px;
+      z-index: 20;
+      background: rgba(20, 10, 12, 0.78);
+      border: 1.5px solid #f0c975;
+      color: #ffe7a8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(146, 16, 33, 0.96) 0%, rgba(92, 9, 21, 0.97) 58%, rgba(56, 6, 14, 0.98) 100%);
+      border: 2px solid #e9c26b;
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(255, 215, 115, 0.14);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.65s ease;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(240, 201, 117, 0.35);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden { display: none !important; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(240, 201, 117, 0.16);
+      border: 1px solid #f0c975;
+      color: #ffe7a8;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .gift-icon {
+      font-size: 74px;
+      margin: 6px 0 12px;
+      display: inline-block;
+      animation: floatBounce 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.4));
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    h1 {
+      font-family: 'Tiro Bangla', serif;
+      font-size: 28px;
+      color: #ffe49c;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+
+    .cover-recipient {
+      display: inline-block;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(255, 215, 115, 0.24), rgba(255, 255, 255, 0.08));
+      border: 1px solid rgba(255, 224, 150, 0.55);
+      border-radius: 14px;
+      padding: 8px 20px;
+      margin: 8px 0 14px;
+    }
+
+    .sub-text {
+      font-size: 15px;
+      color: #fcebd1;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    /* ক্রিসমাস ট্রি SVG */
+    .tree-wrap {
+      margin: 2px auto 8px;
+      width: 120px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      position: relative;
+    }
+    .tree-wrap:active { transform: scale(1.08); }
+    .tree-hint {
+      font-size: 12px;
+      color: #f5d896;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .wish-box {
+      background: rgba(20, 4, 8, 0.34);
+      border: 1px solid rgba(240, 201, 117, 0.35);
+      border-radius: 16px;
+      padding: 16px 15px;
+      margin: 12px 0 16px;
+    }
+    .wish-text {
+      font-size: 16px;
+      line-height: 1.82;
+      color: #fff6e5;
+      text-align: center;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .cd-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(240, 201, 117, 0.42);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+    .cd-num { font-size: 19px; font-weight: 700; color: #ffe49c; }
+    .cd-lbl { font-size: 11px; color: #ecd7b5; }
+
+    .from-box {
+      font-size: 16px;
+      color: #ffe094;
+      border-top: 1px dashed rgba(240, 201, 117, 0.5);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fce08b 0%, #e0a83a 100%);
+      color: #2b1200;
+      box-shadow: 0 6px 20px rgba(224, 168, 58, 0.4);
+    }
+    .btn-wa {
+      background: #25D366;
+      color: #052611;
+      margin-top: 10px;
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid #e9c26b;
+      color: #ffe7a8;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    .btn-preview {
+      background: rgba(255, 224, 150, 0.14);
+      border: 1px solid rgba(255, 224, 150, 0.55);
+      color: #fff2cc;
+      margin-top: 10px;
+      font-size: 14.5px;
+    }
+
+    /* লিঙ্ক মেকার প্যানেল */
+    .maker {
+      margin-top: 16px;
+      background: rgba(12, 5, 7, 0.55);
+      border: 1px solid rgba(240, 201, 117, 0.45);
+      border-radius: 16px;
+      padding: 15px 14px;
+      text-align: left;
+    }
+    .maker-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffe49c;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      background: rgba(255, 228, 156, 0.15);
+      border: 1px solid rgba(255, 228, 156, 0.45);
+      color: #fff3d1;
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip:active { background: #e0a83a; color: #2b1200; }
+
+    .maker label {
+      display: block;
+      font-size: 13px;
+      color: #f7dfa3;
+      margin: 9px 0 4px;
+      font-weight: 600;
+    }
+    .maker input, .maker select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(240, 201, 117, 0.6);
+      background: #fffdf7;
+      color: #1a1a1a;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .status {
+      font-size: 13px;
+      color: #96ffb6;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ওপরের আলোর মালা -->
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <button id="soundToggle" class="sound-btn" onclick="toggleMusic()">🔊 গান চলছে</button>
+
+  <div class="wrap">
+    <!-- প্রচ্ছদ (Cover) -->
+    <div id="coverCard" class="card">
+      <div class="badge">✨ ২৫শে ডিসেম্বর ২০২৬ ✨</div>
+      <div class="gift-icon">🎁</div>
+      <h1 id="coverHeading">বড়দিনের বিশেষ উপহার</h1>
+      <div id="coverName" class="cover-recipient">প্রিয়জন</div>
+      <p class="sub-text">
+        আপনার জন্য একটি বিশেষ শুভেচ্ছা ও বড়দিনের সুর অপেক্ষা করছে।<br>
+        নিচের বাটনে ট্যাপ করে কার্ডটি খুলুন।
+      </p>
+      <button class="btn btn-gold" onclick="openCard()">🎄 কার্ডটি খুলুন ও গান শুনুন 🎶</button>
+    </div>
+
+    <!-- মূল কার্ড (Inside) -->
+    <div id="mainCard" class="card hidden">
+      <div class="badge">❄️ মেরি ক্রিসমাস ২০২৬ ❄️</div>
+
+      <!-- ইন্টারেক্টিভ ক্রিসমাস ট্রি -->
+      <div class="tree-wrap" onclick="celebrateTree()" title="আলো জ্বালাতে ট্যাপ করুন">
+        <svg viewBox="0 0 120 135" width="115" height="128">
+          <polygon points="60,4 65,17 79,17 68,25 72,38 60,30 48,38 52,25 41,17 55,17" fill="#ffd84d" />
+          <polygon points="60,26 28,62 92,62" fill="#1b6b3a" />
+          <polygon points="60,48 20,88 100,88" fill="#15572f" />
+          <polygon points="60,72 12,114 108,114" fill="#0f4725" />
+          <rect x="50" y="114" width="20" height="18" rx="3" fill="#6b3e1b" />
+          <circle cx="52" cy="52" r="4.2" fill="#ff4d4d" />
+          <circle cx="70" cy="56" r="4.2" fill="#ffd84d" />
+          <circle cx="44" cy="76" r="4.5" fill="#5cd6ff" />
+          <circle cx="62" cy="72" r="4.5" fill="#ff4d4d" />
+          <circle cx="78" cy="80" r="4.5" fill="#ffd84d" />
+          <circle cx="34" cy="102" r="4.8" fill="#ffd84d" />
+          <circle cx="56" cy="98" r="4.8" fill="#ff4d4d" />
+          <circle cx="74" cy="104" r="4.8" fill="#5cd6ff" />
+          <circle cx="88" cy="100" r="4.8" fill="#ff944d" />
+        </svg>
+      </div>
+      <div class="tree-hint">✨ ক্রিসমাস ট্রিতে ট্যাপ করে তারার ঝিলিক দেখুন ✨</div>
+
+      <h1 id="wishTitle">শুভ বড়দিন!</h1>
+
+      <div class="wish-box">
+        <p id="wishBody" class="wish-text"></p>
+      </div>
+
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="d">0</div><div class="cd-lbl">দিন</div></div>
+        <div class="cd-box"><div class="cd-num" id="h">0</div><div class="cd-lbl">ঘণ্টা</div></div>
+        <div class="cd-box"><div class="cd-num" id="m">0</div><div class="cd-lbl">মিনিট</div></div>
+        <div class="cd-box"><div class="cd-num" id="s">0</div><div class="cd-lbl">সেকেন্ড</div></div>
+      </div>
+
+      <div class="from-box" id="fromLine"></div>
+
+      <button class="btn btn-outline" onclick="toggleMaker()">🎁 অন্য কারও নামে কার্ড বানান</button>
+
+      <!-- লিঙ্ক তৈরির সহজ প্যানেল -->
+      <div id="makerBox" class="maker hidden">
+        <div class="maker-title">এখান থেকে সবার জন্য আলাদা লিঙ্ক বানান</div>
+
+        <label>এক ট্যাপে বড়দের সম্পর্ক বেছে নিন (অথবা নিচে নাম লিখুন):</label>
+        <div class="chips">
+          <button type="button" class="chip" onclick="quickPick('বড় মামা','elder')">বড় মামা</button>
+          <button type="button" class="chip" onclick="quickPick('মামা','elder')">মামা</button>
+          <button type="button" class="chip" onclick="quickPick('কাকু','elder')">কাকু</button>
+          <button type="button" class="chip" onclick="quickPick('জেঠু','elder')">জেঠু</button>
+          <button type="button" class="chip" onclick="quickPick('পিসি','elder')">পিসি</button>
+          <button type="button" class="chip" onclick="quickPick('পিসেমশাই','elder')">পিসেমশাই</button>
+          <button type="button" class="chip" onclick="quickPick('দাদাবাবু','dadababu')">দাদাবাবু</button>
+          <button type="button" class="chip" onclick="quickPick('দাদা','dada')">দাদা</button>
+          <button type="button" class="chip" onclick="quickPick('দিদি','dada')">দিদি</button>
+        </div>
+
+        <label for="inName">যাকে পাঠাবেন তার নাম বা ডাকনাম:</label>
+        <input id="inName" type="text" placeholder="যেমন: বড় মামা, ছোট কাকু, বা বন্ধুর নাম" />
+
+        <label for="inRel">সম্পর্ক ও লেখার ধরন:</label>
+        <select id="inRel">
+          <option value="elder">গুরুজন (মামা, কাকু, জেঠু, পিসি, মা-বাবা - প্রণাম)</option>
+          <option value="dadababu">দাদাবাবু / শ্রদ্ধেয় বড়জন (আপনি)</option>
+          <option value="dada">দাদা / দিদি (তুমি)</option>
+          <option value="friend">বন্ধু (তুমি)</option>
+          <option value="closefriend">কাছের বন্ধু (তুই)</option>
+          <option value="kid">ছোট ভাই-বোন (আদর ও চকলেট)</option>
+        </select>
+
+        <label for="inFrom">আপনার নাম:</label>
+        <input id="inFrom" type="text" value="বিজয়" />
+
+        <button class="btn btn-wa" onclick="shareWA()">📲 সরাসরি WhatsApp-এ পাঠান</button>
+        <button class="btn btn-gold" style="margin-top:10px;" onclick="copyMessage()">📋 মেসেজ ও লিঙ্ক কপি করুন</button>
+        <button class="btn btn-preview" onclick="previewCard()">👁️ এই কার্ডটি কেমন হলো দেখুন</button>
+        <div id="statusMsg" class="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ৬টি সম্পর্কের শুভেচ্ছা বার্তা
+    const WISHES = {
+      elder: {
+        title: (n) => `শুভ বড়দিন, শ্রদ্ধেয় ${n}!`,
+        body: 'বড়দিনের এই পবিত্র ও আনন্দময় দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন জুড়ে থাকুক অনাবিল শান্তি, সুস্বাস্থ্য আর অজস্র হাসির মুহূর্ত। ঈশ্বরের কাছে প্রার্থনা করি, আপনি যেন সর্বদা সুস্থ ও ভালো থাকেন এবং আপনার আশীর্বাদ যেন সবসময় আমার মাথার ওপর থাকে।',
+        sign: (f) => `প্রণামান্তে: <strong>${f}</strong>`,
+        waText: (n, url) => `🎄 শুভ বড়দিন ${n}! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড বানিয়েছি। নিচের নীল লিঙ্কে ট্যাপ করে দেখুন:\n${url}`
+      },
+      dadababu: {
+        title: (n) => `শুভ বড়দিন, শ্রদ্ধেয় ${n}!`,
+        body: 'বড়দিনের এই সুন্দর দিনে রইল আমার আন্তরিক শ্রদ্ধা ও উষ্ণ শুভেচ্ছা। শীতের উৎসবের আলোয় আপনার জীবন ভরে উঠুক সুখ, শান্তি আর সাফল্যে। পরিবার-পরিজন নিয়ে সর্বদা সুস্থ থাকুন, আনন্দে কাটুক বড়দিনের প্রতিটি মুহূর্ত।',
+        sign: (f) => `শুভেচ্ছান্তে: <strong>${f}</strong>`,
+        waText: (n, url) => `🎄 শুভ বড়দিন ${n}! আপনার জন্য বড়দিনের একটি বিশেষ কার্ড পাঠালাম। নিচের লিঙ্কে ট্যাপ করে দেখুন:\n${url}`
+      },
+      dada: {
+        title: (n) => `শুভ বড়দিন, প্রিয় ${n}!`,
+        body: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। জীবনের সমস্ত ক্লান্তি আর দুশ্চিন্তা মুছে গিয়ে নতুন আনন্দ, সাফল্য আর সুস্বাস্থ্যে কাটুক সামনের দিনগুলো। সবসময় এভাবেই পাশে থেকো আর ভালো থেকো—তোমার জন্য রইল বুকভরা ভালোবাসা ও বড়দিনের আন্তরিক শুভেচ্ছা!',
+        sign: (f) => `স্নেহের: <strong>${f}</strong>`,
+        waText: (n, url) => `🎄 শুভ বড়দিন ${n}! তোমার জন্য বড়দিনের একটা বিশেষ কার্ড বানিয়েছি, নিচের লিঙ্কে ট্যাপ করে দেখো:\n${url}`
+      },
+      friend: {
+        title: (n) => `মেরি ক্রিসমাস, ${n}! 🎄`,
+        body: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোর রোশনাইয়ে জমে উঠুক উৎসবের দিনটা! পুরনো সব মনখারাপ ভুলে নতুন উদ্যমে হাসি-আড্ডায় ভরে উঠুক জীবন। সবসময় পাশে থাকার জন্য ধন্যবাদ—খুব ভালো থাকো, দারুণ আনন্দে কাটাও শুভ বড়দিন!',
+        sign: (f) => `তোমার বন্ধু: <strong>${f}</strong>`,
+        waText: (n, url) => `🎄 মেরি ক্রিসমাস ${n}! তোমার জন্য বড়দিনের একটা স্পেশাল মিউজিক কার্ড বানিয়েছি, লিঙ্কে ক্লিক করে দেখো:\n${url}`
+      },
+      closefriend: {
+        title: (n) => `মেরি ক্রিসমাস, ${n}! 🎄`,
+        body: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে সারা বছর হাসিখুশি আর আনন্দে থাক। সবসময় পাশে থাকার জন্য অনেক ধন্যবাদ—ভালো থাকিস, মস্তি কর আর জমিয়ে কাটা মেরি ক্রিসমাস!',
+        sign: (f) => `তোর বন্ধু: <strong>${f}</strong>`,
+        waText: (n, url) => `🎄 মেরি ক্রিসমাস ${n}! তোর জন্য বড়দিনের একটা স্পেশাল কার্ড বানিয়েছি, লিঙ্কে ট্যাপ করে দেখ:\n${url}`
+      },
+      kid: {
+        title: (n) => `মেরি ক্রিসমাস, সোনামণি ${n}! 🎅`,
+        body: 'বড়দিনের অনেক অনেক আদর আর ভালোবাসা! সান্তা ক্লজের ঝুলি ভরে আসুক ঢের চকলেট, দারুণ উপহার আর অফুরান আনন্দ। হাসিখুশি আর দুষ্টুমিতে ভরে উঠুক তোমার প্রতিটি দিন।',
+        sign: (f) => `ভালোবাসায়: <strong>${f}</strong>`,
+        waText: (n, url) => `🎅 মেরি ক্রিসমাস ${n}! তোমার জন্য সান্তার একটা দারুণ বড়দিনের কার্ড আছে, নিচের লিঙ্কে ট্যাপ করো:\n${url}`
+      }
+    };
+
+    // URL থেকে নাম ও সম্পর্ক পড়া
+    const params = new URLSearchParams(window.location.search);
+    const guest = (params.get('name') || 'প্রিয়জন').trim();
+    const relKey = WISHES[params.get('rel')] ? params.get('rel') : 'elder';
+    const sender = (params.get('from') || 'বিজয়').trim();
+    const wishData = WISHES[relKey];
+
+    document.getElementById('coverName').textContent = guest;
+    document.getElementById('wishTitle').textContent = wishData.title(guest);
+    document.getElementById('wishBody').textContent = wishData.body;
+    document.getElementById('fromLine').innerHTML = wishData.sign(escapeHtml(sender));
+    document.getElementById('inFrom').value = sender;
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // কার্ড খোলা
+    function openCard() {
+      document.getElementById('coverCard').classList.add('hidden');
+      document.getElementById('mainCard').classList.remove('hidden');
+      document.getElementById('soundToggle').style.display = 'block';
+      burstSparkles(window.innerWidth / 2, window.innerHeight / 3, 45);
+      startMusic();
+    }
+
+    function celebrateTree() {
+      burstSparkles(window.innerWidth / 2, 190, 35);
+      playChimeAccent();
+    }
+
+    function toggleMaker() {
+      const box = document.getElementById('makerBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+      }
+    }
+
+    function quickPick(name, rel) {
+      document.getElementById('inName').value = name;
+      document.getElementById('inRel').value = rel;
+      document.getElementById('statusMsg').textContent = `‘${name}’ সিলেক্ট হয়েছে—এবার নিচের বাটনে চাপুন।`;
+    }
+
+    function buildLinkData() {
+      const n = document.getElementById('inName').value.trim() || 'প্রিয়জন';
+      const r = document.getElementById('inRel').value || 'elder';
+      const f = document.getElementById('inFrom').value.trim() || 'বিজয়';
+      const base = window.location.origin + window.location.pathname;
+      const url = `${base}?name=${encodeURIComponent(n)}&rel=${encodeURIComponent(r)}&from=${encodeURIComponent(f)}`;
+      const msg = WISHES[r].waText(n, url);
+      return { n, r, f, url, msg };
+    }
+
+    function shareWA() {
+      const { msg } = buildLinkData();
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyMessage() {
+      const { msg } = buildLinkData();
+      const status = document.getElementById('statusMsg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => {
+          status.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করুন।';
+        }).catch(() => fallbackCopy(msg, status));
+      } else {
+        fallbackCopy(msg, status);
+      }
+    }
+
+    fu
