@@ -2,126 +2,426 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>শুভ বড়দিন ২০২৬ 🎄</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: sans-serif;
-      background: linear-gradient(180deg, #16382b 0%, #0d1f18 50%, #1c070c 100%);
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: radial-gradient(circle at top, #1d3f34 0%, #0d221c 50%, #19080c 100%);
       color: #fff8eb;
+      overflow-x: hidden;
+    }
+    body {
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 36px 14px 24px;
-      overflow-x: hidden;
+      padding: 44px 14px 28px;
+      position: relative;
     }
+
+    /* ঝিলমিল আলোর মালা */
     .lights {
-      position: fixed; top: 0; left: 0; width: 100%;
-      display: flex; justify-content: space-around; z-index: 5; pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 6px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .lights::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 224, 150, 0.35);
     }
     .bulb {
-      width: 11px; height: 15px; border-radius: 50%; margin-top: 6px;
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 55% 55%;
+      margin-top: 5px;
       animation: blink 1.4s infinite alternate;
     }
-    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
-    .bulb:nth-child(4n+2) { background: #ffd84d; box-shadow: 0 0 10px #ffd84d; animation-delay: .3s; }
-    .bulb:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 10px #4dff88; animation-delay: .6s; }
-    .bulb:nth-child(4n+4) { background: #5cd6ff; box-shadow: 0 0 10px #5cd6ff; animation-delay: .9s; }
-    @keyframes blink { from { opacity: .4; } to { opacity: 1; } }
+    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd84d; box-shadow: 0 0 12px #ffd84d; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 12px #4dff88; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #5cd6ff; box-shadow: 0 0 12px #5cd6ff; animation-delay: 1.05s; }
+    @keyframes blink {
+      from { opacity: 0.35; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.08); }
+    }
 
-    #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    /* তুষারপাত ও ঝিলিক ক্যানভাস */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* গান চালু/বন্ধ বাটন */
     .sound-btn {
-      position: fixed; top: 26px; right: 12px; z-index: 20;
-      background: rgba(20,10,12,.85); border: 1.5px solid #f0c975; color: #ffe7a8;
-      padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: bold; display: none;
+      position: fixed;
+      top: 28px;
+      right: 12px;
+      z-index: 30;
+      background: rgba(18, 10, 12, 0.88);
+      border: 1.5px solid #f0c975;
+      color: #ffe9ae;
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
     }
-    .wrap { position: relative; z-index: 3; width: 100%; max-width: 420px; }
+
+    .wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 430px;
+    }
+
     .card {
-      background: linear-gradient(160deg, #8f1021 0%, #5a0915 65%, #38060e 100%);
-      border: 2px solid #e9c26b; border-radius: 24px; padding: 26px 18px 22px;
-      text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,.6);
+      background: linear-gradient(160deg, rgba(145, 18, 35, 0.96) 0%, rgba(92, 10, 22, 0.97) 58%, rgba(46, 6, 13, 0.98) 100%);
+      border: 2px solid #e9c26b;
+      border-radius: 26px;
+      padding: 24px 18px 22px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(255, 215, 120, 0.12);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.6s ease;
     }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(240, 201, 117, 0.35);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .hidden { display: none !important; }
+
     .badge {
-      display: inline-block; background: rgba(240,201,117,.16); border: 1px solid #f0c975;
-      color: #ffe7a8; padding: 5px 14px; border-radius: 99px; font-size: 13px; margin-bottom: 12px;
+      display: inline-block;
+      background: rgba(240, 201, 117, 0.16);
+      border: 1px solid #f0c975;
+      color: #ffe8a8;
+      padding: 5px 15px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
     }
-    .gift { font-size: 70px; margin: 6px 0 10px; }
-    h1 { font-size: 26px; color: #ffe49c; line-height: 1.35; margin-bottom: 10px; }
+
+    /* অ্যানিমেটেড উপহার বক্স */
+    .gift-wrap {
+      font-size: 74px;
+      line-height: 1.1;
+      margin: 6px 0 8px;
+      display: inline-block;
+      animation: giftBounce 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
+    }
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-7px) rotate(-4deg); }
+      50% { transform: translateY(0) rotate(4deg); }
+      75% { transform: translateY(-4px) rotate(-2deg); }
+    }
+
+    /* সুন্দর ক্রিসমাস ট্রি SVG */
+    .tree-box {
+      margin: 2px auto 8px;
+      width: 118px;
+      height: 128px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    }
+    .star-glow {
+      animation: starPulse 1.5s infinite alternate;
+      transform-origin: 60px 16px;
+    }
+    @keyframes starPulse {
+      from { opacity: 0.75; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+    .orn { animation: ornTwinkle 1.6s infinite alternate; }
+    .orn2 { animation: ornTwinkle 1.6s 0.5s infinite alternate; }
+    .orn3 { animation: ornTwinkle 1.6s 1s infinite alternate; }
+    @keyframes ornTwinkle {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    h1 {
+      font-size: 25px;
+      color: #ffe49c;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+
     .guest-box {
-      display: inline-block; font-size: 22px; font-weight: bold; color: #fff;
-      background: rgba(255,215,115,.22); border: 1px solid rgba(255,224,150,.55);
-      border-radius: 12px; padding: 7px 18px; margin: 6px 0 14px;
+      display: inline-block;
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(255, 215, 115, 0.25), rgba(255, 180, 70, 0.14));
+      border: 1.5px solid rgba(255, 224, 150, 0.65);
+      border-radius: 14px;
+      padding: 8px 20px;
+      margin: 6px 0 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
     }
-    .sub { font-size: 15px; color: #fcebd1; line-height: 1.6; margin-bottom: 18px; }
+
+    .sub {
+      font-size: 15px;
+      color: #fcebd1;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    /* কাউন্টডাউন বার */
+    .countdown-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(240, 201, 117, 0.35);
+      border-radius: 14px;
+      padding: 9px 10px;
+      margin: 0 0 14px;
+    }
+    .cd-title {
+      font-size: 12px;
+      color: #ffd982;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    .cd-grid {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    .cd-item {
+      flex: 1;
+      background: rgba(255, 215, 115, 0.12);
+      border: 1px solid rgba(255, 215, 115, 0.28);
+      border-radius: 10px;
+      padding: 6px 4px;
+    }
+    .cd-num {
+      font-size: 17px;
+      font-weight: bold;
+      color: #fff6d6;
+      display: block;
+    }
+    .cd-lbl {
+      font-size: 11px;
+      color: #f3d69b;
+    }
+
     .wish-box {
-      background: rgba(0,0,0,.28); border: 1px solid rgba(240,201,117,.35);
-      border-radius: 15px; padding: 15px 13px; margin: 12px 0 15px;
-      font-size: 15.5px; line-height: 1.8; color: #fff6e5;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(240, 201, 117, 0.38);
+      border-radius: 16px;
+      padding: 15px 14px;
+      margin: 10px 0 14px;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: #fff7e8;
     }
+
     .from-box {
-      font-size: 16px; color: #ffe094; border-top: 1px dashed rgba(240,201,117,.5);
-      padding-top: 12px; margin-top: 8px;
+      font-size: 16px;
+      color: #ffe094;
+      border-top: 1px dashed rgba(240, 201, 117, 0.5);
+      padding-top: 12px;
+      margin-top: 6px;
     }
+
+    .song-tag {
+      font-size: 12.5px;
+      color: #ffdca0;
+      margin-top: 10px;
+      opacity: 0.92;
+    }
+
+    /* বাটন স্টাইল */
     .btn {
-      width: 100%; padding: 13px 14px; border: none; border-radius: 12px;
-      font-size: 16px; font-weight: bold; cursor: pointer;
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.12s ease;
     }
-    .btn-gold { background: linear-gradient(135deg, #fce08b, #e0a83a); color: #2b1200; }
-    .btn-wa { background: #25D366; color: #052611; margin-top: 10px; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe066 0%, #f2b705 55%, #d99100 100%);
+      color: #2c1300;
+      box-shadow: 0 6px 18px rgba(242, 183, 5, 0.35);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #2be26e, #1eb955);
+      color: #042410;
+      margin-top: 10px;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
+    }
     .btn-outline {
-      background: rgba(255,255,255,.08); border: 1.5px solid #e9c26b;
-      color: #ffe7a8; margin-top: 14px; font-size: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid #e9c26b;
+      color: #ffe9ae;
+      margin-top: 14px;
+      font-size: 15px;
     }
+
+    /* লিঙ্ক বানানোর বক্স */
     .maker {
-      margin-top: 14px; background: rgba(12,5,7,.58); border: 1px solid rgba(240,201,117,.45);
-      border-radius: 15px; padding: 14px 12px; text-align: left;
+      margin-top: 14px;
+      background: rgba(14, 5, 8, 0.68);
+      border: 1px solid rgba(240, 201, 117, 0.45);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: left;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
     .chip {
-      background: rgba(255,228,156,.18); border: 1px solid rgba(255,228,156,.5);
-      color: #fff3d1; font-size: 12.5px; padding: 5px 10px; border-radius: 99px; cursor: pointer;
+      background: rgba(255, 228, 156, 0.16);
+      border: 1px solid rgba(255, 228, 156, 0.5);
+      color: #fff3d1;
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
     }
-    .maker label { display: block; font-size: 13px; color: #f7dfa3; margin: 8px 0 4px; font-weight: bold; }
+    .maker label {
+      display: block;
+      font-size: 13px;
+      color: #f7dfa3;
+      margin: 9px 0 4px;
+      font-weight: bold;
+    }
     .maker input, .maker select {
-      width: 100%; padding: 10px; border-radius: 9px; border: 1px solid #f0c975;
-      background: #fffdf7; color: #111; font-size: 15px;
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid #f0c975;
+      background: #fffdf7;
+      color: #111;
+      font-size: 15px;
     }
-    .status { font-size: 13px; color: #96ffb6; text-align: center; margin-top: 9px; font-weight: bold; }
+    .status {
+      font-size: 13px;
+      color: #96ffb6;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
+  <!-- ওপরের আলোর মালা -->
   <div class="lights">
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
   </div>
+
+  <!-- তুষারপাত -->
   <canvas id="snowCanvas"></canvas>
-  <button id="soundToggle" class="sound-btn" onclick="toggleMusic()">🔊 গান চলছে</button>
+
+  <!-- আসল MP3 গান -->
+  <audio id="bgMusic" src="./song.mp3" loop preload="auto"></audio>
+
+  <!-- সাউন্ড বাটন -->
+  <button id="soundToggle" type="button" class="sound-btn" onclick="toggleMusic()">🔊 গান চলছে</button>
 
   <div class="wrap">
+    <!-- ধাপ ১: বন্ধ উপহারের কভার -->
     <div id="coverCard" class="card">
       <div class="badge">✨ ২৫শে ডিসেম্বর ২০২৬ ✨</div>
-      <div class="gift">🎁</div>
+      <div><span class="gift-wrap">🎁</span></div>
       <h1>বড়দিনের বিশেষ উপহার</h1>
       <div id="coverName" class="guest-box">প্রিয়জন</div>
-      <p class="sub">আপনার জন্য একটি বিশেষ শুভেচ্ছা ও বড়দিনের সুর অপেক্ষা করছে। নিচের বাটনে ট্যাপ করুন।</p>
+      <p class="sub">আপনার জন্য একটি বিশেষ শুভেচ্ছা ও বড়দিনের আসল গান অপেক্ষা করছে। নিচের বাটনে ট্যাপ করে উপহারটি খুলুন!</p>
       <button type="button" class="btn btn-gold" onclick="openCard()">🎄 কার্ডটি খুলুন ও গান শুনুন 🎶</button>
     </div>
 
+    <!-- ধাপ ২: খোলা সুন্দর থিমের কার্ড -->
     <div id="mainCard" class="card hidden">
       <div class="badge">❄️ মেরি ক্রিসমাস ২০২৬ ❄️</div>
-      <div class="gift">🎄</div>
+
+      <!-- সোনালি তারাসহ ক্রিসমাস ট্রি -->
+      <div class="tree-box">
+        <svg viewBox="0 0 120 130" width="114" height="124" aria-hidden="true">
+          <polygon class="star-glow" points="60,4 64,14 75,14 66,20 69,30 60,24 51,30 54,20 45,14 56,14" fill="#ffd84d" stroke="#fff3b0" stroke-width="1"/>
+          <polygon points="60,24 34,58 86,58" fill="#1d8f4e" stroke="#47c47a" stroke-width="1"/>
+          <polygon points="60,44 26,82 94,82" fill="#167840" stroke="#3eb56e" stroke-width="1"/>
+          <polygon points="60,64 16,106 104,106" fill="#0f6132" stroke="#33a160" stroke-width="1"/>
+          <rect x="51" y="106" width="18" height="18" rx="3" fill="#7a4620"/>
+          <circle class="orn" cx="54" cy="46" r="4" fill="#ff4d4d"/>
+          <circle class="orn2" cx="68" cy="52" r="3.5" fill="#ffd84d"/>
+          <circle class="orn3" cx="45" cy="70" r="4.2" fill="#5cd6ff"/>
+          <circle class="orn" cx="62" cy="68" r="4" fill="#ff73c6"/>
+          <circle class="orn2" cx="76" cy="75" r="4" fill="#ff4d4d"/>
+          <circle class="orn3" cx="35" cy="94" r="4.5" fill="#ffd84d"/>
+          <circle class="orn" cx="55" cy="92" r="4.2" fill="#4dff88"/>
+          <circle class="orn2" cx="72" cy="96" r="4.5" fill="#5cd6ff"/>
+          <circle class="orn3" cx="87" cy="95" r="4" fill="#ff4d4d"/>
+        </svg>
+      </div>
+
       <h1 id="wishTitle">শুভ বড়দিন!</h1>
+
+      <!-- লাইভ কাউন্টডাউন -->
+      <div id="countdownBox" class="countdown-box">
+        <div id="cdTitle" class="cd-title">⏳ বড়দিন আসতে আর বাকি</div>
+        <div id="cdGrid" class="cd-grid">
+          <div class="cd-item"><span id="cdD" class="cd-num">0</span><span class="cd-lbl">দিন</span></div>
+          <div class="cd-item"><span id="cdH" class="cd-num">0</span><span class="cd-lbl">ঘণ্টা</span></div>
+          <div class="cd-item"><span id="cdM" class="cd-num">0</span><span class="cd-lbl">মিনিট</span></div>
+          <div class="cd-item"><span id="cdS" class="cd-num">0</span><span class="cd-lbl">সেকেন্ড</span></div>
+        </div>
+      </div>
+
       <div id="wishBody" class="wish-box"></div>
       <div id="fromLine" class="from-box"></div>
+      <div id="songTag" class="song-tag">🎶 Jingle Bells চলছে...</div>
 
       <button type="button" class="btn btn-outline" onclick="toggleMaker()">🎁 অন্য কারও নামে কার্ড বানান</button>
 
+      <!-- সবার নামে আলাদা লিঙ্ক বানানোর প্যানেল -->
       <div id="makerBox" class="maker hidden">
-        <label>এক ট্যাপে বড়দের সম্পর্ক বেছে নিন:</label>
+        <label>এক ট্যাপে পছন্দের সম্পর্ক বেছে নিন:</label>
         <div class="chips">
           <button type="button" class="chip" onclick="quickPick('বড় মামা','elder')">বড় মামা</button>
           <button type="button" class="chip" onclick="quickPick('মামা','elder')">মামা</button>
@@ -132,15 +432,16 @@
           <button type="button" class="chip" onclick="quickPick('দাদাবাবু','dadababu')">দাদাবাবু</button>
           <button type="button" class="chip" onclick="quickPick('দাদা','dada')">দাদা</button>
           <button type="button" class="chip" onclick="quickPick('দিদি','dada')">দিদি</button>
+          <button type="button" class="chip" onclick="quickPick('বন্ধু','friend')">বন্ধু</button>
         </div>
 
         <label>যাকে পাঠাবেন তার নাম বা ডাকনাম:</label>
-        <input id="inName" type="text" placeholder="যেমন: বড় মামা, কাকু বা বন্ধুর নাম" />
+        <input id="inName" type="text" placeholder="যেমন: তপন কাকু, রিনা পিসি বা বন্ধুর নাম" />
 
         <label>সম্পর্ক ও লেখার ধরন:</label>
         <select id="inRel">
           <option value="elder">গুরুজন (মামা, কাকু, জেঠু, পিসি - প্রণাম)</option>
-          <option value="dadababu">দাদাবাবু / শ্রদ্ধেয় বড়জন (আপনি)</option>
+          <option value="dadababu">দাদাবাবু / শ্রদ্ধেয়জন (আপনি)</option>
           <option value="dada">দাদা / দিদি (তুমি)</option>
           <option value="friend">বন্ধু (তুমি)</option>
           <option value="closefriend">কাছের বন্ধু (তুই)</option>
@@ -152,6 +453,7 @@
 
         <button type="button" class="btn btn-wa" onclick="shareWA()">📲 সরাসরি WhatsApp-এ পাঠান</button>
         <button type="button" class="btn btn-gold" style="margin-top:9px;" onclick="copyMessage()">📋 মেসেজ ও লিঙ্ক কপি করুন</button>
+        <button type="button" class="btn btn-outline" style="margin-top:9px;" onclick="previewCard()">👀 ওনার নামের কার্ডটি এখানেই দেখুন</button>
         <div id="statusMsg" class="status"></div>
       </div>
     </div>
@@ -161,59 +463,186 @@
     var WISHES = {
       elder: {
         title: function(n){ return 'শুভ বড়দিন, শ্রদ্ধেয় ' + n + '!'; },
-        body: 'বড়দিনের এই পবিত্র ও আনন্দময় দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন জুড়ে থাকুক অনাবিল শান্তি, সুস্বাস্থ্য আর অজস্র হাসির মুহূর্ত। ঈশ্বরের কাছে প্রার্থনা করি, আপনি যেন সর্বদা সুস্থ ও ভালো থাকেন এবং আপনার আশীর্বাদ যেন সবসময় আমার মাথার ওপর থাকে।',
+        body: 'বড়দিনের এই পবিত্র ও আনন্দময় দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে উঠুক সুস্বাস্থ্য, শান্তি ও অনাবিল আনন্দে। পরিবারের সবার সাথে খুব সুন্দর কাটুক উৎসবের প্রতিটি মুহূর্ত।',
         sign: function(f){ return 'প্রণামান্তে: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড বানিয়েছি। নিচের লিঙ্কে ট্যাপ করে দেখুন:\n' + u; }
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড পাঠালাম। নিচের লিঙ্কে ট্যাপ করে খুলুন ও গানটি শুনুন 👇\n' + u; }
       },
       dadababu: {
         title: function(n){ return 'শুভ বড়দিন, শ্রদ্ধেয় ' + n + '!'; },
-        body: 'বড়দিনের এই সুন্দর দিনে রইল আমার আন্তরিক শ্রদ্ধা ও উষ্ণ শুভেচ্ছা। শীতের উৎসবের আলোয় আপনার জীবন ভরে উঠুক সুখ, শান্তি আর সাফল্যে। পরিবার-পরিজন নিয়ে সর্বদা সুস্থ থাকুন, আনন্দে কাটুক বড়দিনের প্রতিটি মুহূর্ত।',
-        sign: function(f){ return 'শুভেচ্ছান্তে: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ কার্ড পাঠালাম। নিচের লিঙ্কে ট্যাপ করে দেখুন:\n' + u; }
+        body: 'বড়দিনের এই সুন্দর দিনে রইল আমার আন্তরিক শ্রদ্ধা ও উষ্ণ শুভেচ্ছা। শীতের উৎসবের আলোয় আপনার আগামী দিনগুলো হয়ে উঠুক আরও মঙ্গলময়, সুস্থ ও আনন্দঘন। ভালো থাকবেন।',
+        sign: function(f){ return 'শ্রদ্ধাবনত: <b>' + f + '</b>'; },
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ কার্ড বানিয়েছি। লিঙ্কে ট্যাপ করে দেখুন 👇\n' + u; }
       },
       dada: {
         title: function(n){ return 'শুভ বড়দিন, প্রিয় ' + n + '!'; },
-        body: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। জীবনের সমস্ত ক্লান্তি আর দুশ্চিন্তা মুছে গিয়ে নতুন আনন্দ, সাফল্য আর সুস্বাস্থ্যে কাটুক সামনের দিনগুলো। সবসময় এভাবেই পাশে থেকো আর ভালো থেকো—বড়দিনের আন্তরিক শুভেচ্ছা!',
-        sign: function(f){ return 'স্নেহের: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! তোমার জন্য বড়দিনের একটা বিশেষ কার্ড বানিয়েছি, লিঙ্কে ট্যাপ করে দেখো:\n' + u; }
+        body: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। জীবনের সমস্ত ক্লান্তি আর দুশ্চিন্তা মুছে গিয়ে আগামী দিনগুলোয় আসুক অনেক সাফল্য ও আনন্দ। কেক আর ভালোবাসায় দারুণ কাটুক এবারের বড়দিন!',
+        sign: function(f){ return 'তোমার: <b>' + f + '</b>'; },
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! তোমার জন্য বড়দিনের একটা বিশেষ কার্ড ও গান পাঠালাম। লিঙ্কে ট্যাপ করে খোলো 👇\n' + u; }
       },
       friend: {
         title: function(n){ return 'মেরি ক্রিসমাস, ' + n + '! 🎄'; },
-        body: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোর রোশনাইয়ে জমে উঠুক উৎসবের দিনটা! পুরনো সব মনখারাপ ভুলে নতুন উদ্যমে হাসি-আড্ডায় ভরে উঠুক জীবন। খুব ভালো থাকো, দারুণ আনন্দে কাটাও শুভ বড়দিন!',
+        body: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোয় দারুণ কাটুক উৎসবের দিনটা! পুরনো সব মনখারাপ ভুলে নতুন আনন্দে মেতে ওঠো। সবসময় হাসিখুশি থেকো আর ভালো থেকো!',
         sign: function(f){ return 'তোমার বন্ধু: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোমার জন্য বড়দিনের একটা স্পেশাল মিউজিক কার্ড বানিয়েছি, লিঙ্কে ক্লিক করে দেখো:\n' + u; }
+        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোমার জন্য বড়দিনের একটা স্পেশাল কার্ড পাঠালাম, খুলে গানটা শোনো 👇\n' + u; }
       },
       closefriend: {
         title: function(n){ return 'মেরি ক্রিসমাস, ' + n + '! 🎄'; },
-        body: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে সারা বছর হাসিখুশি আর আনন্দে থাক। ভালো থাকিস, মস্তি কর আর জমিয়ে কাটা মেরি ক্রিসমাস!',
+        body: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে ফুর্তিতে থাক। সান্তা তোর সব ইচ্ছে পূরণ করুক—আর হ্যাঁ, কেক খাওয়ানোটা কিন্তু বাকি রইল!',
         sign: function(f){ return 'তোর বন্ধু: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোর জন্য বড়দিনের একটা স্পেশাল কার্ড বানিয়েছি, লিঙ্কে ট্যাপ করে দেখ:\n' + u; }
+        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোর জন্য বড়দিনের একটা স্পেশাল কার্ড বানিয়েছি, খুলে দেখ 👇\n' + u; }
       },
       kid: {
         title: function(n){ return 'মেরি ক্রিসমাস, সোনামণি ' + n + '! 🎅'; },
-        body: 'বড়দিনের অনেক অনেক আদর আর ভালোবাসা! সান্তা ক্লজের ঝুলি ভরে আসুক ঢের চকলেট, দারুণ উপহার আর অফুরান আনন্দ। হাসিখুশি আর দুষ্টুমিতে ভরে উঠুক তোমার প্রতিটি দিন।',
+        body: 'বড়দিনের অনেক অনেক আদর আর ভালোবাসা! সান্তা ক্লজের ঝুলি ভরে আসুক ঢের চকলেট, দারুণ উপহার আর অফুরান হাসি। খুব মজা করো আর অনেক বড় হও!',
         sign: function(f){ return 'ভালোবাসায়: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎅 মেরি ক্রিসমাস ' + n + '! তোমার জন্য সান্তার একটা দারুণ বড়দিনের কার্ড আছে, নিচের লিঙ্কে ট্যাপ করো:\n' + u; }
+        wa: function(n, u){ return '🎅 মেরি ক্রিসমাস ' + n + '! তোমার জন্য সান্তার একটা দারুণ বড়দিনের কার্ড ও গান পাঠালাম 👇\n' + u; }
       }
     };
 
-    var params = new URLSearchParams(window.location.search);
-    var guest = (params.get('name') || 'প্রিয়জন').trim();
-    var relKey = WISHES[params.get('rel')] ? params.get('rel') : 'elder';
-    var sender = (params.get('from') || 'বিজয়').trim();
-    var w = WISHES[relKey];
+    function getParam(key) {
+      try {
+        var p = new URLSearchParams(window.location.search);
+        return p.get(key) || '';
+      } catch (e) {
+        return '';
+      }
+    }
 
-    document.getElementById('coverName').textContent = guest;
-    document.getElementById('wishTitle').textContent = w.title(guest);
-    document.getElementById('wishBody').textContent = w.body;
-    document.getElementById('fromLine').innerHTML = w.sign(sender);
-    document.getElementById('inFrom').value = sender;
+    var guest = (getParam('name') || 'প্রিয়জন').trim();
+    var relParam = getParam('rel');
+    var relKey = WISHES[relParam] ? relParam : 'elder';
+    var sender = (getParam('from') || 'বিজয়').trim();
+
+    function renderCard(g, r, s) {
+      var w = WISHES[r] || WISHES.elder;
+      document.getElementById('coverName').textContent = g;
+      document.getElementById('wishTitle').textContent = w.title(g);
+      document.getElementById('wishBody').textContent = w.body;
+      document.getElementById('fromLine').innerHTML = w.sign(s);
+      document.getElementById('inFrom').value = s;
+    }
+    renderCard(guest, relKey, sender);
+
+    /* বড়দিনের লাইভ কাউন্টডাউন */
+    function toBn(num) {
+      var d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(num).replace(/\d/g, function(ch){ return d[ch]; });
+    }
+    function updateCountdown() {
+      var target = new Date('2026-12-25T00:00:00+05:30').getTime();
+      var now = new Date().getTime();
+      var diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('cdTitle').textContent = '🎉 আজ শুভ বড়দিন! মেরি ক্রিসমাস ২০২৬! 🎉';
+        document.getElementById('cdGrid').classList.add('hidden');
+        return;
+      }
+      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      var hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      var mins = Math.floor((diff / (1000 * 60)) % 60);
+      var secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdD').textContent = toBn(days);
+      document.getElementById('cdH').textContent = toBn(hrs);
+      document.getElementById('cdM').textContent = toBn(mins);
+      document.getElementById('cdS').textContent = toBn(secs);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* অডিও (প্রথমে আসল song.mp3, কোনো সমস্যা হলে ব্যাকআপ সুর) */
+    var bgMusic = document.getElementById('bgMusic');
+    var isPlaying = false;
+    var usingFallback = false;
+    var audioCtx = null, timer = null, idx = 0;
+
+    var MELODY = [
+      [659,.4],[659,.4],[659,.8],[659,.4],[659,.4],[659,.8],
+      [659,.4],[784,.4],[523,.55],[587,.25],[659,1.0],
+      [698,.4],[698,.4],[698,.55],[698,.25],[698,.4],[659,.4],[659,.4],[659,.2],[659,.2],
+      [659,.4],[587,.4],[587,.4],[659,.4],[587,.8],[784,.8],[0,.3]
+    ];
+
+    function playFallbackNote() {
+      if (!isPlaying || !audioCtx || !usingFallback) return;
+      var item = MELODY[idx];
+      var freq = item[0], dur = item[1] * 0.45;
+      if (freq > 0) {
+        var osc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        g.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur + 0.12);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur + 0.15);
+      }
+      idx = (idx + 1) % MELODY.length;
+      timer = setTimeout(playFallbackNote, dur * 1000);
+    }
+
+    function startFallback() {
+      try {
+        usingFallback = true;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        idx = 0;
+        document.getElementById('soundToggle').textContent = '🔊 গান চলছে';
+        playFallbackNote();
+      } catch (e) {}
+    }
+
+    function startMusic() {
+      isPlaying = true;
+      usingFallback = false;
+      document.getElementById('soundToggle').textContent = '🔊 গান চলছে';
+      document.getElementById('songTag').textContent = '🎶 Jingle Bells চলছে...';
+      try {
+        bgMusic.volume = 1.0;
+        var p = bgMusic.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function() {
+            isPlaying = true;
+          }).catch(function() {
+            startFallback();
+          });
+        }
+      } catch (e) {
+        startFallback();
+      }
+    }
+
+    bgMusic.addEventListener('error', function() {
+      if (isPlaying && !usingFallback) {
+        startFallback();
+      }
+    });
+
+    function toggleMusic() {
+      if (isPlaying) {
+        isPlaying = false;
+        if (usingFallback) {
+          clearTimeout(timer);
+        } else {
+          try { bgMusic.pause(); } catch (e) {}
+        }
+        document.getElementById('soundToggle').textContent = '🔇 গান বন্ধ';
+        document.getElementById('songTag').textContent = '🔇 গান বন্ধ করা আছে';
+      } else {
+        startMusic();
+      }
+    }
 
     function openCard() {
       document.getElementById('coverCard').classList.add('hidden');
       document.getElementById('mainCard').classList.remove('hidden');
       document.getElementById('soundToggle').style.display = 'block';
-      try { startMusic(); } catch(e) {}
+      startMusic();
+      burstSparkles();
     }
 
     function toggleMaker() {
@@ -223,15 +652,23 @@
     function quickPick(name, rel) {
       document.getElementById('inName').value = name;
       document.getElementById('inRel').value = rel;
-      document.getElementById('statusMsg').textContent = '‘' + name + '’ সিলেক্ট হয়েছে—এবার নিচের বাটনে চাপুন।';
+      document.getElementById('statusMsg').textContent = '"' + name + '" সিলেক্ট হয়েছে — চাইলে নামের আগে আসল নাম যোগ করুন।';
     }
 
-    function buildMsg() {
+    function buildUrl() {
       var n = document.getElementById('inName').value.trim() || 'প্রিয়জন';
       var r = document.getElementById('inRel').value || 'elder';
       var f = document.getElementById('inFrom').value.trim() || 'বিজয়';
-      var url = window.location.origin + window.location.pathname + '?name=' + encodeURIComponent(n) + '&rel=' + encodeURIComponent(r) + '&from=' + encodeURIComponent(f);
-      return WISHES[r].wa(n, url);
+      var base = window.location.origin + window.location.pathname;
+      return {
+        n: n, r: r, f: f,
+        url: base + '?name=' + encodeURIComponent(n) + '&rel=' + encodeURIComponent(r) + '&from=' + encodeURIComponent(f)
+      };
+    }
+
+    function buildMsg() {
+      var d = buildUrl();
+      return WISHES[d.r].wa(d.n, d.url);
     }
 
     function shareWA() {
@@ -242,90 +679,95 @@
       var msg = buildMsg();
       var st = document.getElementById('statusMsg');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(function(){ st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে!'; });
+        navigator.clipboard.writeText(msg).then(function() {
+          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করুন।';
+        }).catch(function() {
+          prompt('এই লেখাটি কপি করুন:', msg);
+        });
       } else {
         prompt('এই লেখাটি কপি করুন:', msg);
       }
     }
 
-    // মেরি ক্রিসমাস মিউজিক
-    var audioCtx = null, isPlaying = false, timer = null, idx = 0;
-    var MELODY = [
-      [392,.45],[523,.45],[523,.22],[587,.22],[523,.22],[494,.22],[440,.45],[440,.45],[440,.45],
-      [587,.45],[587,.22],[659,.22],[587,.22],[523,.22],[494,.45],[392,.45],[392,.45],
-      [659,.45],[659,.22],[698,.22],[659,.22],[587,.22],[523,.45],[440,.45],[392,.22],[392,.22],
-      [440,.45],[587,.45],[494,.45],[523,.9],[0,.4],
-      [659,.4],[659,.4],[659,.8],[659,.4],[659,.4],[659,.8],
-      [659,.4],[784,.4],[523,.55],[587,.25],[659,1.0],
-      [698,.4],[698,.4],[698,.55],[698,.25],[698,.4],[659,.4],[659,.4],[659,.2],[659,.2],
-      [784,.4],[784,.4],[698,.4],[587,.4],[523,1.1],[0,.5]
-    ];
-
-    function playNote() {
-      if (!isPlaying || !audioCtx) return;
-      var item = MELODY[idx];
-      var freq = item[0], dur = item[1] * 0.45;
-      if (freq > 0) {
-        var osc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        g.gain.linearRampToValueAtTime(0.6, audioCtx.currentTime + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur + 0.15);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur + 0.18);
-      }
-      idx = (idx + 1) % MELODY.length;
-      timer = setTimeout(playNote, dur * 1000);
+    function previewCard() {
+      var d = buildUrl();
+      renderCard(d.n, d.r, d.f);
+      document.getElementById('makerBox').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      burstSparkles();
     }
 
-    function startMusic() {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      if (isPlaying) return;
-      isPlaying = true;
-      idx = 0;
-      document.getElementById('soundToggle').textContent = '🔊 গান চলছে';
-      playNote();
-    }
+    /* তুষারপাত ও ঝিলিক */
+    var c = document.getElementById('snowCanvas');
+    var ctx = c.getContext('2d');
+    var flakes = [];
+    var sparkles = [];
 
-    function toggleMusic() {
-      if (isPlaying) {
-        isPlaying = false;
-        clearTimeout(timer);
-        document.getElementById('soundToggle').textContent = '🔇 গান বন্ধ';
-      } else {
-        startMusic();
-      }
-    }
-
-    // তুষারপাত
-    var c = document.getElementById('snowCanvas'), ctx = c.getContext('2d'), flakes = [];
     function initSnow() {
-      c.width = window.innerWidth; c.height = window.innerHeight;
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
       flakes = [];
-      for (var i = 0; i < 45; i++) {
-        flakes.push({ x: Math.random()*c.width, y: Math.random()*c.height, r: Math.random()*2.5+1, s: Math.random()*1.2+0.5 });
+      for (var i = 0; i < 55; i++) {
+        flakes.push({
+          x: Math.random() * c.width,
+          y: Math.random() * c.height,
+          r: Math.random() * 2.8 + 1.2,
+          s: Math.random() * 1.1 + 0.45,
+          d: Math.random() * 0.6 - 0.3
+        });
       }
     }
+
+    function burstSparkles() {
+      var colors = ['#ffd84d', '#ff5c5c', '#5cd6ff', '#4dff88', '#ffffff'];
+      for (var i = 0; i < 36; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = Math.random() * 4.5 + 1.5;
+        sparkles.push({
+          x: c.width / 2,
+          y: c.height / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          r: Math.random() * 3.5 + 2,
+          life: 1,
+          col: colors[i % colors.length]
+        });
+      }
+    }
+
     function drawSnow() {
       ctx.clearRect(0, 0, c.width, c.height);
-      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
       ctx.beginPath();
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         ctx.moveTo(f.x, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         f.y += f.s;
-        if (f.y > c.height) { f.y = -5; f.x = Math.random()*c.width; }
+        f.x += f.d;
+        if (f.y > c.height + 5) { f.y = -5; f.x = Math.random() * c.width; }
+        if (f.x > c.width + 5) f.x = -5;
+        if (f.x < -5) f.x = c.width + 5;
       }
       ctx.fill();
+
+      for (var j = sparkles.length - 1; j >= 0; j--) {
+        var sp = sparkles[j];
+        ctx.globalAlpha = sp.life;
+        ctx.fillStyle = sp.col;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.08;
+        sp.life -= 0.018;
+        if (sp.life <= 0) sparkles.splice(j, 1);
+      }
+      ctx.globalAlpha = 1;
       requestAnimationFrame(drawSnow);
     }
+
     window.addEventListener('resize', initSnow);
     initSnow();
     drawSnow();
