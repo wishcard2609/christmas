@@ -3,19 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>শুভ বড়দিন ২০২৬ 🎄 বিশেষ শুভেচ্ছা</title>
-  <meta name="description" content="আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা ও গান অপেক্ষা করছে। ট্যাপ করে খুলুন!" />
-  <meta property="og:title" content="🎄 শুভ বড়দিন ২০২৬ — আপনার জন্য বিশেষ উপহার 🎁" />
-  <meta property="og:description" content="বড়দিনের উষ্ণ শুভেচ্ছা ও গান শুনতে লিঙ্কে ট্যাপ করে উপহারটি খুলুন।" />
+  <title>Merry Christmas 2026 • শুভ বড়দিন 🎄</title>
+  <meta name="description" content="বড়দিনের একটি বিশেষ উপহার ও আন্তরিক শুভেচ্ছা আপনার জন্য অপেক্ষা করছে। ট্যাপ করে খুলুন!" />
+  <meta property="og:title" content="🎄 Merry Christmas 2026 • আপনার জন্য বিশেষ উপহার 🎁" />
+  <meta property="og:description" content="বড়দিনের উষ্ণ শুভেচ্ছা ও গান শুনতে লিঙ্কে ট্যাপ করে বইটি খুলুন।" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#071426" />
+  <meta name="theme-color" content="#3c0610" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #f6d379;
-      --gold-bright: #ffefb8;
-      --crimson-top: rgba(148, 17, 38, 0.93);
-      --crimson-mid: rgba(84, 9, 24, 0.96);
-      --crimson-bot: rgba(34, 4, 12, 0.98);
+      --crimson-dark: #2c040b;
+      --crimson: #6a0b1b;
+      --crimson-mid: #4d0713;
+      --crimson-soft: #851225;
+      --gold: #d4af64;
+      --gold-light: #f4dfaa;
+      --gold-deep: #9c742d;
+      --cream: #fcf7ee;
+      --cream-warm: #f6ecda;
+      --pine: #13402c;
+      --pine-deep: #0b291c;
+      --ink: #38181c;
+      --ink-soft: #6d474b;
+      --serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * {
@@ -28,537 +41,1199 @@
     html, body {
       width: 100%;
       min-height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
-      background: linear-gradient(180deg, #040d1d 0%, #0b1f38 42%, #0a2520 82%, #061814 100%);
-      color: #fff9ef;
+      font-family: var(--sans);
+      background: var(--crimson-dark);
+      color: var(--ink);
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 50px 14px 34px;
-      position: relative;
-    }
-
-    /* রাতের আকাশ, অরোরা ও চাঁদ */
-    .sky-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .aurora {
-      position: absolute;
-      top: -12%;
-      left: -20%;
-      width: 140%;
-      height: 52%;
-      background:
-        radial-gradient(ellipse at 25% 40%, rgba(45, 212, 160, 0.16) 0%, rgba(45, 212, 160, 0) 62%),
-        radial-gradient(ellipse at 72% 35%, rgba(246, 211, 121, 0.12) 0%, rgba(246, 211, 121, 0) 58%),
-        radial-gradient(ellipse at 50% 60%, rgba(72, 169, 255, 0.12) 0%, rgba(72, 169, 255, 0) 65%);
-      filter: blur(22px);
-      animation: auroraDrift 11s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraDrift {
-      0%   { transform: translateX(-4%) translateY(0) scale(1); opacity: 0.72; }
-      100% { transform: translateX(4%) translateY(14px) scale(1.06); opacity: 1; }
-    }
-
-    .moon {
-      position: absolute;
-      top: 40px;
-      right: 22px;
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fffef4 0%, #fde9a8 52%, rgba(253, 233, 168, 0) 76%);
-      box-shadow: 0 0 48px 16px rgba(255, 236, 178, 0.28);
-      opacity: 0.92;
-    }
-
-    /* উড়ন্ত সান্তা ক্লজ ও হরিণের গাড়ি */
-    .sleigh-track {
-      position: fixed;
-      top: 48px;
-      left: 0;
-      width: 100%;
-      height: 66px;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-    }
-
-    .sleigh {
-      position: absolute;
-      top: 6px;
-      left: -240px;
-      width: 185px;
-      opacity: 0.9;
-      filter: drop-shadow(0 0 10px rgba(255, 228, 148, 0.6));
-      animation: flyAcross 20s linear infinite;
-    }
-
-    @keyframes flyAcross {
-      0%   { transform: translateX(0) translateY(10px) rotate(-3deg); opacity: 0; }
-      7%   { opacity: 0.92; }
-      48%  { transform: translateX(64vw) translateY(-10px) rotate(1.5deg); }
-      92%  { opacity: 0.92; }
-      100% { transform: translateX(calc(100vw + 300px)) translateY(6px) rotate(-2deg); opacity: 0; }
-    }
-
-    /* ওপরের ঝিলমিল আলোর মালা */
-    .lights {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      padding: 0 5px;
-      z-index: 14;
-      pointer-events: none;
-    }
-
-    .lights::before {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: rgba(255, 224, 150, 0.36);
-    }
-
-    .bulb {
-      width: 10px;
-      height: 15px;
-      border-radius: 50% 50% 55% 55%;
-      margin-top: 5px;
-      animation: bulbGlow 1.5s ease-in-out infinite alternate;
-    }
-
-    .bulb:nth-child(4n+1) { background: #ff5454; box-shadow: 0 0 14px #ff5454; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ffd859; box-shadow: 0 0 14px #ffd859; animation-delay: 0.38s; }
-    .bulb:nth-child(4n+3) { background: #49f08a; box-shadow: 0 0 14px #49f08a; animation-delay: 0.76s; }
-    .bulb:nth-child(4n+4) { background: #63dcff; box-shadow: 0 0 14px #63dcff; animation-delay: 1.14s; }
-
-    @keyframes bulbGlow {
-      from { opacity: 0.38; transform: scale(0.9); }
-      to   { opacity: 1; transform: scale(1.12); }
-    }
-
-    /* নিচের বরফের পাহাড় */
-    .hills {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 135px;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.62;
-    }
-
-    /* তুষারপাত, তারা, বোকেহ ও ঝিলিক ক্যানভাস */
+    /* ফুল-স্ক্রিন তুষারপাত ও কনফেটি ক্যানভাস */
     #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 3;
+      z-index: 60;
     }
 
-    /* গান চালু/বন্ধ বাটন */
-    .sound-btn {
+    /* ===========================
+       ১. ৩ডি ভেলভেট বুক কভার পর্দা
+       =========================== */
+    #bookStage {
       position: fixed;
-      top: 26px;
-      right: 12px;
-      z-index: 40;
-      background: rgba(14, 7, 12, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid var(--gold);
-      color: var(--gold-bright);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      padding: 20px 18px;
+      background: radial-gradient(circle at 50% 35%, #5c0918 0%, #2c040b 65%, #190206 100%);
+      perspective: 1800px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
-    .eq {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
+    #bookStage.is-gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    .eq span {
-      width: 2.5px;
-      background: var(--gold-bright);
-      border-radius: 2px;
-      animation: eqBounce 0.7s ease-in-out infinite alternate;
-    }
-    .eq span:nth-child(1) { height: 5px; animation-delay: 0s; }
-    .eq span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
-    .eq span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
-
-    .eq.paused span {
-      animation: none;
-      height: 3px;
-      opacity: 0.5;
-    }
-
-    @keyframes eqBounce {
-      from { height: 3px; }
-      to   { height: 12px; }
-    }
-
-    .wrap {
+    .book-shell {
       position: relative;
-      z-index: 6;
       width: 100%;
-      max-width: 430px;
+      max-width: 365px;
+      height: min(620px, 84dvh);
+      transform-style: preserve-3d;
     }
 
-    /* মূল প্রিমিয়াম কার্ড */
-    .card {
-      background: linear-gradient(165deg, var(--crimson-top) 0%, var(--crimson-mid) 56%, var(--crimson-bot) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1.8px solid rgba(246, 211, 121, 0.88);
-      border-radius: 28px;
-      padding: 26px 20px 24px;
-      text-align: center;
-      box-shadow:
-        0 26px 65px rgba(0, 0, 0, 0.74),
-        0 0 38px rgba(246, 211, 121, 0.16),
-        inset 0 0 34px rgba(255, 224, 140, 0.11);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
+    /* কভারের নিচে সোনালি-ক্রিম ভেতরের পাতা */
+    .book-inner-peek {
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(246, 211, 121, 0.34);
-      border-radius: 21px;
-      pointer-events: none;
-    }
-
-    .corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: rgba(255, 228, 150, 0.75);
-      border-style: solid;
-      pointer-events: none;
-    }
-    .corner.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-radius: 5px 0 0 0; }
-    .corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-radius: 0 5px 0 0; }
-    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-radius: 0 0 0 5px; }
-    .corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 5px 0; }
-
-    .card-enter {
-      animation: cardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes cardReveal {
-      0%   { opacity: 0; transform: translateY(28px) scale(0.92); filter: blur(4px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    }
-
-    .cover-pop {
-      animation: coverOut 0.42s ease forwards;
-    }
-
-    @keyframes coverOut {
-      0%   { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.07); }
-    }
-
-    .hidden { display: none !important; }
-
-    .badge {
-      display: inline-block;
-      background: linear-gradient(135deg, rgba(246, 211, 121, 0.24), rgba(246, 211, 121, 0.08));
-      border: 1px solid rgba(246, 211, 121, 0.78);
-      color: var(--gold-bright);
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      margin-bottom: 14px;
-    }
-
-    /* কভার পর্দার উপহার বক্স */
-    .gift-stage {
-      position: relative;
-      width: 138px;
-      height: 138px;
-      margin: 2px auto 12px;
+      inset: 0;
+      border-radius: 8px 20px 20px 8px;
+      background: linear-gradient(160deg, #fffdf8 0%, #f5ebd8 100%);
+      border: 1.5px solid rgba(212, 175, 100, 0.65);
+      box-shadow: inset 18px 0 28px rgba(92, 54, 24, 0.14), 0 24px 60px rgba(0, 0, 0, 0.65);
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      cursor: pointer;
-    }
-
-    .gift-halo {
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 220, 120, 0.42) 0%, rgba(255, 220, 120, 0) 70%);
-      animation: haloPulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes haloPulse {
-      0%, 100% { transform: scale(0.94); opacity: 0.65; }
-      50%      { transform: scale(1.18); opacity: 1; }
-    }
-
-    .gift-svg {
-      position: relative;
-      z-index: 2;
-      width: 112px;
-      height: 112px;
-      animation: giftFloat 2s ease-in-out infinite;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.52));
-    }
-
-    @keyframes giftFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25%      { transform: translateY(-7px) rotate(-3.2deg); }
-      50%      { transform: translateY(-1px) rotate(3.2deg); }
-      75%      { transform: translateY(-5px) rotate(-1.5deg); }
-    }
-
-    /* আলোকিত ক্রিসমাস ট্রি */
-    .tree-stage {
-      position: relative;
-      margin: 0 auto 10px;
-      width: 162px;
-      height: 170px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .tree-aura {
-      position: absolute;
-      inset: 6px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 218, 108, 0.3) 0%, rgba(46, 204, 113, 0.12) 48%, rgba(0, 0, 0, 0) 75%);
-      animation: haloPulse 2.6s ease-in-out infinite;
-    }
-
-    .tree-svg {
-      position: relative;
-      z-index: 2;
-      width: 154px;
-      height: 164px;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.56));
-    }
-
-    .star-pulse {
-      transform-origin: 75px 18px;
-      animation: starBeat 1.5s ease-in-out infinite alternate;
-    }
-    @keyframes starBeat {
-      from { transform: scale(0.92); opacity: 0.82; }
-      to   { transform: scale(1.16); opacity: 1; }
-    }
-
-    .tw1 { animation: twinkle 1.4s infinite alternate; }
-    .tw2 { animation: twinkle 1.4s 0.45s infinite alternate; }
-    .tw3 { animation: twinkle 1.4s 0.9s infinite alternate; }
-    @keyframes twinkle {
-      from { opacity: 0.32; }
-      to   { opacity: 1; }
-    }
-
-    h1 {
-      font-size: 26px;
-      color: var(--gold-bright);
-      line-height: 1.36;
-      margin-bottom: 10px;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.52);
-    }
-
-    .guest-plate {
-      display: inline-block;
-      font-size: 23px;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(135deg, rgba(255, 220, 124, 0.28), rgba(255, 180, 66, 0.13));
-      border: 1.5px solid rgba(255, 230, 162, 0.76);
-      border-radius: 16px;
-      padding: 9px 22px;
-      margin: 4px 0 14px;
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.34);
-    }
-
-    .sub {
-      font-size: 15.5px;
-      color: #fbead1;
-      line-height: 1.72;
-      margin-bottom: 18px;
-    }
-
-    /* লাইভ কাউন্টডাউন বার */
-    .countdown-box {
-      background: rgba(8, 4, 10, 0.38);
-      border: 1px solid rgba(246, 211, 121, 0.4);
-      border-radius: 16px;
-      padding: 10px 10px 11px;
-      margin: 0 0 14px;
-    }
-
-    .cd-title {
-      font-size: 12.5px;
-      color: #ffe291;
-      margin-bottom: 7px;
-      font-weight: 700;
-    }
-
-    .cd-grid {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .cd-item {
-      flex: 1;
-      background: linear-gradient(180deg, rgba(255, 220, 124, 0.17), rgba(255, 220, 124, 0.06));
-      border: 1px solid rgba(255, 220, 124, 0.32);
-      border-radius: 11px;
-      padding: 7px 4px;
-    }
-
-    .cd-num {
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff8de;
-      display: block;
-      line-height: 1.15;
-    }
-
-    .cd-lbl {
-      font-size: 11px;
-      color: #f4d89d;
-    }
-
-    /* শুভেচ্ছা বার্তা বক্স */
-    .wish-box {
-      background: rgba(10, 4, 8, 0.38);
-      border: 1px solid rgba(246, 211, 121, 0.44);
-      border-radius: 18px;
-      padding: 17px 15px;
-      margin: 10px 0 14px;
-      font-size: 16px;
-      line-height: 1.88;
-      color: #fffaf0;
+      padding: 28px;
       text-align: center;
     }
 
-    .from-box {
-      font-size: 17px;
-      color: #ffe498;
-      border-top: 1px dashed rgba(246, 211, 121, 0.52);
-      padding-top: 13px;
+    .peek-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--crimson);
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    .peek-sub {
+      font-size: 14px;
+      color: var(--ink-soft);
       margin-top: 6px;
     }
 
-    .tap-hint {
-      font-size: 12px;
-      color: rgba(255, 234, 182, 0.8);
-      margin-top: 10px;
-    }
-
-    /* শিমারিং বাটন */
-    .btn {
-      width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: 14px;
-      font-size: 16.5px;
-      font-weight: 800;
+    /* সামনের লাল ভেলভেট মলাট */
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      border-radius: 8px 20px 20px 8px;
+      background:
+        radial-gradient(circle at 50% 36%, rgba(160, 24, 46, 0.42) 0%, rgba(160, 24, 46, 0) 62%),
+        linear-gradient(135deg, #520613 0%, #740d1f 38%, #590816 74%, #3c040d 100%);
+      box-shadow:
+        inset 16px 0 24px rgba(0, 0, 0, 0.42),
+        inset -3px 0 8px rgba(255, 224, 152, 0.14),
+        0 26px 65px rgba(0, 0, 0, 0.72);
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      transition: transform 1.08s cubic-bezier(0.28, 0.84, 0.38, 1);
+      backface-visibility: hidden;
       cursor: pointer;
-      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 36px 26px 34px;
+      text-align: center;
       overflow: hidden;
-      transition: transform 0.14s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #ffed8c 0%, #f4be1a 52%, #d88f00 100%);
-      color: #2b1200;
-      box-shadow: 0 8px 24px rgba(244, 190, 26, 0.44);
     }
 
-    .btn-gold::after {
+    .book-cover.is-opening {
+      transform: rotateY(-132deg);
+    }
+
+    /* বইয়ের বাঁ দিকের স্পাইন রেখা */
+    .book-cover::before {
       content: "";
       position: absolute;
       top: 0;
-      left: -80%;
-      width: 55%;
+      bottom: 0;
+      left: 16px;
+      width: 1px;
+      background: rgba(244, 223, 170, 0.22);
+      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ডাবল সোনালি ফয়েল বর্ডার */
+    .cover-frame-outer {
+      position: absolute;
+      inset: 14px 14px 14px 24px;
+      border: 1.2px solid rgba(226, 190, 114, 0.68);
+      border-radius: 4px 13px 13px 4px;
+      pointer-events: none;
+    }
+
+    .cover-frame-inner {
+      position: absolute;
+      inset: 20px 20px 20px 30px;
+      border: 1px solid rgba(226, 190, 114, 0.34);
+      border-radius: 2px 9px 9px 2px;
+      pointer-events: none;
+    }
+
+    .cover-kicker {
+      font-size: 10.5px;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.88;
+      margin-top: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-emblem {
+      width: 96px;
+      height: 96px;
+      filter: drop-shadow(0 0 18px rgba(244, 223, 170, 0.42));
+      animation: emblemPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes emblemPulse {
+      from { transform: scale(0.96); opacity: 0.88; }
+      to   { transform: scale(1.04); opacity: 1; }
+    }
+
+    .cover-title {
+      font-family: var(--serif);
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: 2.2px;
+      font-weight: 700;
+      background: linear-gradient(180deg, #fff5d6 0%, #e7c275 55%, #c59843 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .cover-sub {
+      font-size: 12.5px;
+      letter-spacing: 1.2px;
+      color: #f3dcab;
+      line-height: 1.6;
+      opacity: 0.92;
+    }
+
+    .cover-recipient {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 223, 170, 0.48);
+      background: rgba(255, 232, 176, 0.1);
+      color: #fff6df;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .cover-open-btn {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 6px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1.3px solid rgba(244, 223, 170, 0.85);
+      background: linear-gradient(180deg, rgba(244, 223, 170, 0.16), rgba(212, 175, 100, 0.08));
+      color: #fff3d1;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(244, 223, 170, 0.25);
+      animation: openGlow 2.1s ease-in-out infinite;
+    }
+
+    .cover-open-btn .en {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      font-weight: 700;
+    }
+
+    .cover-open-btn .bn {
+      display: block;
+      font-size: 12px;
+      margin-top: 3px;
+      color: #fae5b4;
+      font-weight: 600;
+    }
+
+    @keyframes openGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(244, 223, 170, 0.22); transform: scale(1); }
+      50%      { box-shadow: 0 0 32px rgba(244, 223, 170, 0.5); transform: scale(1.03); }
+    }
+
+    /* ===========================
+       ২. মূল ভেতরের পার্সমেন্ট অভিজ্ঞতা
+       =========================== */
+    #mainExperience {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 100, 0.13) 0%, rgba(212, 175, 100, 0) 36%),
+        radial-gradient(circle at 88% 28%, rgba(133, 18, 37, 0.07) 0%, rgba(133, 18, 37, 0) 40%),
+        linear-gradient(180deg, #fdf9f1 0%, #f9f1e2 50%, #fdf8ef 100%);
+      position: relative;
+    }
+
+    #mainExperience.is-visible {
+      display: block;
+      animation: pageFadeIn 0.75s ease forwards;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 0 42px;
+      position: relative;
+    }
+
+    /* ফ্লোটিং ভাষা বদলানো ও অডিও বাটন */
+    .lang-toggle {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 45;
+      background: rgba(74, 8, 20, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.2px solid rgba(244, 223, 170, 0.72);
+      color: #fff2d1;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 18px rgba(44, 4, 11, 0.28);
+    }
+
+    .audio-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 45;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #740d1f, #420510);
+      border: 1.6px solid var(--gold-light);
+      box-shadow: 0 10px 26px rgba(44, 4, 11, 0.42);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      border-radius: 3px;
+      background: var(--gold-light);
+      animation: eqDance 0.72s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 16px; animation-delay: 0.18s; }
+    .eq-bars span:nth-child(3) { height: 11px; animation-delay: 0.36s; }
+    .eq-bars span:nth-child(4) { height: 14px; animation-delay: 0.52s; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 4px;
+      opacity: 0.55;
+    }
+
+    @keyframes eqDance {
+      from { height: 4px; }
+      to   { height: 18px; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 55;
+      background: rgba(44, 4, 11, 0.92);
+      color: #ffefc2;
+      border: 1px solid rgba(244, 223, 170, 0.65);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* সেকশন সাধারণ স্টাইল */
+    section.block {
+      padding: 32px 20px 24px;
+      position: relative;
+      text-align: center;
+    }
+
+    .divider {
+      width: 150px;
+      height: 1px;
+      margin: 4px auto 0;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 100, 0.7), transparent);
+      position: relative;
+    }
+
+    .divider::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--cream);
+      color: var(--gold);
+      padding: 0 8px;
+      font-size: 11px;
+    }
+
+    .sec-kicker {
+      font-size: 10.5px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      color: var(--crimson);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      max-width: 320px;
+      margin: 0 auto 18px;
+    }
+
+    /* ===========================
+       সেকশন ২: গোল্ড আর্চ হিরো পাতা
+       =========================== */
+    .hero-section {
+      padding: 52px 20px 26px;
+      position: relative;
+    }
+
+    .corner-holly {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .corner-holly.tl { top: 14px; left: 10px; }
+    .corner-holly.tr { top: 14px; right: 10px; transform: scaleX(-1); }
+
+    .hero-arch-outer {
+      width: 100%;
+      max-width: 288px;
+      margin: 0 auto 22px;
+      padding: 8px;
+      border-radius: 150px 150px 14px 14px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, rgba(244, 223, 170, 0.28), rgba(244, 223, 170, 0.06));
+      box-shadow: 0 18px 40px rgba(84, 15, 28, 0.14);
+    }
+
+    .hero-arch-inner {
+      width: 100%;
+      height: 318px;
+      border-radius: 142px 142px 10px 10px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(212, 175, 100, 0.72);
+      background: radial-gradient(circle at 50% 24%, #1a4b37 0%, #0d2b20 55%, #071913 100%);
+    }
+
+    .arch-scene-svg {
+      width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
-      transform: skewX(-22deg);
-      animation: sheen 2.7s infinite;
+      display: block;
+      animation: gentleZoom 11s ease-in-out infinite alternate;
     }
 
-    @keyframes sheen {
-      0%   { left: -80%; }
-      55%  { left: 135%; }
-      100% { left: 135%; }
+    @keyframes gentleZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.05); }
     }
 
-    .btn-wa {
-      background: linear-gradient(135deg, #2fe471, #1db954);
-      color: #03220e;
-      margin-top: 11px;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.32);
+    .tw-a { animation: starFade 1.5s infinite alternate; }
+    .tw-b { animation: starFade 1.5s 0.5s infinite alternate; }
+    .tw-c { animation: starFade 1.5s 1s infinite alternate; }
+    @keyframes starFade {
+      from { opacity: 0.35; }
+      to   { opacity: 1; }
     }
 
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1.4px solid rgba(246, 211, 121, 0.72);
-      color: var(--gold-bright);
-      margin-top: 15px;
+    .hero-kicker {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--crimson);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-bn-title {
+      font-size: 20px;
+      color: var(--crimson-mid);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .recipient-pill {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.3px solid var(--gold);
+      background: linear-gradient(180deg, #fffdf8, #f7ebd3);
+      color: var(--crimson-mid);
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(156, 116, 45, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .hero-wish {
+      font-size: 14.8px;
+      line-height: 1.82;
+      color: var(--ink);
+      max-width: 340px;
+      margin: 0 auto 20px;
+    }
+
+    .scroll-cue {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold-deep);
+      font-weight: 600;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: bounceCue 1.8s ease-in-out infinite;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(5px); }
+    }
+
+    /* ===========================
+       সেকশন ৩: টেনে খোলার ট্যাসেল ও কাউন্টডাউন
+       =========================== */
+    .scroll-stage {
+      width: 100%;
+      max-width: 356px;
+      margin: 14px auto 0;
+      position: relative;
+    }
+
+    .scroll-rod {
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fcebb8 0%, #d4a64a 48%, #9b6f21 100%);
+      box-shadow: 0 5px 14px rgba(84, 52, 12, 0.28);
+      position: relative;
+      z-index: 4;
+    }
+
+    .scroll-rod::before,
+    .scroll-rod::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 16px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fff1c7 0%, #c99636 55%, #845916 100%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    .scroll-rod::before { left: -4px; }
+    .scroll-rod::after { right: -4px; }
+
+    .scroll-paper-wrap {
+      width: 90%;
+      margin: -4px auto 0;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .scroll-stage.is-open .scroll-paper-wrap {
+      max-height: 440px;
+      opacity: 1;
+    }
+
+    .scroll-paper {
+      background: linear-gradient(180deg, #fffcf6 0%, #fbf3e4 100%);
+      border-left: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      border-radius: 0 0 18px 18px;
+      padding: 24px 16px 22px;
+      box-shadow: 0 16px 32px rgba(74, 18, 26, 0.12);
+      position: relative;
+    }
+
+    .scroll-paper::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(212, 175, 100, 0.5);
+      border-radius: 0 0 12px 12px;
+      pointer-events: none;
+    }
+
+    .date-en {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      letter-spacing: 1.8px;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .date-bn {
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cd-cell {
+      background: linear-gradient(160deg, #740d1f 0%, #440511 100%);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 4px 8px;
+      color: #fff6dc;
+      box-shadow: 0 6px 14px rgba(68, 5, 17, 0.22);
+    }
+
+    .cd-val {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      display: block;
+      line-height: 1.1;
+      color: #ffeab3;
+    }
+
+    .cd-unit {
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      color: rgba(255, 234, 179, 0.85);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .cd-reached {
+      display: none;
+      background: linear-gradient(135deg, #740d1f, #4c0713);
+      color: #ffeab3;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .cal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1.2px solid var(--gold);
+      background: linear-gradient(135deg, #760d1f, #4c0613);
+      color: #fff3d2;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(76, 6, 19, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ঝুলন্ত ট্যাসেল হ্যান্ডেল */
+    .tassel-handle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -2px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.22s ease;
+    }
+
+    .tassel-handle:active {
+      cursor: grabbing;
+    }
+
+    .tassel-cord {
+      width: 3px;
+      height: 26px;
+      background: linear-gradient(180deg, #b8872d, #f1d07e);
+    }
+
+    .tassel-bead {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff0bd, #b98527);
+      border: 1px solid #8a5e14;
+      margin-top: -2px;
+    }
+
+    .tassel-skirt {
+      width: 24px;
+      height: 44px;
+      margin-top: -2px;
+      border-radius: 6px 6px 10px 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #7f0e21 0px,
+        #7f0e21 3px,
+        #4e0613 3px,
+        #4e0613 5px
+      );
+      border-top: 4px solid #e7c067;
+      box-shadow: 0 8px 14px rgba(68, 5, 17, 0.25);
+    }
+
+    .tassel-pill {
+      margin-top: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 100, 0.72);
+      background: #fffcf6;
+      color: var(--crimson);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(74, 18, 26, 0.08);
+      animation: tasselHint 1.8s ease-in-out infinite;
+    }
+
+    .scroll-stage.is-open .tassel-pill {
+      animation: none;
+    }
+
+    @keyframes tasselHint {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(4px); }
+    }
+
+    /* ===========================
+       সেকশন ৪: সোয়াইপযোগ্য ৪টি শুভেচ্ছা কার্ড
+       =========================== */
+    .wish-deck-wrap {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .wish-viewport {
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 6px 2px 14px;
+    }
+
+    .wish-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wish-slide {
+      min-width: 100%;
+      padding: 0 6px;
+    }
+
+    .wish-card {
+      border-radius: 22px;
+      padding: 28px 22px 26px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(244, 223, 170, 0.78);
+      box-shadow: 0 16px 32px rgba(56, 14, 22, 0.18);
+    }
+
+    .wish-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 240, 200, 0.35);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .theme-gold {
+      background: linear-gradient(155deg, #f8e3ab 0%, #e4bd6d 55%, #c7963d 100%);
+      color: #3d1d06;
+    }
+    .theme-gold .wc-en { color: #6c3f0d; }
+    .theme-gold .wc-text { color: #3f2008; }
+
+    .theme-crimson {
+      background: linear-gradient(155deg, #8b1328 0%, #5b0918 58%, #3c040e 100%);
+      color: #fff6df;
+    }
+
+    .theme-pine {
+      background: linear-gradient(155deg, #1b543b 0%, #103827 58%, #092318 100%);
+      color: #f6fff8;
+    }
+
+    .theme-berry {
+      background: linear-gradient(155deg, #8b3a55 0%, #5f2137 58%, #3e1121 100%);
+      color: #fff4f8;
+    }
+
+    .wc-icon {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 12px;
+    }
+
+    .wc-title {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .wc-en {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+
+    .wc-text {
+      font-size: 14px;
+      line-height: 1.75;
+      opacity: 0.95;
+    }
+
+    .deck-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .deck-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.2px solid var(--gold);
+      background: #fffcf6;
+      color: var(--crimson);
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(74, 18, 26, 0.08);
+    }
+
+    .deck-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .deck-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(156, 116, 45, 0.3);
+      transition: width 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+
+    .deck-dot.active {
+      width: 22px;
+      background: var(--crimson);
+    }
+
+    /* ===========================
+       সেকশন ৫: আর্চ-ফ্রেম আনর্যাপ উপহার কার্ড
+       =========================== */
+    .gifts-rail {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px 26px 14px;
+      scrollbar-width: none;
+    }
+    .gifts-rail::-webkit-scrollbar { display: none; }
+
+    .gift-arch-card {
+      flex: 0 0 248px;
+      scroll-snap-align: center;
+      border-radius: 132px 132px 18px 18px;
+      padding: 7px;
+      border: 1.5px solid var(--gold);
+      background: #fffcf5;
+      box-shadow: 0 14px 28px rgba(68, 12, 24, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-arch-card:active {
+      transform: scale(0.98);
+    }
+
+    .gift-arch-body {
+      height: 286px;
+      border-radius: 124px 124px 12px 12px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 18px;
+      text-align: center;
+      transition: background 0.45s ease;
+    }
+
+    .gift-arch-card.g1 .gift-arch-body {
+      background: linear-gradient(160deg, #7f1023 0%, #4b0713 100%);
+      color: #fff6df;
+    }
+    .gift-arch-card.g2 .gift-arch-body {
+      background: linear-gradient(160deg, #174c35 0%, #0b2b1d 100%);
+      color: #f4fff7;
+    }
+    .gift-arch-card.g3 .gift-arch-body {
+      background: linear-gradient(160deg, #7d364f 0%, #4a1729 100%);
+      color: #fff4f8;
+    }
+
+    /* ফিতের ক্রস ডিজাইন */
+    .ribbon-v, .ribbon-h {
+      position: absolute;
+      background: linear-gradient(180deg, #f9e4a9, #cfa046);
+      opacity: 0.85;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+    .ribbon-v { top: 0; bottom: 0; left: 50%; width: 12px; transform: translateX(-50%); }
+    .ribbon-h { left: 0; right: 0; top: 47%; height: 12px; transform: translateY(-50%); }
+
+    .gift-arch-card.unwrapped .ribbon-v,
+    .gift-arch-card.unwrapped .ribbon-h {
+      opacity: 0;
+      transform: scale(1.25);
+    }
+
+    .gift-arch-card.unwrapped .gift-arch-body {
+      background: linear-gradient(180deg, #fffdf8 0%, #f7ebd4 100%);
+      color: var(--ink);
+    }
+
+    .gift-front, .gift-revealed {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gift-revealed {
+      display: none;
+      animation: giftRevealAnim 0.55s ease forwards;
+    }
+
+    .gift-arch-card.unwrapped .gift-front { display: none; }
+    .gift-arch-card.unwrapped .gift-revealed { display: flex; }
+
+    @keyframes giftRevealAnim {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .gift-badge-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(26, 6, 10, 0.72);
+      border: 1.5px solid var(--gold-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .gift-tap-pill {
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(20, 4, 8, 0.74);
+      border: 1px solid rgba(244, 223, 170, 0.8);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff2ce;
+    }
+
+    .gift-tap-en {
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      margin-top: 6px;
+      opacity: 0.86;
+    }
+
+    .gift-rev-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .gift-rev-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .gift-rev-text {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .gift-caption {
+      font-size: 11.5px;
+      color: var(--gold-deep);
+      font-weight: 600;
+      margin-top: 8px;
+      padding-bottom: 4px;
+      letter-spacing: 0.6px;
+    }
+
+    /* ===========================
+       সেকশন ৬: গ্র্যান্ড ক্লোজিং কার্ড
+       =========================== */
+    .closing-card {
+      width: 100%;
+      max-width: 358px;
+      margin: 6px auto 0;
+      border-radius: 26px;
+      padding: 32px 22px 26px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(168, 28, 52, 0.45) 0%, rgba(168, 28, 52, 0) 58%),
+        linear-gradient(165deg, #6b0b1b 0%, #440511 60%, #2a030a 100%);
+      border: 1.6px solid rgba(244, 223, 170, 0.85);
+      color: #fff6e0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(44, 4, 11, 0.36);
+    }
+
+    .closing-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(244, 223, 170, 0.34);
+      border-radius: 19px;
+      pointer-events: none;
+    }
+
+    .closing-bell {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      display: block;
+      filter: drop-shadow(0 0 16px rgba(255, 224, 130, 0.48));
+      animation: bellSwing 2.6s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      25%      { transform: rotate(7deg); }
+      75%      { transform: rotate(-7deg); }
+    }
+
+    .closing-title {
+      font-family: var(--serif);
+      font-size: 27px;
+      color: #ffefc2;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .closing-msg {
       font-size: 14.5px;
-      padding: 12px 14px;
+      line-height: 1.85;
+      color: #faead0;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* নাম লিখে আলাদা লিঙ্ক বানানোর প্যানেল (শুধু মূল লিঙ্কে দেখাবে) */
-    .maker {
-      margin-top: 14px;
-      background: rgba(10, 4, 9, 0.76);
-      border: 1px solid rgba(246, 211, 121, 0.5);
-      border-radius: 18px;
-      padding: 15px 13px;
+    .closing-sign {
+      font-size: 16px;
+      color: #ffe39b;
+      font-weight: 700;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.14s ease;
+    }
+    .action-btn:active { transform: scale(0.97); }
+
+    .btn-confetti {
+      background: linear-gradient(135deg, #fbe39b 0%, #dfb052 55%, #c28e30 100%);
+      color: #361603;
+      box-shadow: 0 8px 20px rgba(223, 176, 82, 0.34);
+    }
+
+    .btn-wa-share {
+      margin-top: 11px;
+      background: linear-gradient(135deg, #1b6b45, #11492e);
+      border: 1.2px solid rgba(244, 223, 170, 0.52);
+      color: #f4fff8;
+      box-shadow: 0 8px 18px rgba(17, 73, 46, 0.32);
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      margin-top: 18px;
+      opacity: 0.78;
+    }
+
+    /* ===========================
+       শুধু মূল লিঙ্কে: আলাদা লিঙ্ক বানানোর বক্স
+       =========================== */
+    .maker-wrap {
+      width: 100%;
+      max-width: 358px;
+      margin: 18px auto 0;
+      text-align: center;
+    }
+
+    .maker-toggle-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1.3px dashed var(--gold-deep);
+      background: #fffcf6;
+      color: var(--crimson);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .maker-panel {
+      margin-top: 12px;
+      background: #fffdf8;
+      border: 1.4px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px 14px;
       text-align: left;
+      box-shadow: 0 12px 26px rgba(74, 18, 26, 0.1);
     }
 
     .maker-tip {
-      font-size: 12.5px;
-      color: #ffe8ad;
-      background: rgba(255, 220, 124, 0.12);
-      border: 1px dashed rgba(255, 220, 124, 0.45);
+      font-size: 12px;
+      color: var(--crimson-mid);
+      background: #faf0da;
       border-radius: 10px;
       padding: 8px 10px;
       margin-bottom: 10px;
@@ -569,282 +1244,577 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 8px 0 11px;
+      margin: 6px 0 10px;
     }
 
     .chip {
-      background: rgba(255, 228, 156, 0.15);
-      border: 1px solid rgba(255, 228, 156, 0.48);
-      color: #fff5d8;
-      font-size: 12.5px;
-      padding: 6px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
+      border: 1px solid rgba(156, 116, 45, 0.5);
+      background: #fdf6e8;
+      color: var(--crimson-mid);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .maker label {
+    .maker-panel label {
       display: block;
-      font-size: 13px;
-      color: #f9e2a8;
-      margin: 10px 0 5px;
+      font-size: 12.5px;
       font-weight: 700;
+      color: var(--crimson);
+      margin: 9px 0 4px;
     }
 
-    .maker input, .maker select {
+    .maker-panel input,
+    .maker-panel select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1.2px solid #f0c975;
-      background: #fffdf8;
-      color: #161616;
-      font-size: 15px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.2px solid rgba(156, 116, 45, 0.55);
+      background: #ffffff;
+      color: #1f1416;
+      font-size: 14.5px;
+      font-family: var(--sans);
     }
 
-    .status {
-      font-size: 13px;
-      color: #95ffb6;
+    .maker-status {
+      font-size: 12.5px;
+      font-weight: 700;
       text-align: center;
       margin-top: 10px;
-      font-weight: 700;
       min-height: 18px;
-      line-height: 1.5;
+      color: #14633a;
     }
 
-    .status.warn {
-      color: #ffcf6e;
+    .maker-status.warn {
+      color: #b0182b;
     }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- রাতের আকাশ, অরোরা ও চাঁদ -->
-  <div class="sky-layer" aria-hidden="true">
-    <div class="aurora"></div>
-    <div class="moon"></div>
-  </div>
-
-  <!-- উড়ন্ত সান্তার স্লেজ ও হরিণ -->
-  <div class="sleigh-track" aria-hidden="true">
-    <svg class="sleigh" viewBox="0 0 240 64" fill="none">
-      <g fill="#ffebb0">
-        <circle cx="34" cy="40" r="2.2" fill="#ffe066" opacity="0.75"/>
-        <circle cx="22" cy="43" r="1.8" fill="#ffffff" opacity="0.65"/>
-        <circle cx="12" cy="41" r="1.4" fill="#ffe066" opacity="0.5"/>
-        <circle cx="42" cy="34" r="1.6" fill="#ffffff" opacity="0.6"/>
-        <ellipse cx="198" cy="37" rx="10" ry="5"/>
-        <circle cx="210" cy="29" r="4"/>
-        <circle cx="214" cy="29" r="1.6" fill="#ff5454"/>
-        <path d="M209 25 L212 18 M211 24 L216 19" stroke="#ffebb0" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M192 41 L188 49 M204 41 L209 49" stroke="#ffebb0" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="160" cy="39" rx="10" ry="5"/>
-        <circle cx="172" cy="31" r="4"/>
-        <path d="M171 27 L174 20 M173 26 L178 21" stroke="#ffebb0" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M154 43 L150 51 M166 43 L171 51" stroke="#ffebb0" stroke-width="2" stroke-linecap="round"/>
-        <path d="M118 35 Q158 33 200 32" stroke="#ffd86b" stroke-width="1.2" fill="none"/>
-        <path d="M66 39 C66 25 76 25 86 29 L112 29 C122 29 126 37 120 43 L70 43 Z"/>
-        <path d="M60 47 Q94 52 128 45" stroke="#ffd86b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <circle cx="90" cy="21" r="6"/>
-        <path d="M84 17 L90 9 L97 17 Z" fill="#ff5454"/>
-        <circle cx="90" cy="9" r="2" fill="#ffffff"/>
-        <circle cx="76" cy="26" r="7" fill="#d9383a"/>
-      </g>
-    </svg>
-  </div>
-
-  <!-- ওপরের রঙিন আলোর মালা -->
-  <div class="lights" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-  </div>
-
-  <!-- নিচের বরফে ঢাকা পাহাড় -->
-  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,122 Q280,45 580,115 T1180,95 T1440,125 L1440,200 L0,200 Z" fill="#0b2e26"/>
-    <path d="M0,152 Q360,88 760,155 T1440,132 L1440,200 L0,200 Z" fill="#061f1a"/>
-  </svg>
-
-  <!-- তুষারপাত, তারা, বোকেহ ও ঝিলিক -->
+  <!-- তুষারপাত ও কনফেটি ক্যানভাস -->
   <canvas id="fxCanvas"></canvas>
 
-  <!-- আসল MP3 গান -->
+  <!-- আসল MP3 গান (GitHub-এর christmas ফোল্ডার থেকে) -->
   <audio id="bgMusic" src="./song.mp3" loop preload="auto" playsinline></audio>
 
-  <!-- সাউন্ড কন্ট্রোল -->
-  <button id="soundToggle" type="button" class="sound-btn" onclick="toggleMusic()">
-    <span id="eqBars" class="eq"><span></span><span></span><span></span></span>
-    <span id="soundLabel">গান চলছে</span>
+  <!-- ভাষা বদলানোর ফ্লোটিং বাটন -->
+  <button id="langBtn" type="button" class="lang-toggle" onclick="toggleLang()">বাংলা / EN</button>
+
+  <!-- নিচে ডানদিকে ভাসমান অডিও ইকুয়ালাইজার বাটন -->
+  <button id="audioBtn" type="button" class="audio-fab" onclick="toggleMusic()" aria-label="Play or pause music">
+    <span id="eqBars" class="eq-bars">
+      <span></span><span></span><span></span><span></span>
+    </span>
   </button>
 
-  <div class="wrap">
-    <!-- পর্দা ১: বন্ধ উপহারের কভার -->
-    <div id="coverCard" class="card card-enter">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
+  <!-- ছোট নোটিফিকেশন টোস্ট -->
+  <div id="toast" class="toast"></div>
 
-      <div class="badge">✨ ২৫শে ডিসেম্বর ২০২৬ ✨</div>
-
-      <div class="gift-stage" onclick="openCard()">
-        <div class="gift-halo"></div>
-        <svg class="gift-svg" viewBox="0 0 120 120" aria-hidden="true">
-          <rect x="22" y="48" width="76" height="58" rx="9" fill="#d92038" stroke="#f7d378" stroke-width="2.5"/>
-          <rect x="16" y="34" width="88" height="20" rx="6" fill="#ef2d47" stroke="#f7d378" stroke-width="2.5"/>
-          <rect x="53" y="34" width="14" height="72" fill="#f5c956"/>
-          <rect x="22" y="68" width="76" height="12" fill="#f5c956"/>
-          <path d="M60 34 C44 10 24 22 38 34 Z" fill="#ffdf7a" stroke="#d49317" stroke-width="2"/>
-          <path d="M60 34 C76 10 96 22 82 34 Z" fill="#ffdf7a" stroke="#d49317" stroke-width="2"/>
-          <circle cx="60" cy="34" r="7" fill="#ffe99c" stroke="#d49317" stroke-width="2"/>
+  <!-- ============================================
+       ১. লাল ভেলভেট ৩ডি বুক কভার (ট্যাপ করে খুলুন)
+       ============================================ -->
+  <div id="bookStage">
+    <div class="book-shell">
+      <!-- মলাটের নিচে ক্রিম পাতা -->
+      <div class="book-inner-peek">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="32,6 37,25 56,30 37,35 32,54 27,35 8,30 27,25" fill="#d4af64"/>
         </svg>
+        <div class="peek-title">Merry Christmas</div>
+        <div class="peek-sub">শুভ বড়দিন ২০২৬</div>
       </div>
 
-      <h1>বড়দিনের বিশেষ উপহার</h1>
-      <div id="coverName" class="guest-plate">প্রিয়জন</div>
-      <p class="sub">শীতের মিষ্টি আবহে আপনার জন্য রয়েছে একটি আন্তরিক শুভেচ্ছা ও বড়দিনের গান। নিচের বাটনে ট্যাপ করে উপহারটি খুলুন!</p>
-      <button type="button" class="btn btn-gold" onclick="openCard()">🎁 উপহারটি খুলুন ও গান শুনুন 🎶</button>
-    </div>
+      <!-- সামনের ভেলভেট মলাট -->
+      <div id="bookCover" class="book-cover" onclick="openBook()">
+        <div class="cover-frame-outer"></div>
+        <div class="cover-frame-inner"></div>
 
-    <!-- পর্দা ২: খোলা সিনেম্যাটিক কার্ড -->
-    <div id="mainCard" class="card hidden">
-      <span class="corner tl"></span><span class="corner tr"></span>
-      <span class="corner bl"></span><span class="corner br"></span>
+        <div class="cover-kicker">A FESTIVE KEEPSAKE</div>
 
-      <div class="badge">❄️ মেরি ক্রিসমাস ২০২৬ ❄️</div>
+        <div class="cover-center">
+          <!-- সোনালি তারা প্রতীক -->
+          <svg class="cover-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="44" stroke="#f0d592" stroke-width="1" stroke-dasharray="2.5 4" opacity="0.7"/>
+            <circle cx="60" cy="60" r="32" stroke="#f0d592" stroke-width="0.8" opacity="0.45"/>
+            <polygon points="60,12 67,48 104,60 67,72 60,108 53,72 16,60 53,48" fill="url(#starGrad)"/>
+            <polygon points="60,28 65,53 90,60 65,67 60,92 55,67 30,60 55,53" fill="#fff7dd" opacity="0.7"/>
+            <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+            <defs>
+              <linearGradient id="starGrad" x1="60" y1="12" x2="60" y2="108" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff6d6"/>
+                <stop offset="0.55" stop-color="#e3bc68"/>
+                <stop offset="1" stop-color="#b5832c"/>
+              </linearGradient>
+            </defs>
+          </svg>
 
-      <!-- সোনালি তারা ও উপহারসহ আলোকিত ক্রিসমাস ট্রি -->
-      <div class="tree-stage">
-        <div class="tree-aura"></div>
-        <svg class="tree-svg" viewBox="0 0 150 162" aria-hidden="true">
-          <circle class="star-pulse" cx="75" cy="18" r="16" fill="rgba(255, 224, 112, 0.28)"/>
-          <polygon class="star-pulse" points="75,3 79.5,14 91,14.5 82,21.5 85,33 75,26 65,33 68,21.5 59,14.5 70.5,14" fill="#ffe066" stroke="#fff8d6" stroke-width="1.2"/>
-
-          <polygon points="75,26 42,68 108,68" fill="#1b8a4b" stroke="#4ed183" stroke-width="1.2"/>
-          <polygon points="75,48 30,98 120,98" fill="#14733e" stroke="#42bd73" stroke-width="1.2"/>
-          <polygon points="75,74 18,128 132,128" fill="#0d5b30" stroke="#35a662" stroke-width="1.2"/>
-
-          <path d="M52,55 Q64,62 75,56 Q86,62 98,55" stroke="rgba(255,255,255,0.58)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-          <path d="M40,86 Q58,95 75,87 Q92,95 110,86" stroke="rgba(255,255,255,0.58)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-
-          <path d="M54,54 Q75,66 96,58" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-          <path d="M42,84 Q75,100 108,88" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-          <path d="M30,114 Q75,132 120,116" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
-
-          <rect x="65" y="128" width="20" height="22" rx="3" fill="#703e1c"/>
-
-          <rect x="32" y="132" width="24" height="18" rx="3" fill="#e53935" stroke="#ffd966" stroke-width="1.4"/>
-          <rect x="42" y="132" width="4" height="18" fill="#ffd966"/>
-          <rect x="94" y="134" width="24" height="16" rx="3" fill="#29b6f6" stroke="#fff3c4" stroke-width="1.4"/>
-          <rect x="104" y="134" width="4" height="16" fill="#fff3c4"/>
-
-          <circle class="tw1" cx="68" cy="48" r="4.2" fill="#ff4d4d"/>
-          <circle class="tw2" cx="84" cy="57" r="4" fill="#ffd84d"/>
-          <circle class="tw3" cx="56" cy="78" r="4.5" fill="#5cd6ff"/>
-          <circle class="tw1" cx="76" cy="76" r="4.2" fill="#ff73c6"/>
-          <circle class="tw2" cx="95" cy="84" r="4.5" fill="#ff4d4d"/>
-          <circle class="tw3" cx="44" cy="108" r="4.8" fill="#ffd84d"/>
-          <circle class="tw1" cx="67" cy="105" r="4.5" fill="#4dff88"/>
-          <circle class="tw2" cx="88" cy="110" r="4.8" fill="#5cd6ff"/>
-          <circle class="tw3" cx="108" cy="112" r="4.5" fill="#ff4d4d"/>
-        </svg>
-      </div>
-
-      <h1 id="wishTitle">শুভ বড়দিন!</h1>
-
-      <!-- লাইভ কাউন্টডাউন -->
-      <div id="countdownBox" class="countdown-box">
-        <div id="cdTitle" class="cd-title">⏳ বড়দিন আসতে আর বাকি</div>
-        <div id="cdGrid" class="cd-grid">
-          <div class="cd-item"><span id="cdD" class="cd-num">০</span><span class="cd-lbl">দিন</span></div>
-          <div class="cd-item"><span id="cdH" class="cd-num">০</span><span class="cd-lbl">ঘণ্টা</span></div>
-          <div class="cd-item"><span id="cdM" class="cd-num">০</span><span class="cd-lbl">মিনিট</span></div>
-          <div class="cd-item"><span id="cdS" class="cd-num">০</span><span class="cd-lbl">সেকেন্ড</span></div>
-        </div>
-      </div>
-
-      <div id="wishBody" class="wish-box"></div>
-      <div id="fromLine" class="from-box"></div>
-      <div class="tap-hint">✨ পর্দায় যেখানে খুশি ট্যাপ করে ঝিলিক দেখুন ✨</div>
-
-      <!-- শুধু মূল লিঙ্কে (name না থাকলে) এই বাটন ও ফর্ম দেখাবে; পাঠানো কার্ডে দেখাবে না -->
-      <button id="openMakerBtn" type="button" class="btn btn-soft" onclick="toggleMaker()">🎁 কারও নামে কার্ড বানিয়ে পাঠান</button>
-
-      <div id="makerBox" class="maker hidden">
-        <div class="maker-tip">💡 টিপস: আগে নাম, পরে সম্পর্ক লিখুন — যেমন <b>শুভদীপ দাদা</b>, <b>তপন কাকু</b> বা বন্ধুর ডাকনাম। পাঠানো লিঙ্কে এই ফর্মটা আর দেখাবে না।</div>
-
-        <label>এক ট্যাপে সম্পর্ক বেছে নিন:</label>
-        <div class="chips">
-          <button type="button" class="chip" onclick="quickPick('বড় মামা','elder')">বড় মামা</button>
-          <button type="button" class="chip" onclick="quickPick('মামা','elder')">মামা</button>
-          <button type="button" class="chip" onclick="quickPick('কাকু','elder')">কাকু</button>
-          <button type="button" class="chip" onclick="quickPick('জেঠু','elder')">জেঠু</button>
-          <button type="button" class="chip" onclick="quickPick('পিসি','elder')">পিসি</button>
-          <button type="button" class="chip" onclick="quickPick('পিসেমশাই','elder')">পিসেমশাই</button>
-          <button type="button" class="chip" onclick="quickPick('দাদাবাবু','dadababu')">দাদাবাবু</button>
-          <button type="button" class="chip" onclick="quickPick('দাদা','dada')">দাদা</button>
-          <button type="button" class="chip" onclick="quickPick('দিদি','dada')">দিদি</button>
-          <button type="button" class="chip" onclick="quickPick('বন্ধু','friend')">বন্ধু</button>
-          <button type="button" class="chip" onclick="quickPick('ভাই','kid')">ভাই</button>
-          <button type="button" class="chip" onclick="quickPick('বোন','kid')">বোন</button>
+          <div class="cover-title">MERRY<br/>CHRISTMAS</div>
+          <div id="coverSub" class="cover-sub">শুভ বড়দিন ২০২৬ • A FESTIVE GREETING</div>
+          <div id="coverGuest" class="cover-recipient">প্রিয় প্রিয়জন</div>
         </div>
 
-        <label>যাকে পাঠাবেন তার নাম বা ডাকনাম:</label>
-        <input id="inName" type="text" placeholder="যেমন: শুভদীপ দাদা, তপন কাকু বা বন্ধুর নাম" />
-
-        <label>সম্পর্ক ও শুভেচ্ছার ধরন:</label>
-        <select id="inRel">
-          <option value="elder">গুরুজন (মামা, কাকু, জেঠু, পিসি - প্রণাম)</option>
-          <option value="dadababu">দাদাবাবু / শ্রদ্ধেয়জন (আপনি)</option>
-          <option value="dada">দাদা / দিদি (তুমি)</option>
-          <option value="friend">বন্ধু (তুমি)</option>
-          <option value="closefriend">কাছের বন্ধু (তুই)</option>
-          <option value="kid">ছোট ভাই-বোন (আদর ও চকলেট)</option>
-        </select>
-
-        <label>আপনার নাম:</label>
-        <input id="inFrom" type="text" value="বিজয়" />
-
-        <button type="button" class="btn btn-wa" onclick="shareWA()">📲 সরাসরি WhatsApp-এ পাঠান</button>
-        <button type="button" class="btn btn-gold" style="margin-top:9px;" onclick="copyMessage()">📋 মেসেজ ও লিঙ্ক কপি করুন</button>
-        <button type="button" class="btn btn-soft" style="margin-top:9px;" onclick="previewCard()">👀 ওনার নামের কার্ডটি এখানেই দেখুন</button>
-        <div id="statusMsg" class="status"></div>
+        <button type="button" class="cover-open-btn" onclick="event.stopPropagation(); openBook();">
+          <span class="en">TAP THE BOOK TO OPEN</span>
+          <span class="bn">খোলার জন্য ট্যাপ করুন ✨</span>
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- ============================================
+       ২. বই খোলার পরের মূল লাক্সারি পাতাগুলো
+       ============================================ -->
+  <main id="mainExperience">
+    <div class="page-shell">
+
+      <!-- সেকশন ২: গোল্ড আর্চ হিরো -->
+      <section class="hero-section">
+        <!-- কোণের সোনালি পাতার নকশা -->
+        <svg class="corner-holly tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M12,12 C28,12 40,22 44,38 C28,36 16,26 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.12)"/>
+          <path d="M12,12 C14,32 24,46 42,50 C38,34 28,20 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.08)"/>
+          <circle cx="24" cy="24" r="3" fill="#8b1328"/>
+          <circle cx="31" cy="20" r="2.4" fill="#d4af64"/>
+        </svg>
+        <svg class="corner-holly tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M12,12 C28,12 40,22 44,38 C28,36 16,26 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.12)"/>
+          <path d="M12,12 C14,32 24,46 42,50 C38,34 28,20 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.08)"/>
+          <circle cx="24" cy="24" r="3" fill="#8b1328"/>
+          <circle cx="31" cy="20" r="2.4" fill="#d4af64"/>
+        </svg>
+
+        <!-- গোল্ড আর্চ ও আলোকিত ক্রিসমাস ট্রি -->
+        <div class="hero-arch-outer">
+          <div class="hero-arch-inner">
+            <svg class="arch-scene-svg" viewBox="0 0 280 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="skyGlow" cx="50%" cy="28%" r="65%">
+                  <stop offset="0%" stop-color="#235b43"/>
+                  <stop offset="55%" stop-color="#0f3023"/>
+                  <stop offset="100%" stop-color="#071a13"/>
+                </radialGradient>
+                <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#fff4c4" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#226849"/>
+                  <stop offset="100%" stop-color="#0d3a27"/>
+                </linearGradient>
+              </defs>
+              <rect width="280" height="320" fill="url(#skyGlow)"/>
+
+              <!-- রাতের তারা -->
+              <circle class="tw-a" cx="56" cy="70" r="1.8" fill="#ffeab3"/>
+              <circle class="tw-b" cx="218" cy="64" r="1.6" fill="#ffffff"/>
+              <circle class="tw-c" cx="84" cy="42" r="1.3" fill="#ffeab3"/>
+              <circle class="tw-a" cx="196" cy="46" r="1.4" fill="#ffeab3"/>
+              <circle class="tw-b" cx="44" cy="142" r="1.5" fill="#ffffff"/>
+              <circle class="tw-c" cx="236" cy="134" r="1.6" fill="#ffeab3"/>
+              <circle class="tw-a" cx="68" cy="192" r="1.2" fill="#ffffff"/>
+              <circle class="tw-b" cx="216" cy="184" r="1.3" fill="#ffeab3"/>
+
+              <!-- চাঁদ -->
+              <circle cx="218" cy="92" r="18" fill="rgba(255, 240, 195, 0.16)"/>
+              <circle cx="218" cy="92" r="11" fill="#fff5d4" opacity="0.9"/>
+
+              <!-- ক্রিসমাস ট্রির পেছনের জ্যোতি -->
+              <circle cx="140" cy="64" r="34" fill="url(#starAura)"/>
+
+              <!-- ক্রিসমাস ট্রি -->
+              <polygon points="140,74 96,138 184,138" fill="url(#treeGrad)" stroke="#e6c474" stroke-width="1.4"/>
+              <polygon points="140,112 78,192 202,192" fill="url(#treeGrad)" stroke="#e6c474" stroke-width="1.4"/>
+              <polygon points="140,154 58,248 222,248" fill="url(#treeGrad)" stroke="#e6c474" stroke-width="1.4"/>
+
+              <!-- সোনালি আলোর মালা -->
+              <path d="M108,126 Q140,142 172,126" stroke="#f7da8d" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
+              <path d="M90,176 Q140,198 190,176" stroke="#f7da8d" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
+              <path d="M72,230 Q140,256 208,230" stroke="#f7da8d" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
+
+              <!-- গাছের কাণ্ড -->
+              <rect x="128" y="248" width="24" height="28" rx="3" fill="#6b3b1c" stroke="#c89a4b" stroke-width="1"/>
+
+              <!-- শীর্ষের সোনালি তারা -->
+              <polygon points="140,46 144.5,58 157,59 147,67 150.5,79 140,72 129.5,79 133,67 123,59 135.5,58" fill="#ffe794" stroke="#fff9e2" stroke-width="1"/>
+
+              <!-- ঝিলমিল বল -->
+              <circle class="tw-a" cx="128" cy="116" r="4" fill="#e63946"/>
+              <circle class="tw-b" cx="154" cy="122" r="3.6" fill="#ffd966"/>
+              <circle class="tw-c" cx="114" cy="164" r="4.2" fill="#ffd966"/>
+              <circle class="tw-a" cx="144" cy="160" r="4" fill="#fff5d6"/>
+              <circle class="tw-b" cx="168" cy="172" r="4.2" fill="#e63946"/>
+              <circle class="tw-c" cx="98" cy="218" r="4.4" fill="#e63946"/>
+              <circle class="tw-a" cx="134" cy="216" r="4.2" fill="#ffd966"/>
+              <circle class="tw-b" cx="164" cy="222" r="4.4" fill="#fff5d6"/>
+              <circle class="tw-c" cx="186" cy="232" r="4" fill="#e63946"/>
+
+              <!-- নিচের বরফের ঢিবি -->
+              <path d="M0,276 Q75,256 145,274 T280,268 L280,320 L0,320 Z" fill="#f9f3e8"/>
+              <path d="M0,292 Q105,272 200,290 T280,284 L280,320 L0,320 Z" fill="#ffffff" opacity="0.88"/>
+
+              <!-- বরফের ওপর ছোট উপহার -->
+              <rect x="92" y="256" width="22" height="18" rx="3" fill="#9c1428" stroke="#f0d07e" stroke-width="1.2"/>
+              <rect x="101" y="256" width="4" height="18" fill="#f0d07e"/>
+              <rect x="166" y="258" width="24" height="16" rx="3" fill="#c89b3c" stroke="#fff6d6" stroke-width="1.2"/>
+              <rect x="176" y="258" width="4" height="16" fill="#7c0e20"/>
+            </svg>
+          </div>
+        </div>
+
+        <div id="heroKicker" class="hero-kicker">WARMEST WISHES</div>
+        <h1 class="hero-title">Merry Christmas</h1>
+        <div id="heroBnTitle" class="hero-bn-title">শুভ বড়দিন</div>
+        <div id="heroGuestPill" class="recipient-pill">প্রিয় প্রিয়জন</div>
+        <p id="heroWishText" class="hero-wish"></p>
+
+        <div id="scrollCue" class="scroll-cue">
+          <span>SCROLL • নিচে স্ক্রল করুন</span>
+          <span>⌄</span>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- সেকশন ৩: টেনে খোলার ট্যাসেল ও লাইভ কাউন্টডাউন -->
+      <section class="block">
+        <div id="cdKicker" class="sec-kicker">SAVE THE DATE</div>
+        <h2 id="cdHeading" class="sec-title">বিশেষ দিনটির অপেক্ষা</h2>
+        <p id="cdSub" class="sec-sub">নিচের লাল ট্যাসেলটি নিচে টানুন অথবা ট্যাপ করে বিশেষ দিনটির কাউন্টডাউন খুলুন</p>
+
+        <div id="scrollStage" class="scroll-stage">
+          <div class="scroll-rod"></div>
+
+          <div class="scroll-paper-wrap">
+            <div class="scroll-paper">
+              <div class="date-en">FRIDAY, 25 DECEMBER 2026</div>
+              <div id="dateBn" class="date-bn">শুক্রবার, ২৫ ডিসেম্বর ২০২৬</div>
+
+              <div id="cdGrid" class="cd-row">
+                <div class="cd-cell"><span id="cdD" class="cd-val">00</span><span class="cd-unit">DAYS</span></div>
+                <div class="cd-cell"><span id="cdH" class="cd-val">00</span><span class="cd-unit">HRS</span></div>
+                <div class="cd-cell"><span id="cdM" class="cd-val">00</span><span class="cd-unit">MINS</span></div>
+                <div class="cd-cell"><span id="cdS" class="cd-val">00</span><span class="cd-unit">SEC</span></div>
+              </div>
+              <div id="cdReached" class="cd-reached">🎉 Merry Christmas! আজ শুভ বড়দিন! 🎉</div>
+
+              <button id="calBtn" type="button" class="cal-btn" onclick="downloadICS()">
+                <span>📅</span>
+                <span id="calBtnText">ADD TO CALENDAR (.ICS)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="tasselHandle" class="tassel-handle">
+            <div class="tassel-cord"></div>
+            <div class="tassel-bead"></div>
+            <div class="tassel-skirt"></div>
+            <div id="tasselLabel" class="tassel-pill">টেনে খুলুন • Pull to Reveal ↓</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- সেকশন ৪: সোয়াইপযোগ্য ৪টি শুভেচ্ছা কার্ড -->
+      <section class="block">
+        <div id="deckKicker" class="sec-kicker">SWIPE THROUGH THE WISHES</div>
+        <h2 id="deckHeading" class="sec-title">বড়দিনের শুভেচ্ছা বার্তা</h2>
+
+        <div id="wishDeck" class="wish-deck-wrap">
+          <div class="wish-viewport">
+            <div id="wishTrack" class="wish-track">
+              <!-- কার্ড ১: শান্তি ও আনন্দ -->
+              <div class="wish-slide">
+                <div class="wish-card theme-gold">
+                  <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <polygon points="24,4 28,19 43,24 28,29 24,44 20,29 5,24 20,19" stroke="#5c3409" stroke-width="1.8" fill="rgba(255,255,255,0.4)"/>
+                  </svg>
+                  <div class="wc-title" data-bn="শান্তি ও আনন্দ" data-en="Peace & Joy">শান্তি ও আনন্দ</div>
+                  <div class="wc-en">PEACE &amp; JOY</div>
+                  <p class="wc-text" data-bn="আপনার প্রতিটি সকাল শুরু হোক প্রশান্তি নিয়ে, আর প্রতিটি দিন ভরে উঠুক নির্মল আনন্দে। May peace and joy fill your home." data-en="May every morning greet you with quiet peace, and may pure joy brighten every corner of your home.">আপনার প্রতিটি সকাল শুরু হোক প্রশান্তি নিয়ে, আর প্রতিটি দিন ভরে উঠুক নির্মল আনন্দে। May peace and joy fill your home.</p>
+                </div>
+              </div>
+
+              <!-- কার্ড ২: ভালোবাসা ও পরিবার -->
+              <div class="wish-slide">
+                <div class="wish-card theme-crimson">
+                  <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24,40 C24,40 8,29 8,17.5 C8,12 12.5,8 17.5,8 C20.8,8 23.1,9.8 24,12 C24.9,9.8 27.2,8 30.5,8 C35.5,8 40,12 40,17.5 C40,29 24,40 24,40 Z" stroke="#f4dfaa" stroke-width="1.8" fill="rgba(244,223,170,0.18)"/>
+                  </svg>
+                  <div class="wc-title" data-bn="ভালোবাসা ও পরিবার" data-en="Love & Family">ভালোবাসা ও পরিবার</div>
+                  <div class="wc-en">LOVE &amp; FAMILY</div>
+                  <p class="wc-text" data-bn="প্রিয়জনদের সান্নিধ্য, মিষ্টি হাসি আর অটুট বন্ধনে খুব সুন্দর কাটুক এবারের উৎসব। Cherish warm moments with loved ones." data-en="May your celebration be filled with warm embraces, shared laughter, and unforgettable time with loved ones.">প্রিয়জনদের সান্নিধ্য, মিষ্টি হাসি আর অটুট বন্ধনে খুব সুন্দর কাটুক এবারের উৎসব। Cherish warm moments with loved ones.</p>
+                </div>
+              </div>
+
+              <!-- কার্ড ৩: উষ্ণ মুহূর্ত -->
+              <div class="wish-slide">
+                <div class="wish-card theme-pine">
+                  <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M12,20 H32 V31 C32,36 28,39 22,39 C16,39 12,36 12,31 V20 Z" stroke="#f4dfaa" stroke-width="1.8" fill="rgba(244,223,170,0.16)"/>
+                    <path d="M32,23 H36 C38.5,23 40,24.8 40,27 C40,29.2 38.5,31 36,31 H32" stroke="#f4dfaa" stroke-width="1.8"/>
+                    <path d="M18,15 C18,12 20,12 20,9 M25,15 C25,12 27,12 27,9" stroke="#f4dfaa" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  <div class="wc-title" data-bn="উষ্ণ মুহূর্ত" data-en="Cozy Moments">উষ্ণ মুহূর্ত</div>
+                  <div class="wc-en">COZY MOMENTS</div>
+                  <p class="wc-text" data-bn="শীতের মিষ্টি আমেজ, কেকের সুবাস আর গানে—আপনার কাটুক দারুণ কিছু উষ্ণ সন্ধ্যা। Wishing you warm &amp; cozy holiday vibes." data-en="With winter warmth, festive treats, and gentle melodies—wishing you cozy and magical holiday evenings.">শীতের মিষ্টি আমেজ, কেকের সুবাস আর গানে—আপনার কাটুক দারুণ কিছু উষ্ণ সন্ধ্যা। Wishing you warm &amp; cozy holiday vibes.</p>
+                </div>
+              </div>
+
+              <!-- কার্ড ৪: উজ্জ্বল আশীর্বাদ -->
+              <div class="wish-slide">
+                <div class="wish-card theme-berry">
+                  <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="13" stroke="#f4dfaa" stroke-width="1.6" stroke-dasharray="3 3"/>
+                    <polygon points="24,11 26.8,20.5 36,24 26.8,27.5 24,37 21.2,27.5 12,24 21.2,20.5" fill="#f4dfaa"/>
+                  </svg>
+                  <div class="wc-title" data-bn="উজ্জ্বল আশীর্বাদ" data-en="Bright Blessings">উজ্জ্বল আশীর্বাদ</div>
+                  <div class="wc-en">BRIGHT BLESSINGS</div>
+                  <p class="wc-text" data-bn="বড়দিনের আলোর মতোই উজ্জ্বল হয়ে উঠুক আগামী প্রতিটি দিন, সফল হোক সব স্বপ্ন। May bright blessings guide your way." data-en="May the golden light of Christmas guide your path ahead and turn every dream into reality.">বড়দিনের আলোর মতোই উজ্জ্বল হয়ে উঠুক আগামী প্রতিটি দিন, সফল হোক সব স্বপ্ন। May bright blessings guide your way.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <button type="button" class="deck-arrow" onclick="moveDeck(-1)" aria-label="Previous wish">‹</button>
+            <div id="deckDots" class="deck-dots">
+              <span class="deck-dot active" onclick="goDeck(0)"></span>
+              <span class="deck-dot" onclick="goDeck(1)"></span>
+              <span class="deck-dot" onclick="goDeck(2)"></span>
+              <span class="deck-dot" onclick="goDeck(3)"></span>
+            </div>
+            <button type="button" class="deck-arrow" onclick="moveDeck(1)" aria-label="Next wish">›</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- সেকশন ৫: আর্চ-ফ্রেম আনর্যাপ উপহার -->
+      <section class="block" style="padding-left:0; padding-right:0;">
+        <div style="padding:0 20px;">
+          <div id="giftsKicker" class="sec-kicker">SURPRISE BLESSINGS</div>
+          <h2 id="giftsHeading" class="sec-title">উপহার ও আশীর্বাদ</h2>
+          <p id="giftsSub" class="sec-sub">পাশে সোয়াইপ করুন এবং প্রতিটি উপহারে ট্যাপ করে খুলুন 🎁</p>
+        </div>
+
+        <div class="gifts-rail">
+          <!-- উপহার ১ -->
+          <div class="gift-arch-card g1" onclick="unwrapGift(this, event)">
+            <div class="gift-arch-body">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+              <div class="gift-front">
+                <div class="gift-badge-circle">🎁</div>
+                <div class="gift-tap-pill" data-bn="ট্যাপ করে খুলুন" data-en="Tap to Unwrap">ট্যাপ করে খুলুন</div>
+                <div class="gift-tap-en">TAP TO UNWRAP</div>
+              </div>
+              <div class="gift-revealed">
+                <div class="gift-rev-icon">✨</div>
+                <div class="gift-rev-title" data-bn="সুস্বাস্থ্য ও হাসি" data-en="Health &amp; Happiness">সুস্বাস্থ্য ও হাসি</div>
+                <p class="gift-rev-text" data-bn="শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে থাকুক সুস্বাস্থ্য, প্রাণশক্তি আর অনাবিল হাসিতে।" data-en="Wishing you vibrant health, endless energy, and bright smiles all year round.">শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে থাকুক সুস্বাস্থ্য, প্রাণশক্তি আর অনাবিল হাসিতে।</p>
+              </div>
+            </div>
+            <div class="gift-caption">Gift 01 • Blessing</div>
+          </div>
+
+          <!-- উপহার ২ -->
+          <div class="gift-arch-card g2" onclick="unwrapGift(this, event)">
+            <div class="gift-arch-body">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+              <div class="gift-front">
+                <div class="gift-badge-circle">🎄</div>
+                <div class="gift-tap-pill" data-bn="ট্যাপ করে খুলুন" data-en="Tap to Unwrap">ট্যাপ করে খুলুন</div>
+                <div class="gift-tap-en">TAP TO UNWRAP</div>
+              </div>
+              <div class="gift-revealed">
+                <div class="gift-rev-icon">🌟</div>
+                <div class="gift-rev-title" data-bn="সাফল্য ও সমৃদ্ধি" data-en="Success &amp; Grace">সাফল্য ও সমৃদ্ধি</div>
+                <p class="gift-rev-text" data-bn="নতুন বছরের দোরগোড়ায় আপনার প্রতিটি প্রচেষ্টা পাক সুন্দর সাফল্য আর সমৃদ্ধির ছোঁয়া।" data-en="May every step you take open doors to wonderful achievements and abundance.">নতুন বছরের দোরগোড়ায় আপনার প্রতিটি প্রচেষ্টা পাক সুন্দর সাফল্য আর সমৃদ্ধির ছোঁয়া।</p>
+              </div>
+            </div>
+            <div class="gift-caption">Gift 02 • Prosperity</div>
+          </div>
+
+          <!-- উপহার ৩ -->
+          <div class="gift-arch-card g3" onclick="unwrapGift(this, event)">
+            <div class="gift-arch-body">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+              <div class="gift-front">
+                <div class="gift-badge-circle">🔔</div>
+                <div class="gift-tap-pill" data-bn="ট্যাপ করে খুলুন" data-en="Tap to Unwrap">ট্যাপ করে খুলুন</div>
+                <div class="gift-tap-en">TAP TO UNWRAP</div>
+              </div>
+              <div class="gift-revealed">
+                <div class="gift-rev-icon">💛</div>
+                <div class="gift-rev-title" data-bn="শান্তি ও ভালোবাসা" data-en="Peace &amp; Warmth">শান্তি ও ভালোবাসা</div>
+                <p class="gift-rev-text" data-bn="আপনার সংসার সবসময় ভরে থাকুক শান্তি, স্নেহ আর ভালোবাসার উজ্জ্বল আলোয়।" data-en="May your home always glow with harmony, kindness, and heartfelt love.">আপনার সংসার সবসময় ভরে থাকুক শান্তি, স্নেহ আর ভালোবাসার উজ্জ্বল আলোয়।</p>
+              </div>
+            </div>
+            <div class="gift-caption">Gift 03 • Warmth</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- সেকশন ৬: গ্র্যান্ড ক্লোজিং কার্ড -->
+      <section class="block">
+        <div class="closing-card">
+          <svg class="closing-bell" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32,10 C21,10 15,19 15,31 L11,44 H53 L49,31 C49,19 43,10 32,10 Z" fill="url(#bellGrad)" stroke="#fff4cc" stroke-width="1.6"/>
+            <circle cx="32" cy="49" r="5" fill="#f0c869"/>
+            <circle cx="32" cy="8" r="3" fill="#ffe9a6"/>
+            <defs>
+              <linearGradient id="bellGrad" x1="32" y1="10" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff4cc"/>
+                <stop offset="0.55" stop-color="#e3b659"/>
+                <stop offset="1" stop-color="#a87622"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <h2 class="closing-title">Merry Christmas 2026</h2>
+          <p id="closingMsg" class="closing-msg"></p>
+          <div id="closingSign" class="closing-sign"></div>
+
+          <button id="confettiBtn" type="button" class="action-btn btn-confetti" onclick="launchCelebration()">
+            ❄️ তুষারপাত ও কনফেটি ✨
+          </button>
+          <button id="waShareBtn" type="button" class="action-btn btn-wa-share" onclick="shareCurrentCard()">
+            💬 Share on WhatsApp
+          </button>
+        </div>
+
+        <!-- শুধু মূল লিঙ্কে (name না থাকলে) এই পার্সোনালাইজড লিঙ্ক বানানোর প্যানেল দেখাবে -->
+        <div id="makerSection" class="maker-wrap">
+          <button type="button" class="maker-toggle-btn" onclick="toggleMaker()">
+            🎁 অন্য কারও নামে আলাদা লিঙ্ক বানিয়ে পাঠান
+          </button>
+
+          <div id="makerPanel" class="maker-panel hidden">
+            <div class="maker-tip">💡 আগে নাম, পরে সম্পর্ক লিখুন — যেমন <b>শুভদীপ দাদা</b>, <b>তপন কাকু</b> বা <b>বড় মামা</b>। পাঠানো লিঙ্কে এই ফর্মটা আর দেখাবে না।</div>
+
+            <label>এক ট্যাপে সম্পর্ক বেছে নিন:</label>
+            <div class="chips">
+              <button type="button" class="chip" onclick="quickPick('বড় মামা','elder')">বড় মামা</button>
+              <button type="button" class="chip" onclick="quickPick('মামা','elder')">মামা</button>
+              <button type="button" class="chip" onclick="quickPick('কাকু','elder')">কাকু</button>
+              <button type="button" class="chip" onclick="quickPick('জেঠু','elder')">জেঠু</button>
+              <button type="button" class="chip" onclick="quickPick('পিসি','elder')">পিসি</button>
+              <button type="button" class="chip" onclick="quickPick('পিসেমশাই','elder')">পিসেমশাই</button>
+              <button type="button" class="chip" onclick="quickPick('দাদাবাবু','dadababu')">দাদাবাবু</button>
+              <button type="button" class="chip" onclick="quickPick('দাদা','dada')">দাদা</button>
+              <button type="button" class="chip" onclick="quickPick('দিদি','dada')">দিদি</button>
+              <button type="button" class="chip" onclick="quickPick('বন্ধু','friend')">বন্ধু</button>
+              <button type="button" class="chip" onclick="quickPick('ভাই','kid')">ভাই</button>
+              <button type="button" class="chip" onclick="quickPick('বোন','kid')">বোন</button>
+            </div>
+
+            <label>যাকে পাঠাবেন তার নাম বা ডাকনাম:</label>
+            <input id="inName" type="text" placeholder="যেমন: শুভদীপ দাদা, তপন কাকু বা বন্ধুর নাম" />
+
+            <label>সম্পর্ক ও শুভেচ্ছার ধরন:</label>
+            <select id="inRel">
+              <option value="elder">গুরুজন (মামা, কাকু, জেঠু, পিসি - প্রণাম)</option>
+              <option value="dadababu">দাদাবাবু / শ্রদ্ধেয়জন (আপনি)</option>
+              <option value="dada">দাদা / দিদি (তুমি)</option>
+              <option value="friend">বন্ধু (তুমি)</option>
+              <option value="closefriend">কাছের বন্ধু (তুই)</option>
+              <option value="kid">ছোট ভাই-বোন (আদর ও চকলেট)</option>
+            </select>
+
+            <label>আপনার নাম:</label>
+            <input id="inFrom" type="text" value="বিজয়" />
+
+            <button type="button" class="action-btn btn-wa-share" style="margin-top:12px;" onclick="sendPersonalWA()">📲 সরাসরি WhatsApp-এ পাঠান</button>
+            <button type="button" class="action-btn btn-confetti" style="margin-top:9px;" onclick="copyPersonalLink()">📋 মেসেজ ও লিঙ্ক কপি করুন</button>
+            <button type="button" class="maker-toggle-btn" style="margin-top:9px;" onclick="previewPersonal()">👀 ওনার নামের কার্ডটি এখানেই দেখুন</button>
+            <div id="makerStatus" class="maker-status"></div>
+          </div>
+        </div>
+
+        <div class="footer-note">Made with warmth for Merry Christmas 2026 ✨</div>
+      </section>
+    </div>
+  </main>
+
   <script>
-    var WISHES = {
+    /* ===========================
+       সম্পর্কভিত্তিক শুভেচ্ছা ও ভাষা ডেটা
+       =========================== */
+    var WISH_MAP = {
       elder: {
-        title: function(n){ return 'শুভ বড়দিন, শ্রদ্ধেয় ' + n + '!'; },
-        body: 'বড়দিনের এই পবিত্র ও আনন্দময় দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে উঠুক সুস্বাস্থ্য, শান্তি ও অনাবিল আনন্দে। পরিবারের সবার সাথে খুব সুন্দর কাটুক এবারের উৎসব।',
-        sign: function(f){ return 'প্রণামান্তে: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড পাঠালাম। নিচের লিঙ্কে ট্যাপ করে খুলুন ও গানটি শুনুন 👇\n' + u; }
+        bnPill: function(n){ return 'শ্রদ্ধেয় ' + n; },
+        enPill: function(n){ return 'Respected ' + n; },
+        bnHero: 'বড়দিনের এই পবিত্র দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে উঠুক সুস্বাস্থ্য, শান্তি ও অনাবিল আনন্দে।',
+        enHero: 'Sending you deepest respects this Christmas. May your days shine with good health, peace, and endless warmth.',
+        bnClose: 'বড়দিনের এই পবিত্র ও আনন্দময় মুহূর্তে আপনাকে ও আপনার পরিবারের সবার জন্য রইল আমার সশ্রদ্ধ প্রণাম, আন্তরিক শুভেচ্ছা ও ভালোবাসা। ভালো থাকবেন।',
+        enClose: 'On this joyful Christmas, wishing you and your entire family abundant health, serenity, and cherished moments together.',
+        bnSign: function(f){ return '— প্রণামান্তে, ' + f; },
+        enSign: function(f){ return '— With respect, ' + f; },
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ উপহার ও গান পাঠালাম। নিচের লিঙ্কে ট্যাপ করে বইটি খুলুন 👇\n' + u; }
       },
       dadababu: {
-        title: function(n){ return 'শুভ বড়দিন, শ্রদ্ধেয় ' + n + '!'; },
-        body: 'বড়দিনের এই সুন্দর দিনে রইল আমার আন্তরিক শ্রদ্ধা ও উষ্ণ শুভেচ্ছা। শীতের উৎসবের আলোয় আপনার আগামী দিনগুলো হয়ে উঠুক আরও মঙ্গলময়, সুস্থ ও আনন্দঘন। ভালো থাকবেন।',
-        sign: function(f){ return 'শ্রদ্ধাবনত: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা পাঠালাম। লিঙ্কে ট্যাপ করে দেখুন 👇\n' + u; }
+        bnPill: function(n){ return 'শ্রদ্ধেয় ' + n; },
+        enPill: function(n){ return 'Respected ' + n; },
+        bnHero: 'বড়দিনের এই সুন্দর দিনে রইল আমার আন্তরিক শ্রদ্ধা ও উষ্ণ শুভেচ্ছা। উৎসবের আলোয় আপনার আগামী দিনগুলো হোক আরও মঙ্গলময়।',
+        enHero: 'Wishing you a graceful and radiant Christmas filled with peace, good health, and joyful celebrations.',
+        bnClose: 'বড়দিনের পবিত্র আলোয় আপনার ও আপনার পরিবারের প্রতিটি দিন হয়ে উঠুক সুস্থ, শান্তিময় ও আনন্দঘন। রইল আন্তরিক শ্রদ্ধা।',
+        enClose: 'May the timeless warmth of Christmas bless you and your loved ones with happiness and peace all year long.',
+        bnSign: function(f){ return '— শ্রদ্ধাবনত, ' + f; },
+        enSign: function(f){ return '— Warm regards, ' + f; },
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড পাঠালাম। লিঙ্কে ট্যাপ করে খুলুন 👇\n' + u; }
       },
       dada: {
-        title: function(n){ return 'শুভ বড়দিন, প্রিয় ' + n + '!'; },
-        body: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। সব ক্লান্তি আর দুশ্চিন্তা মুছে গিয়ে আগামী দিনগুলোয় আসুক অনেক সাফল্য ও আনন্দ। কেক আর ভালোবাসায় দারুণ কাটুক এবারের বড়দিন!',
-        sign: function(f){ return 'তোমার: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! তোমার জন্য বড়দিনের একটা বিশেষ কার্ড ও গান পাঠালাম। লিঙ্কে ট্যাপ করে খোলো 👇\n' + u; }
+        bnPill: function(n){ return 'প্রিয় ' + n; },
+        enPill: function(n){ return 'Dear ' + n; },
+        bnHero: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। সব ক্লান্তি মুছে গিয়ে আগামী দিনগুলোয় আসুক অনেক সাফল্য ও আনন্দ।',
+        enHero: 'May the festive glow of Christmas bring you fresh joy, bright achievements, and peaceful moments.',
+        bnClose: 'কেক, আলো আর ভালোবাসায় দারুণ কাটুক এবারের বড়দিন! আগামী দিনগুলো তোমার জন্য বয়ে আনুক অফুরান সাফল্য ও খুশি।',
+        enClose: 'Wishing you a wonderful Christmas filled with laughter, sweet treats, and every success in the days ahead.',
+        bnSign: function(f){ return '— তোমার, ' + f; },
+        enSign: function(f){ return '— Yours warmly, ' + f; },
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! তোমার জন্য বড়দিনের একটা বিশেষ উপহার ও গান পাঠালাম। লিঙ্কে ট্যাপ করে বইটি খোলো 👇\n' + u; }
       },
       friend: {
-        title: function(n){ return 'মেরি ক্রিসমাস, ' + n + '! 🎄'; },
-        body: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোয় দারুণ কাটুক দিনটা! পুরনো সব মনখারাপ ভুলে নতুন আনন্দে মেতে ওঠো। সবসময় হাসিখুশি থেকো আর ভালো থেকো!',
-        sign: function(f){ return 'তোমার বন্ধু: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোমার জন্য বড়দিনের একটা স্পেশাল কার্ড পাঠালাম, খুলে গানটা শোনো 👇\n' + u; }
+        bnPill: function(n){ return 'প্রিয় ' + n; },
+        enPill: function(n){ return 'Dear ' + n; },
+        bnHero: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোয় দারুণ কাটুক উৎসবের দিনটা! সবসময় হাসিখুশি থেকো আর ভালো থেকো।',
+        enHero: 'With winter magic, festive lights, and sweet celebrations—wishing you the brightest and happiest Christmas!',
+        bnClose: 'পুরনো সব মনখারাপ ভুলে নতুন আনন্দে মেতে ওঠো! বড়দিনের অনেক অনেক শুভেচ্ছা আর ভালোবাসা রইল তোমার জন্য।',
+        enClose: 'Leave every worry behind and soak in the festive magic! Wishing you joy, laughter, and great memories.',
+        bnSign: function(f){ return '— তোমার বন্ধু, ' + f; },
+        enSign: function(f){ return '— Your friend, ' + f; },
+        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোমার জন্য বড়দিনের একটা স্পেশাল কার্ড ও গান পাঠালাম, ট্যাপ করে বইটি খোলো 👇\n' + u; }
       },
       closefriend: {
-        title: function(n){ return 'মেরি ক্রিসমাস, ' + n + '! 🎄'; },
-        body: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে ফুর্তিতে থাক। সান্তা তোর সব ইচ্ছে পূরণ করুক—আর কেক খাওয়ানোটা কিন্তু বাকি রইল!',
-        sign: function(f){ return 'তোর বন্ধু: <b>' + f + '</b>'; },
+        bnPill: function(n){ return 'প্রিয় ' + n; },
+        enPill: function(n){ return 'Dear ' + n; },
+        bnHero: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে ফুর্তিতে থাক।',
+        enHero: 'Wishing you the most fun-filled Christmas with cozy vibes, great laughs, and unforgettable memories!',
+        bnClose: 'সান্তা তোর সব ইচ্ছে পূরণ করুক আর দিনটা দারুণ কাটুক—আর হ্যাঁ, কেক খাওয়ানোটা কিন্তু বাকি রইল!',
+        enClose: 'May Santa grant all your wishes this year—and remember, you still owe me Christmas cake!',
+        bnSign: function(f){ return '— তোর বন্ধু, ' + f; },
+        enSign: function(f){ return '— Your buddy, ' + f; },
         wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোর জন্য বড়দিনের একটা স্পেশাল কার্ড পাঠালাম, খুলে দেখ 👇\n' + u; }
       },
       kid: {
-        title: function(n){ return 'মেরি ক্রিসমাস, সোনামণি ' + n + '! 🎅'; },
-        body: 'বড়দিনের অনেক অনেক আদর আর ভালোবাসা! সান্তা ক্লজের ঝুলি ভরে আসুক ঢের চকলেট, দারুণ উপহার আর অফুরান হাসি। খুব মজা করো আর অনেক বড় হও!',
-        sign: function(f){ return 'ভালোবাসায়: <b>' + f + '</b>'; },
+        bnPill: function(n){ return 'সোনামণি ' + n; },
+        enPill: function(n){ return 'Little Star ' + n; },
+        bnHero: 'বড়দিনের অনেক অনেক আদর আর ভালোবাসা! সান্তা ক্লজের ঝুলি ভরে আসুক ঢের চকলেট, দারুণ উপহার আর অফুরান হাসি।',
+        enHero: 'Sending you giant hugs and Santa magic! May your Christmas sparkle with chocolates, gifts, and giggles.',
+        bnClose: 'খুব মজা করো, আনন্দে থাকো আর অনেক বড় হও! বড়দিনের মিষ্টি শুভেচ্ছা ও অনেক ভালোবাসা রইল।',
+        enClose: 'Keep smiling, keep dreaming big, and have the most magical Christmas ever!',
+        bnSign: function(f){ return '— ভালোবাসায়, ' + f; },
+        enSign: function(f){ return '— With love, ' + f; },
         wa: function(n, u){ return '🎅 মেরি ক্রিসমাস ' + n + '! তোমার জন্য সান্তার একটা দারুণ বড়দিনের কার্ড ও গান পাঠালাম 👇\n' + u; }
       }
     };
@@ -859,101 +1829,122 @@
 
     var rawName = getParam('name').trim();
     var isPersonalCard = rawName.length > 0;
-    var guest = rawName || 'প্রিয়জন';
+    var currentGuest = rawName || 'প্রিয়জন';
     var relParam = getParam('rel');
-    var relKey = WISHES[relParam] ? relParam : 'elder';
-    var sender = (getParam('from') || 'বিজয়').trim();
+    var currentRel = WISH_MAP[relParam] ? relParam : 'elder';
+    var currentSender = (getParam('from') || 'বিজয়').trim();
+    var currentLang = 'bn';
 
-    /* পাঠানো পার্সোনাল লিঙ্কে মেকার বাটন ও ফর্ম সম্পূর্ণ লুকানো থাকবে */
+    /* পাঠানো পার্সোনাল লিঙ্কে মেকার প্যানেল সম্পূর্ণ লুকানো থাকবে */
     if (isPersonalCard) {
-      document.getElementById('openMakerBtn').classList.add('hidden');
-      document.getElementById('makerBox').classList.add('hidden');
+      document.getElementById('makerSection').classList.add('hidden');
     }
 
-    function renderCard(g, r, s) {
-      var w = WISHES[r] || WISHES.elder;
-      document.getElementById('coverName').textContent = g;
-      document.getElementById('wishTitle').textContent = w.title(g);
-      document.getElementById('wishBody').textContent = w.body;
-      document.getElementById('fromLine').innerHTML = w.sign(s);
-      document.getElementById('inFrom').value = s;
-    }
-    renderCard(guest, relKey, sender);
+    function applyText() {
+      var w = WISH_MAP[currentRel] || WISH_MAP.elder;
+      var isBn = (currentLang === 'bn');
+      var gDisplay = currentGuest;
+      if (!isBn && currentGuest === 'প্রিয়জন') gDisplay = 'Dear Friend';
+      var sDisplay = currentSender;
+      if (!isBn && currentSender === 'বিজয়') sDisplay = 'Bijoy';
 
-    /* বড়দিনের লাইভ কাউন্টডাউন */
-    function toBn(num) {
-      var d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-      return String(num).replace(/\d/g, function(ch){ return d[ch]; });
-    }
+      document.getElementById('coverGuest').textContent = isBn ? w.bnPill(gDisplay) : w.enPill(gDisplay);
+      document.getElementById('heroGuestPill').textContent = isBn ? w.bnPill(gDisplay) : w.enPill(gDisplay);
+      document.getElementById('heroWishText').textContent = isBn ? w.bnHero : w.enHero;
+      document.getElementById('closingMsg').textContent = isBn ? w.bnClose : w.enClose;
+      document.getElementById('closingSign').textContent = isBn ? w.bnSign(sDisplay) : w.enSign(sDisplay);
+      document.getElementById('inFrom').value = currentSender;
 
-    function updateCountdown() {
-      var target = new Date('2026-12-25T00:00:00+05:30').getTime();
-      var now = Date.now();
-      var diff = target - now;
-      if (diff <= 0) {
-        document.getElementById('cdTitle').textContent = '🎉 আজ শুভ বড়দিন! মেরি ক্রিসমাস ২০২৬! 🎉';
-        document.getElementById('cdGrid').classList.add('hidden');
-        return;
+      document.getElementById('heroBnTitle').style.display = isBn ? 'block' : 'none';
+      document.getElementById('scrollCue').firstElementChild.textContent = isBn ? 'SCROLL • নিচে স্ক্রল করুন' : 'SCROLL TO EXPLORE';
+      document.getElementById('cdHeading').textContent = isBn ? 'বিশেষ দিনটির অপেক্ষা' : 'Counting Down to Christmas';
+      document.getElementById('cdSub').textContent = isBn
+        ? 'নিচের লাল ট্যাসেলটি নিচে টানুন অথবা ট্যাপ করে বিশেষ দিনটির কাউন্টডাউন খুলুন'
+        : 'Pull the crimson tassel downward or tap it to unroll the scroll';
+      document.getElementById('dateBn').style.display = isBn ? 'block' : 'none';
+      document.getElementById('calBtnText').textContent = isBn ? 'ক্যালেন্ডারে যোগ করুন (.ICS)' : 'ADD TO CALENDAR (.ICS)';
+      document.getElementById('deckHeading').textContent = isBn ? 'বড়দিনের শুভেচ্ছা বার্তা' : 'Warm Festive Wishes';
+      document.getElementById('giftsHeading').textContent = isBn ? 'উপহার ও আশীর্বাদ' : 'Tap to Unwrap Gifts';
+      document.getElementById('giftsSub').textContent = isBn
+        ? 'পাশে সোয়াইপ করুন এবং প্রতিটি উপহারে ট্যাপ করে খুলুন 🎁'
+        : 'Swipe sideways & tap each golden arch gift to unwrap 🎁';
+      document.getElementById('confettiBtn').textContent = isBn ? '❄️ তুষারপাত ও কনফেটি ✨' : '❄️ Launch Snowfall & Confetti ✨';
+      document.getElementById('waShareBtn').textContent = isBn ? '💬 WhatsApp-এ শেয়ার করুন' : '💬 Share Wish on WhatsApp';
+      document.getElementById('langBtn').textContent = isBn ? 'বাংলা / EN' : 'EN / বাংলা';
+
+      var scrollOpen = document.getElementById('scrollStage').classList.contains('is-open');
+      document.getElementById('tasselLabel').textContent = scrollOpen
+        ? (isBn ? 'শুভ বড়দিন ২০২৬ ✨' : 'Merry Christmas 2026 ✨')
+        : (isBn ? 'টেনে খুলুন • Pull to Reveal ↓' : 'Pull to Reveal ↓');
+
+      var nodes = document.querySelectorAll('[data-bn][data-en]');
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = nodes[i].getAttribute(isBn ? 'data-bn' : 'data-en');
       }
-      var days = Math.floor(diff / 86400000);
-      var hrs  = Math.floor((diff / 3600000) % 24);
-      var mins = Math.floor((diff / 60000) % 60);
-      var secs = Math.floor((diff / 1000) % 60);
-      document.getElementById('cdD').textContent = toBn(days);
-      document.getElementById('cdH').textContent = toBn(hrs);
-      document.getElementById('cdM').textContent = toBn(mins);
-      document.getElementById('cdS').textContent = toBn(secs);
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    applyText();
 
-    /* আসল song.mp3 প্লেয়ার */
+    var toastTimer = null;
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+    }
+
+    function toggleLang() {
+      currentLang = (currentLang === 'bn') ? 'en' : 'bn';
+      applyText();
+      showToast(currentLang === 'bn' ? 'বাংলা ভাষায় পরিবর্তন করা হয়েছে ✨' : 'Switched to English ✨');
+    }
+
+    /* ===========================
+       অডিও প্লেয়ার (প্রথমে ./song.mp3, ব্যর্থ হলে মিউজিক-বক্স সুর)
+       =========================== */
     var bgMusic = document.getElementById('bgMusic');
     var isPlaying = false;
     var usingFallback = false;
     var audioCtx = null, fbTimer = null, fbIdx = 0;
 
-    var MELODY = [
-      [659,.4],[659,.4],[659,.8],[659,.4],[659,.4],[659,.8],
-      [659,.4],[784,.4],[523,.55],[587,.25],[659,1.0],
-      [698,.4],[698,.4],[698,.55],[698,.25],[698,.4],[659,.4],[659,.4],[659,.2],[659,.2],
-      [659,.4],[587,.4],[587,.4],[659,.4],[587,.8],[784,.8],[0,.3]
+    var JINGLE_NOTES = [
+      [659.25, 0.36],[659.25, 0.36],[659.25, 0.72],
+      [659.25, 0.36],[659.25, 0.36],[659.25, 0.72],
+      [659.25, 0.36],[783.99, 0.36],[523.25, 0.52],[587.33, 0.22],[659.25, 0.92],
+      [698.46, 0.36],[698.46, 0.36],[698.46, 0.52],[698.46, 0.22],
+      [698.46, 0.36],[659.25, 0.36],[659.25, 0.36],[659.25, 0.18],[659.25, 0.18],
+      [659.25, 0.36],[587.33, 0.36],[587.33, 0.36],[659.25, 0.36],[587.33, 0.72],[783.99, 0.72],[0, 0.3]
     ];
 
-    function setAudioUI(playing) {
-      var eq = document.getElementById('eqBars');
-      var lbl = document.getElementById('soundLabel');
-      if (playing) {
-        eq.classList.remove('paused');
-        lbl.textContent = 'গান চলছে';
-      } else {
-        eq.classList.add('paused');
-        lbl.textContent = 'গান বন্ধ';
-      }
+    function setAudioVisual(playing) {
+      var bars = document.getElementById('eqBars');
+      if (playing) bars.classList.remove('paused');
+      else bars.classList.add('paused');
     }
 
-    function playFallbackNote() {
+    function playChimeStep() {
       if (!isPlaying || !audioCtx || !usingFallback) return;
-      var item = MELODY[fbIdx];
-      var freq = item[0], dur = item[1] * 0.44;
+      var note = JINGLE_NOTES[fbIdx];
+      var freq = note[0], dur = note[1] * 0.6;
       if (freq > 0) {
+        var now = audioCtx.currentTime;
         var osc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        g.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur + 0.12);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur + 0.14);
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.38);
       }
-      fbIdx = (fbIdx + 1) % MELODY.length;
-      fbTimer = setTimeout(playFallbackNote, dur * 1000);
+      fbIdx = (fbIdx + 1) % JINGLE_NOTES.length;
+      fbTimer = setTimeout(playChimeStep, dur * 1000);
     }
 
-    function startFallback() {
+    function startFallbackChime() {
       try {
         usingFallback = true;
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -961,121 +1952,309 @@
         if (audioCtx.state === 'suspended') audioCtx.resume();
         isPlaying = true;
         fbIdx = 0;
-        setAudioUI(true);
-        playFallbackNote();
+        setAudioVisual(true);
+        playChimeStep();
       } catch (e) {}
     }
 
     function startMusic() {
       isPlaying = true;
       usingFallback = false;
-      setAudioUI(true);
+      setAudioVisual(true);
       try {
         bgMusic.volume = 1.0;
         bgMusic.loop = true;
         var p = bgMusic.play();
         if (p && typeof p.then === 'function') {
-          p.catch(function() {
-            startFallback();
-          });
+          p.catch(function(){ startFallbackChime(); });
         }
       } catch (e) {
-        startFallback();
+        startFallbackChime();
       }
     }
 
     bgMusic.addEventListener('ended', function() {
       if (isPlaying && !usingFallback) {
-        try {
-          bgMusic.currentTime = 0;
-          bgMusic.play();
-        } catch (e) {}
+        try { bgMusic.currentTime = 0; bgMusic.play(); } catch (e) {}
       }
     });
 
     bgMusic.addEventListener('error', function() {
-      if (isPlaying && !usingFallback) {
-        startFallback();
-      }
+      if (isPlaying && !usingFallback) startFallbackChime();
     });
 
     function toggleMusic() {
       if (isPlaying) {
         isPlaying = false;
-        if (usingFallback) {
-          clearTimeout(fbTimer);
-        } else {
-          try { bgMusic.pause(); } catch (e) {}
-        }
-        setAudioUI(false);
+        if (usingFallback) clearTimeout(fbTimer);
+        else { try { bgMusic.pause(); } catch (e) {} }
+        setAudioVisual(false);
+        showToast(currentLang === 'bn' ? '🔇 গান বন্ধ করা হয়েছে' : '🔇 Music paused');
       } else {
         startMusic();
+        showToast(currentLang === 'bn' ? '🎶 গান চালু হয়েছে' : '🎶 Music playing');
       }
     }
 
-    var opened = false;
-    function openCard() {
-      if (opened) return;
-      opened = true;
-      var cover = document.getElementById('coverCard');
-      var main = document.getElementById('mainCard');
-      var sBtn = document.getElementById('soundToggle');
-
+    /* ===========================
+       ১. বই খোলার ৩ডি অ্যানিমেশন
+       =========================== */
+    var bookOpened = false;
+    function openBook() {
+      if (bookOpened) return;
+      bookOpened = true;
       startMusic();
-      burstAt(window.innerWidth / 2, window.innerHeight * 0.42, 52);
-      cover.classList.add('cover-pop');
+
+      var cover = document.getElementById('bookCover');
+      var stage = document.getElementById('bookStage');
+      var main = document.getElementById('mainExperience');
+
+      cover.classList.add('is-opening');
+      burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 36);
 
       setTimeout(function() {
-        cover.classList.add('hidden');
-        main.classList.remove('hidden');
-        main.classList.add('card-enter');
-        sBtn.style.display = 'inline-flex';
-        burstAt(window.innerWidth * 0.24, window.innerHeight * 0.24, 26);
-        setTimeout(function() {
-          burstAt(window.innerWidth * 0.76, window.innerHeight * 0.24, 26);
-        }, 280);
-      }, 280);
+        main.classList.add('is-visible');
+        stage.classList.add('is-gone');
+        document.getElementById('langBtn').style.display = 'inline-block';
+        document.getElementById('audioBtn').style.display = 'inline-flex';
+        window.scrollTo(0, 0);
+      }, 760);
+    }
+
+    /* ===========================
+       ৩. টেনে খোলার ট্যাসেল ও লাইভ কাউন্টডাউন
+       =========================== */
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+    function updateCountdown() {
+      var target = new Date('2026-12-25T00:00:00+05:30').getTime();
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        document.getElementById('cdGrid').style.display = 'none';
+        document.getElementById('cdReached').style.display = 'block';
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff / 3600000) % 24);
+      var m = Math.floor((diff / 60000) % 60);
+      var s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdD').textContent = pad2(d);
+      document.getElementById('cdH').textContent = pad2(h);
+      document.getElementById('cdM').textContent = pad2(m);
+      document.getElementById('cdS').textContent = pad2(s);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    var scrollRevealed = false;
+    function revealScroll() {
+      var stage = document.getElementById('scrollStage');
+      if (scrollRevealed) {
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 24);
+        return;
+      }
+      scrollRevealed = true;
+      stage.classList.add('is-open');
+      applyText();
+      var rect = stage.getBoundingClientRect();
+      burstConfetti(rect.left + rect.width / 2, Math.max(120, rect.top + 80), 54);
+    }
+
+    /* টাচ ড্র্যাগ + ট্যাপ সাপোর্ট (শুধু ট্যাসেল হ্যান্ডেলে) */
+    (function setupTassel() {
+      var handle = document.getElementById('tasselHandle');
+      var dragging = false;
+      var startY = 0;
+      var pulled = 0;
+
+      handle.addEventListener('pointerdown', function(e) {
+        dragging = true;
+        startY = e.clientY;
+        pulled = 0;
+        if (handle.setPointerCapture) {
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      handle.addEventListener('pointermove', function(e) {
+        if (!dragging) return;
+        var dy = e.clientY - startY;
+        if (dy > 0) {
+          pulled = Math.min(dy, 72);
+          handle.style.transform = 'translateY(' + pulled + 'px)';
+        }
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        handle.style.transform = 'translateY(0)';
+        if (pulled >= 36 || pulled <= 12) {
+          revealScroll();
+        }
+      }
+
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+    })();
+
+    /* .ICS ক্যালেন্ডার ডাউনলোড */
+    function downloadICS() {
+      var ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Christmas Greeting 2026//EN',
+        'BEGIN:VEVENT',
+        'UID:christmas-2026-wish@card',
+        'DTSTAMP:20261221T100000Z',
+        'DTSTART;VALUE=DATE:20261225',
+        'DTEND;VALUE=DATE:20261226',
+        'SUMMARY:Merry Christmas 2026',
+        'DESCRIPTION:Wishing you a joyful and blessed Christmas 2026!',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      try {
+        var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Merry_Christmas_2026.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+        showToast(currentLang === 'bn' ? '📅 ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে!' : '📅 Calendar event saved!');
+      } catch (e) {
+        showToast('25 December 2026 — Merry Christmas!');
+      }
+    }
+
+    /* ===========================
+       ৪. সোয়াইপযোগ্য ৪টি শুভেচ্ছা কার্ড
+       =========================== */
+    var deckIdx = 0;
+    var deckTotal = 4;
+
+    function goDeck(idx) {
+      deckIdx = (idx + deckTotal) % deckTotal;
+      document.getElementById('wishTrack').style.transform = 'translateX(-' + (deckIdx * 100) + '%)';
+      var dots = document.querySelectorAll('#deckDots .deck-dot');
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('active', i === deckIdx);
+      }
+    }
+
+    function moveDeck(step) {
+      goDeck(deckIdx + step);
+    }
+
+    (function setupDeckSwipe() {
+      var deck = document.getElementById('wishDeck');
+      var sx = 0, sy = 0, active = false;
+      deck.addEventListener('touchstart', function(e) {
+        if (!e.touches || !e.touches.length) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        active = true;
+      }, { passive: true });
+
+      deck.addEventListener('touchend', function(e) {
+        if (!active || !e.changedTouches || !e.changedTouches.length) return;
+        active = false;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) {
+          moveDeck(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
+
+    /* ===========================
+       ৫. উপহার আনর্যাপ
+       =========================== */
+    function unwrapGift(el, ev) {
+      if (el.classList.contains('unwrapped')) return;
+      el.classList.add('unwrapped');
+      var x = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
+      var y = ev && ev.clientY ? ev.clientY : window.innerHeight / 2;
+      burstConfetti(x, y, 32);
+    }
+
+    /* ===========================
+       ৬. শেয়ার ও পার্সোনালাইজড লিঙ্ক মেকার
+       =========================== */
+    function launchCelebration() {
+      burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.4, 52);
+      setTimeout(function(){ burstConfetti(window.innerWidth * 0.22, window.innerHeight * 0.3, 30); }, 240);
+      setTimeout(function(){ burstConfetti(window.innerWidth * 0.78, window.innerHeight * 0.3, 30); }, 480);
+    }
+
+    function shareCurrentCard() {
+      var base = (window.location.hostname && window.location.hostname.indexOf('github.io') !== -1)
+        ? (window.location.origin + window.location.pathname)
+        : 'https://wishcard2609.github.io/christmas/';
+      var msg = '🎄 শুভ বড়দিন ২০২৬! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড ও গান পাঠালাম। নিচের লিঙ্কে ট্যাপ করে বইটি খুলুন 👇\n' + base;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
     }
 
     function toggleMaker() {
-      document.getElementById('makerBox').classList.toggle('hidden');
+      document.getElementById('makerPanel').classList.toggle('hidden');
     }
 
     function quickPick(name, rel) {
       document.getElementById('inName').value = name;
       document.getElementById('inRel').value = rel;
-      var st = document.getElementById('statusMsg');
+      var st = document.getElementById('makerStatus');
       st.classList.remove('warn');
       st.textContent = '"' + name + '" বেছে নেওয়া হয়েছে — চাইলে আগে আসল নাম যোগ করুন।';
     }
 
-    function buildUrl(requireName) {
+    function buildPersonalData() {
       var raw = document.getElementById('inName').value.trim();
-      var st = document.getElementById('statusMsg');
-      if (requireName && !raw) {
+      var st = document.getElementById('makerStatus');
+      if (!raw) {
         st.classList.add('warn');
         st.textContent = '⚠️ আগে উপরের ঘরে যাকে পাঠাবেন তার নাম লিখুন!';
         document.getElementById('inName').focus();
         return null;
       }
       st.classList.remove('warn');
-      var n = raw || 'প্রিয়জন';
       var r = document.getElementById('inRel').value || 'elder';
       var f = document.getElementById('inFrom').value.trim() || 'বিজয়';
       var base = (window.location.hostname && window.location.hostname.indexOf('github.io') !== -1)
         ? (window.location.origin + window.location.pathname)
         : 'https://wishcard2609.github.io/christmas/';
       return {
-        n: n, r: r, f: f,
-        url: base + '?name=' + encodeURIComponent(n) + '&rel=' + encodeURIComponent(r) + '&from=' + encodeURIComponent(f)
+        n: raw,
+        r: r,
+        f: f,
+        url: base + '?name=' + encodeURIComponent(raw) + '&rel=' + encodeURIComponent(r) + '&from=' + encodeURIComponent(f)
       };
     }
 
-    function shareWA() {
-      var d = buildUrl(true);
+    function sendPersonalWA() {
+      var d = buildPersonalData();
       if (!d) return;
-      var msg = WISHES[d.r].wa(d.n, d.url);
+      var msg = WISH_MAP[d.r].wa(d.n, d.url);
       window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function copyPersonalLink() {
+      var d = buildPersonalData();
+      if (!d) return;
+      var msg = WISH_MAP[d.r].wa(d.n, d.url);
+      var st = document.getElementById('makerStatus');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function() {
+          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করুন।';
+        }).catch(function() {
+          fallbackCopy(msg, st);
+        });
+      } else {
+        fallbackCopy(msg, st);
+      }
     }
 
     function fallbackCopy(text, st) {
@@ -1090,168 +2269,112 @@
         var ok = document.execCommand('copy');
         document.body.removeChild(ta);
         if (ok) {
-          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করে পাঠান।';
+          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করুন।';
           return;
         }
       } catch (e) {}
       prompt('এই লেখাটি কপি করুন:', text);
     }
 
-    function copyMessage() {
-      var d = buildUrl(true);
+    function previewPersonal() {
+      var d = buildPersonalData();
       if (!d) return;
-      var msg = WISHES[d.r].wa(d.n, d.url);
-      var st = document.getElementById('statusMsg');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(function() {
-          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করে পাঠান।';
-        }).catch(function() {
-          fallbackCopy(msg, st);
-        });
-      } else {
-        fallbackCopy(msg, st);
-      }
-    }
-
-    function previewCard() {
-      var d = buildUrl(true);
-      if (!d) return;
-      renderCard(d.n, d.r, d.f);
-      document.getElementById('makerBox').classList.add('hidden');
+      currentGuest = d.n;
+      currentRel = d.r;
+      currentSender = d.f;
+      applyText();
+      document.getElementById('makerPanel').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      burstAt(window.innerWidth / 2, window.innerHeight * 0.35, 36);
+      burstConfetti(window.innerWidth / 2, 160, 34);
+      showToast('👀 "' + d.n + '"-এর নামের কার্ড দেখাচ্ছে');
     }
 
-    /* তুষারপাত, আকাশের তারা, বোকেহ আলো ও টাচ ঝিলিক */
+    /* ===========================
+       তুষারপাত ও সোনালি-লাল কনফেটি ক্যানভাস
+       =========================== */
     var canvas = document.getElementById('fxCanvas');
     var ctx = canvas.getContext('2d');
     var flakes = [];
-    var stars = [];
-    var bokehs = [];
-    var sparkles = [];
+    var confetti = [];
 
-    function initCanvas() {
+    function initFx() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       flakes = [];
-      stars = [];
-      bokehs = [];
-
-      for (var i = 0; i < 66; i++) {
+      for (var i = 0; i < 42; i++) {
         flakes.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          r: Math.random() * 2.8 + 1.0,
-          vy: Math.random() * 1.15 + 0.42,
-          vx: Math.random() * 0.56 - 0.28,
-          a: Math.random() * 0.55 + 0.35
-        });
-      }
-
-      for (var s = 0; s < 38; s++) {
-        stars.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * (canvas.height * 0.56),
-          r: Math.random() * 1.45 + 0.45,
-          phase: Math.random() * Math.PI * 2,
-          speed: Math.random() * 0.032 + 0.014
-        });
-      }
-
-      var bCols = ['rgba(255,224,118,0.12)', 'rgba(255,98,98,0.09)', 'rgba(92,224,255,0.09)'];
-      for (var b = 0; b < 12; b++) {
-        bokehs.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 24 + 14,
-          vy: -(Math.random() * 0.22 + 0.08),
-          col: bCols[b % bCols.length]
+          r: Math.random() * 2.5 + 1.0,
+          vy: Math.random() * 0.85 + 0.35,
+          vx: Math.random() * 0.5 - 0.25,
+          gold: (i % 4 === 0),
+          a: Math.random() * 0.45 + 0.25
         });
       }
     }
 
-    function burstAt(x, y, count) {
-      var colors = ['#ffe066', '#ff5c5c', '#5cd6ff', '#4dff88', '#ffffff', '#ffb347'];
+    function burstConfetti(x, y, count) {
+      var cols = ['#d4af64', '#f7df9d', '#9e1429', '#1b6342', '#ffffff', '#e05a6d'];
       for (var i = 0; i < count; i++) {
         var ang = Math.random() * Math.PI * 2;
-        var spd = Math.random() * 4.8 + 1.2;
-        sparkles.push({
+        var spd = Math.random() * 5.2 + 1.5;
+        confetti.push({
           x: x,
           y: y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.2,
-          r: Math.random() * 3.3 + 1.6,
+          vy: Math.sin(ang) * spd - 2.2,
+          w: Math.random() * 6 + 3.5,
+          h: Math.random() * 4 + 2.5,
+          rot: Math.random() * Math.PI,
+          vrot: Math.random() * 0.18 - 0.09,
           life: 1,
-          col: colors[i % colors.length]
+          col: cols[i % cols.length]
         });
       }
     }
 
-    document.addEventListener('pointerdown', function(e) {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
-      burstAt(e.clientX, e.clientY, 15);
-    });
-
-    function drawFrame() {
+    function tickFx() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (var b = 0; b < bokehs.length; b++) {
-        var bk = bokehs[b];
-        ctx.fillStyle = bk.col;
-        ctx.beginPath();
-        ctx.arc(bk.x, bk.y, bk.r, 0, Math.PI * 2);
-        ctx.fill();
-        bk.y += bk.vy;
-        if (bk.y < -bk.r) {
-          bk.y = canvas.height + bk.r;
-          bk.x = Math.random() * canvas.width;
-        }
-      }
-
-      for (var s = 0; s < stars.length; s++) {
-        var st = stars[s];
-        st.phase += st.speed;
-        var alpha = 0.22 + 0.68 * (0.5 + 0.5 * Math.sin(st.phase));
-        ctx.fillStyle = 'rgba(255, 246, 212, ' + alpha.toFixed(2) + ')';
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
 
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a.toFixed(2) + ')';
+        ctx.fillStyle = f.gold
+          ? 'rgba(218, 178, 92, ' + f.a.toFixed(2) + ')'
+          : 'rgba(255, 255, 255, ' + f.a.toFixed(2) + ')';
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.2;
         if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
         if (f.x > canvas.width + 6) f.x = -6;
         if (f.x < -6) f.x = canvas.width + 6;
       }
 
-      for (var j = sparkles.length - 1; j >= 0; j--) {
-        var sp = sparkles[j];
-        ctx.globalAlpha = sp.life;
-        ctx.fillStyle = sp.col;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-        ctx.fill();
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.vy += 0.085;
-        sp.life -= 0.02;
-        if (sp.life <= 0) sparkles.splice(j, 1);
+      for (var j = confetti.length - 1; j >= 0; j--) {
+        var p = confetti[j];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.11;
+        p.rot += p.vrot;
+        p.life -= 0.014;
+        if (p.life <= 0) confetti.splice(j, 1);
       }
-      ctx.globalAlpha = 1;
 
-      requestAnimationFrame(drawFrame);
+      requestAnimationFrame(tickFx);
     }
 
-    window.addEventListener('resize', initCanvas);
-    initCanvas();
-    drawFrame();
+    window.addEventListener('resize', initFx);
+    initFx();
+    tickFx();
   </script>
 </body>
 </html>
