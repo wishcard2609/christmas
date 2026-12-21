@@ -3,26 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>শুভ বড়দিন ২০২৬ 🎄</title>
+  <title>শুভ বড়দিন ২০২৬ 🎄 বিশেষ শুভেচ্ছা</title>
+  <meta name="description" content="আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা ও গান অপেক্ষা করছে। ট্যাপ করে খুলুন!" />
+  <meta property="og:title" content="🎄 শুভ বড়দিন ২০২৬ — আপনার জন্য বিশেষ উপহার 🎁" />
+  <meta property="og:description" content="বড়দিনের উষ্ণ শুভেচ্ছা ও গান শুনতে লিঙ্কে ট্যাপ করে উপহারটি খুলুন।" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#071426" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #f6d379;
+      --gold-bright: #ffefb8;
+      --crimson-top: rgba(148, 17, 38, 0.93);
+      --crimson-mid: rgba(84, 9, 24, 0.96);
+      --crimson-bot: rgba(34, 4, 12, 0.98);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
+      width: 100%;
       min-height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      background: radial-gradient(circle at top, #1d3f34 0%, #0d221c 50%, #19080c 100%);
-      color: #fff8eb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+      background: linear-gradient(180deg, #040d1d 0%, #0b1f38 42%, #0a2520 82%, #061814 100%);
+      color: #fff9ef;
       overflow-x: hidden;
     }
+
     body {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 44px 14px 28px;
+      padding: 50px 14px 34px;
       position: relative;
     }
 
-    /* ঝিলমিল আলোর মালা */
+    /* রাতের আকাশ, অরোরা ও চাঁদ */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora {
+      position: absolute;
+      top: -12%;
+      left: -20%;
+      width: 140%;
+      height: 52%;
+      background:
+        radial-gradient(ellipse at 25% 40%, rgba(45, 212, 160, 0.16) 0%, rgba(45, 212, 160, 0) 62%),
+        radial-gradient(ellipse at 72% 35%, rgba(246, 211, 121, 0.12) 0%, rgba(246, 211, 121, 0) 58%),
+        radial-gradient(ellipse at 50% 60%, rgba(72, 169, 255, 0.12) 0%, rgba(72, 169, 255, 0) 65%);
+      filter: blur(22px);
+      animation: auroraDrift 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0%   { transform: translateX(-4%) translateY(0) scale(1); opacity: 0.72; }
+      100% { transform: translateX(4%) translateY(14px) scale(1.06); opacity: 1; }
+    }
+
+    .moon {
+      position: absolute;
+      top: 40px;
+      right: 22px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffef4 0%, #fde9a8 52%, rgba(253, 233, 168, 0) 76%);
+      box-shadow: 0 0 48px 16px rgba(255, 236, 178, 0.28);
+      opacity: 0.92;
+    }
+
+    /* উড়ন্ত সান্তা ক্লজ ও হরিণের গাড়ি */
+    .sleigh-track {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      width: 100%;
+      height: 66px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sleigh {
+      position: absolute;
+      top: 6px;
+      left: -240px;
+      width: 185px;
+      opacity: 0.9;
+      filter: drop-shadow(0 0 10px rgba(255, 228, 148, 0.6));
+      animation: flyAcross 20s linear infinite;
+    }
+
+    @keyframes flyAcross {
+      0%   { transform: translateX(0) translateY(10px) rotate(-3deg); opacity: 0; }
+      7%   { opacity: 0.92; }
+      48%  { transform: translateX(64vw) translateY(-10px) rotate(1.5deg); }
+      92%  { opacity: 0.92; }
+      100% { transform: translateX(calc(100vw + 300px)) translateY(6px) rotate(-2deg); opacity: 0; }
+    }
+
+    /* ওপরের ঝিলমিল আলোর মালা */
     .lights {
       position: fixed;
       top: 0;
@@ -30,373 +122,636 @@
       width: 100%;
       display: flex;
       justify-content: space-around;
-      padding: 0 6px;
-      z-index: 10;
+      padding: 0 5px;
+      z-index: 14;
       pointer-events: none;
     }
+
     .lights::before {
       content: "";
       position: absolute;
-      top: 4px;
+      top: 3px;
       left: 0;
       right: 0;
       height: 2px;
-      background: rgba(255, 224, 150, 0.35);
-    }
-    .bulb {
-      width: 11px;
-      height: 16px;
-      border-radius: 50% 50% 55% 55%;
-      margin-top: 5px;
-      animation: blink 1.4s infinite alternate;
-    }
-    .bulb:nth-child(4n+1) { background: #ff4d4d; box-shadow: 0 0 12px #ff4d4d; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ffd84d; box-shadow: 0 0 12px #ffd84d; animation-delay: 0.35s; }
-    .bulb:nth-child(4n+3) { background: #4dff88; box-shadow: 0 0 12px #4dff88; animation-delay: 0.7s; }
-    .bulb:nth-child(4n+4) { background: #5cd6ff; box-shadow: 0 0 12px #5cd6ff; animation-delay: 1.05s; }
-    @keyframes blink {
-      from { opacity: 0.35; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1.08); }
+      background: rgba(255, 224, 150, 0.36);
     }
 
-    /* তুষারপাত ও ঝিলিক ক্যানভাস */
-    #snowCanvas {
+    .bulb {
+      width: 10px;
+      height: 15px;
+      border-radius: 50% 50% 55% 55%;
+      margin-top: 5px;
+      animation: bulbGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff5454; box-shadow: 0 0 14px #ff5454; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd859; box-shadow: 0 0 14px #ffd859; animation-delay: 0.38s; }
+    .bulb:nth-child(4n+3) { background: #49f08a; box-shadow: 0 0 14px #49f08a; animation-delay: 0.76s; }
+    .bulb:nth-child(4n+4) { background: #63dcff; box-shadow: 0 0 14px #63dcff; animation-delay: 1.14s; }
+
+    @keyframes bulbGlow {
+      from { opacity: 0.38; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* নিচের বরফের পাহাড় ও পাইন গাছের সিলুয়েট */
+    .hills {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 135px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.62;
+    }
+
+    /* তুষারপাত, তারা, বোকেহ ও ঝিলিক ক্যানভাস */
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 3;
     }
 
-    /* গান চালু/বন্ধ বাটন */
+    /* গান চালু/বন্ধ বাটন ও ছোট মিউজিক বার */
     .sound-btn {
       position: fixed;
-      top: 28px;
+      top: 26px;
       right: 12px;
-      z-index: 30;
-      background: rgba(18, 10, 12, 0.88);
-      border: 1.5px solid #f0c975;
-      color: #ffe9ae;
-      padding: 7px 13px;
-      border-radius: 99px;
+      z-index: 40;
+      background: rgba(14, 7, 12, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 7px 14px;
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       display: none;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq span {
+      width: 2.5px;
+      background: var(--gold-bright);
+      border-radius: 2px;
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .eq span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .eq span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .eq span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+    .eq.paused span {
+      animation: none;
+      height: 3px;
+      opacity: 0.5;
+    }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to   { height: 12px; }
     }
 
     .wrap {
       position: relative;
-      z-index: 5;
+      z-index: 6;
       width: 100%;
       max-width: 430px;
     }
 
+    /* মূল প্রিমিয়াম কার্ড */
     .card {
-      background: linear-gradient(160deg, rgba(145, 18, 35, 0.96) 0%, rgba(92, 10, 22, 0.97) 58%, rgba(46, 6, 13, 0.98) 100%);
-      border: 2px solid #e9c26b;
-      border-radius: 26px;
-      padding: 24px 18px 22px;
+      background: linear-gradient(165deg, var(--crimson-top) 0%, var(--crimson-mid) 56%, var(--crimson-bot) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.8px solid rgba(246, 211, 121, 0.88);
+      border-radius: 28px;
+      padding: 26px 20px 24px;
       text-align: center;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), inset 0 0 28px rgba(255, 215, 120, 0.12);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.74),
+        0 0 38px rgba(246, 211, 121, 0.16),
+        inset 0 0 34px rgba(255, 224, 140, 0.11);
       position: relative;
       overflow: hidden;
-      animation: fadeUp 0.6s ease;
     }
+
     .card::before {
       content: "";
       position: absolute;
-      inset: 7px;
-      border: 1px dashed rgba(240, 201, 117, 0.35);
-      border-radius: 20px;
+      inset: 8px;
+      border: 1px solid rgba(246, 211, 121, 0.34);
+      border-radius: 21px;
       pointer-events: none;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* কোণের সূক্ষ্ম সোনালি অলঙ্করণ */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(255, 228, 150, 0.75);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; border-radius: 5px 0 0 0; }
+    .corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; border-radius: 0 5px 0 0; }
+    .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; border-radius: 0 0 0 5px; }
+    .corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; border-radius: 0 0 5px 0; }
+
+    .card-enter {
+      animation: cardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      0%   { opacity: 0; transform: translateY(28px) scale(0.92); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .cover-pop {
+      animation: coverOut 0.42s ease forwards;
+    }
+
+    @keyframes coverOut {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.07); }
     }
 
     .hidden { display: none !important; }
 
     .badge {
       display: inline-block;
-      background: rgba(240, 201, 117, 0.16);
-      border: 1px solid #f0c975;
-      color: #ffe8a8;
-      padding: 5px 15px;
-      border-radius: 99px;
+      background: linear-gradient(135deg, rgba(246, 211, 121, 0.24), rgba(246, 211, 121, 0.08));
+      border: 1px solid rgba(246, 211, 121, 0.78);
+      color: var(--gold-bright);
+      padding: 5px 16px;
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 0.3px;
-      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
     }
 
-    /* অ্যানিমেটেড উপহার বক্স */
-    .gift-wrap {
-      font-size: 74px;
-      line-height: 1.1;
-      margin: 6px 0 8px;
-      display: inline-block;
-      animation: giftBounce 1.8s ease-in-out infinite;
-      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
-    }
-    @keyframes giftBounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-7px) rotate(-4deg); }
-      50% { transform: translateY(0) rotate(4deg); }
-      75% { transform: translateY(-4px) rotate(-2deg); }
-    }
-
-    /* সুন্দর ক্রিসমাস ট্রি SVG */
-    .tree-box {
-      margin: 2px auto 8px;
-      width: 118px;
-      height: 128px;
+    /* কভার পর্দার সোনালি উপহার বক্স */
+    .gift-stage {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      margin: 2px auto 12px;
       display: flex;
       justify-content: center;
       align-items: center;
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+      cursor: pointer;
     }
-    .star-glow {
-      animation: starPulse 1.5s infinite alternate;
-      transform-origin: 60px 16px;
+
+    .gift-halo {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 220, 120, 0.42) 0%, rgba(255, 220, 120, 0) 70%);
+      animation: haloPulse 2.2s ease-in-out infinite;
     }
-    @keyframes starPulse {
-      from { opacity: 0.75; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1.12); }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.65; }
+      50%      { transform: scale(1.18); opacity: 1; }
     }
-    .orn { animation: ornTwinkle 1.6s infinite alternate; }
-    .orn2 { animation: ornTwinkle 1.6s 0.5s infinite alternate; }
-    .orn3 { animation: ornTwinkle 1.6s 1s infinite alternate; }
-    @keyframes ornTwinkle {
-      from { opacity: 0.45; }
-      to { opacity: 1; }
+
+    .gift-svg {
+      position: relative;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      animation: giftFloat 2s ease-in-out infinite;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.52));
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25%      { transform: translateY(-7px) rotate(-3.2deg); }
+      50%      { transform: translateY(-1px) rotate(3.2deg); }
+      75%      { transform: translateY(-5px) rotate(-1.5deg); }
+    }
+
+    /* আলোকিত ক্রিসমাস ট্রি */
+    .tree-stage {
+      position: relative;
+      margin: 0 auto 10px;
+      width: 162px;
+      height: 170px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tree-aura {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 218, 108, 0.3) 0%, rgba(46, 204, 113, 0.12) 48%, rgba(0, 0, 0, 0) 75%);
+      animation: haloPulse 2.6s ease-in-out infinite;
+    }
+
+    .tree-svg {
+      position: relative;
+      z-index: 2;
+      width: 154px;
+      height: 164px;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.56));
+    }
+
+    .star-pulse {
+      transform-origin: 75px 18px;
+      animation: starBeat 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes starBeat {
+      from { transform: scale(0.92); opacity: 0.82; }
+      to   { transform: scale(1.16); opacity: 1; }
+    }
+
+    .tw1 { animation: twinkle 1.4s infinite alternate; }
+    .tw2 { animation: twinkle 1.4s 0.45s infinite alternate; }
+    .tw3 { animation: twinkle 1.4s 0.9s infinite alternate; }
+    @keyframes twinkle {
+      from { opacity: 0.32; }
+      to   { opacity: 1; }
     }
 
     h1 {
-      font-size: 25px;
-      color: #ffe49c;
-      line-height: 1.35;
+      font-size: 26px;
+      color: var(--gold-bright);
+      line-height: 1.36;
       margin-bottom: 10px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.52);
     }
 
-    .guest-box {
+    .guest-plate {
       display: inline-block;
-      font-size: 22px;
-      font-weight: bold;
+      font-size: 23px;
+      font-weight: 800;
       color: #ffffff;
-      background: linear-gradient(135deg, rgba(255, 215, 115, 0.25), rgba(255, 180, 70, 0.14));
-      border: 1.5px solid rgba(255, 224, 150, 0.65);
-      border-radius: 14px;
-      padding: 8px 20px;
-      margin: 6px 0 14px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+      background: linear-gradient(135deg, rgba(255, 220, 124, 0.28), rgba(255, 180, 66, 0.13));
+      border: 1.5px solid rgba(255, 230, 162, 0.76);
+      border-radius: 16px;
+      padding: 9px 22px;
+      margin: 4px 0 14px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.34);
     }
 
     .sub {
-      font-size: 15px;
-      color: #fcebd1;
-      line-height: 1.65;
-      margin-bottom: 16px;
+      font-size: 15.5px;
+      color: #fbead1;
+      line-height: 1.72;
+      margin-bottom: 18px;
     }
 
-    /* কাউন্টডাউন বার */
+    /* লাইভ কাউন্টডাউন বার */
     .countdown-box {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(240, 201, 117, 0.35);
-      border-radius: 14px;
-      padding: 9px 10px;
+      background: rgba(8, 4, 10, 0.38);
+      border: 1px solid rgba(246, 211, 121, 0.4);
+      border-radius: 16px;
+      padding: 10px 10px 11px;
       margin: 0 0 14px;
     }
+
     .cd-title {
-      font-size: 12px;
-      color: #ffd982;
-      margin-bottom: 6px;
-      font-weight: bold;
+      font-size: 12.5px;
+      color: #ffe291;
+      margin-bottom: 7px;
+      font-weight: 700;
     }
+
     .cd-grid {
       display: flex;
       justify-content: center;
       gap: 8px;
     }
+
     .cd-item {
       flex: 1;
-      background: rgba(255, 215, 115, 0.12);
-      border: 1px solid rgba(255, 215, 115, 0.28);
-      border-radius: 10px;
-      padding: 6px 4px;
-    }
-    .cd-num {
-      font-size: 17px;
-      font-weight: bold;
-      color: #fff6d6;
-      display: block;
-    }
-    .cd-lbl {
-      font-size: 11px;
-      color: #f3d69b;
+      background: linear-gradient(180deg, rgba(255, 220, 124, 0.17), rgba(255, 220, 124, 0.06));
+      border: 1px solid rgba(255, 220, 124, 0.32);
+      border-radius: 11px;
+      padding: 7px 4px;
     }
 
+    .cd-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff8de;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .cd-lbl {
+      font-size: 11px;
+      color: #f4d89d;
+    }
+
+    /* শুভেচ্ছা বার্তা বক্স */
     .wish-box {
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(240, 201, 117, 0.38);
-      border-radius: 16px;
-      padding: 15px 14px;
+      background: rgba(10, 4, 8, 0.38);
+      border: 1px solid rgba(246, 211, 121, 0.44);
+      border-radius: 18px;
+      padding: 17px 15px;
       margin: 10px 0 14px;
-      font-size: 15.5px;
-      line-height: 1.82;
-      color: #fff7e8;
+      font-size: 16px;
+      line-height: 1.88;
+      color: #fffaf0;
+      text-align: center;
     }
 
     .from-box {
-      font-size: 16px;
-      color: #ffe094;
-      border-top: 1px dashed rgba(240, 201, 117, 0.5);
-      padding-top: 12px;
+      font-size: 17px;
+      color: #ffe498;
+      border-top: 1px dashed rgba(246, 211, 121, 0.52);
+      padding-top: 13px;
       margin-top: 6px;
     }
 
-    .song-tag {
-      font-size: 12.5px;
-      color: #ffdca0;
+    .tap-hint {
+      font-size: 12px;
+      color: rgba(255, 234, 182, 0.8);
       margin-top: 10px;
-      opacity: 0.92;
     }
 
-    /* বাটন স্টাইল */
+    /* শিমারিং বাটন */
     .btn {
       width: 100%;
-      padding: 13px 14px;
+      padding: 14px 16px;
       border: none;
-      border-radius: 13px;
-      font-size: 16px;
-      font-weight: bold;
+      border-radius: 14px;
+      font-size: 16.5px;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.97); }
 
     .btn-gold {
-      background: linear-gradient(135deg, #ffe066 0%, #f2b705 55%, #d99100 100%);
-      color: #2c1300;
-      box-shadow: 0 6px 18px rgba(242, 183, 5, 0.35);
-    }
-    .btn-wa {
-      background: linear-gradient(135deg, #2be26e, #1eb955);
-      color: #042410;
-      margin-top: 10px;
-      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid #e9c26b;
-      color: #ffe9ae;
-      margin-top: 14px;
-      font-size: 15px;
+      background: linear-gradient(135deg, #ffed8c 0%, #f4be1a 52%, #d88f00 100%);
+      color: #2b1200;
+      box-shadow: 0 8px 24px rgba(244, 190, 26, 0.44);
     }
 
-    /* লিঙ্ক বানানোর বক্স */
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      transform: skewX(-22deg);
+      animation: sheen 2.7s infinite;
+    }
+
+    @keyframes sheen {
+      0%   { left: -80%; }
+      55%  { left: 135%; }
+      100% { left: 135%; }
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #2fe471, #1db954);
+      color: #03220e;
+      margin-top: 11px;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.32);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.4px solid rgba(246, 211, 121, 0.72);
+      color: var(--gold-bright);
+      margin-top: 15px;
+      font-size: 14.5px;
+      padding: 12px 14px;
+    }
+
+    /* নাম লিখে আলাদা লিঙ্ক বানানোর প্যানেল */
     .maker {
       margin-top: 14px;
-      background: rgba(14, 5, 8, 0.68);
-      border: 1px solid rgba(240, 201, 117, 0.45);
-      border-radius: 16px;
-      padding: 14px 12px;
+      background: rgba(10, 4, 9, 0.76);
+      border: 1px solid rgba(246, 211, 121, 0.5);
+      border-radius: 18px;
+      padding: 15px 13px;
       text-align: left;
     }
+
+    .maker-tip {
+      font-size: 12.5px;
+      color: #ffe8ad;
+      background: rgba(255, 220, 124, 0.12);
+      border: 1px dashed rgba(255, 220, 124, 0.45);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 8px 0 10px;
+      margin: 8px 0 11px;
     }
+
     .chip {
-      background: rgba(255, 228, 156, 0.16);
-      border: 1px solid rgba(255, 228, 156, 0.5);
-      color: #fff3d1;
+      background: rgba(255, 228, 156, 0.15);
+      border: 1px solid rgba(255, 228, 156, 0.48);
+      color: #fff5d8;
       font-size: 12.5px;
-      padding: 5px 10px;
-      border-radius: 99px;
+      padding: 6px 11px;
+      border-radius: 999px;
       cursor: pointer;
     }
+
     .maker label {
       display: block;
       font-size: 13px;
-      color: #f7dfa3;
-      margin: 9px 0 4px;
-      font-weight: bold;
+      color: #f9e2a8;
+      margin: 10px 0 5px;
+      font-weight: 700;
     }
+
     .maker input, .maker select {
       width: 100%;
-      padding: 10px 11px;
-      border-radius: 10px;
-      border: 1px solid #f0c975;
-      background: #fffdf7;
-      color: #111;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1.2px solid #f0c975;
+      background: #fffdf8;
+      color: #161616;
       font-size: 15px;
     }
+
     .status {
       font-size: 13px;
-      color: #96ffb6;
+      color: #95ffb6;
       text-align: center;
       margin-top: 10px;
-      font-weight: bold;
+      font-weight: 700;
       min-height: 18px;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <!-- ওপরের আলোর মালা -->
-  <div class="lights">
+  <!-- রাতের আকাশ, অরোরা ও চাঁদ -->
+  <div class="sky-layer" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="moon"></div>
+  </div>
+
+  <!-- উড়ন্ত সান্তার স্লেজ ও হরিণ -->
+  <div class="sleigh-track" aria-hidden="true">
+    <svg class="sleigh" viewBox="0 0 240 64" fill="none">
+      <g fill="#ffebb0">
+        <!-- জাদুকরী সোনালি ধুলোর রেখা -->
+        <circle cx="34" cy="40" r="2.2" fill="#ffe066" opacity="0.75"/>
+        <circle cx="22" cy="43" r="1.8" fill="#ffffff" opacity="0.65"/>
+        <circle cx="12" cy="41" r="1.4" fill="#ffe066" opacity="0.5"/>
+        <circle cx="42" cy="34" r="1.6" fill="#ffffff" opacity="0.6"/>
+        <!-- হরিণ ১ -->
+        <ellipse cx="198" cy="37" rx="10" ry="5"/>
+        <circle cx="210" cy="29" r="4"/>
+        <circle cx="214" cy="29" r="1.6" fill="#ff5454"/>
+        <path d="M209 25 L212 18 M211 24 L216 19" stroke="#ffebb0" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M192 41 L188 49 M204 41 L209 49" stroke="#ffebb0" stroke-width="2" stroke-linecap="round"/>
+        <!-- হরিণ ২ -->
+        <ellipse cx="160" cy="39" rx="10" ry="5"/>
+        <circle cx="172" cy="31" r="4"/>
+        <path d="M171 27 L174 20 M173 26 L178 21" stroke="#ffebb0" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M154 43 L150 51 M166 43 L171 51" stroke="#ffebb0" stroke-width="2" stroke-linecap="round"/>
+        <!-- লাগাম -->
+        <path d="M118 35 Q158 33 200 32" stroke="#ffd86b" stroke-width="1.2" fill="none"/>
+        <!-- সান্তার স্লেজ -->
+        <path d="M66 39 C66 25 76 25 86 29 L112 29 C122 29 126 37 120 43 L70 43 Z"/>
+        <path d="M60 47 Q94 52 128 45" stroke="#ffd86b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- সান্তা -->
+        <circle cx="90" cy="21" r="6"/>
+        <path d="M84 17 L90 9 L97 17 Z" fill="#ff5454"/>
+        <circle cx="90" cy="9" r="2" fill="#ffffff"/>
+        <!-- উপহারের ঝুলি -->
+        <circle cx="76" cy="26" r="7" fill="#d9383a"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ওপরের রঙিন আলোর মালা -->
+  <div class="lights" aria-hidden="true">
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
   </div>
 
-  <!-- তুষারপাত -->
-  <canvas id="snowCanvas"></canvas>
+  <!-- নিচের বরফে ঢাকা পাহাড় -->
+  <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,122 Q280,45 580,115 T1180,95 T1440,125 L1440,200 L0,200 Z" fill="#0b2e26"/>
+    <path d="M0,152 Q360,88 760,155 T1440,132 L1440,200 L0,200 Z" fill="#061f1a"/>
+  </svg>
+
+  <!-- তুষারপাত, তারা, বোকেহ ও ঝিলিক -->
+  <canvas id="fxCanvas"></canvas>
 
   <!-- আসল MP3 গান -->
-  <audio id="bgMusic" src="./song.mp3" loop preload="auto"></audio>
+  <audio id="bgMusic" src="./song.mp3" loop preload="auto" playsinline></audio>
 
-  <!-- সাউন্ড বাটন -->
-  <button id="soundToggle" type="button" class="sound-btn" onclick="toggleMusic()">🔊 গান চলছে</button>
+  <!-- সাউন্ড কন্ট্রোল -->
+  <button id="soundToggle" type="button" class="sound-btn" onclick="toggleMusic()">
+    <span id="eqBars" class="eq"><span></span><span></span><span></span></span>
+    <span id="soundLabel">গান চলছে</span>
+  </button>
 
   <div class="wrap">
-    <!-- ধাপ ১: বন্ধ উপহারের কভার -->
-    <div id="coverCard" class="card">
+    <!-- পর্দা ১: বন্ধ উপহারের কভার -->
+    <div id="coverCard" class="card card-enter">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
       <div class="badge">✨ ২৫শে ডিসেম্বর ২০২৬ ✨</div>
-      <div><span class="gift-wrap">🎁</span></div>
+
+      <div class="gift-stage" onclick="openCard()">
+        <div class="gift-halo"></div>
+        <svg class="gift-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="22" y="48" width="76" height="58" rx="9" fill="#d92038" stroke="#f7d378" stroke-width="2.5"/>
+          <rect x="16" y="34" width="88" height="20" rx="6" fill="#ef2d47" stroke="#f7d378" stroke-width="2.5"/>
+          <rect x="53" y="34" width="14" height="72" fill="#f5c956"/>
+          <rect x="22" y="68" width="76" height="12" fill="#f5c956"/>
+          <path d="M60 34 C44 10 24 22 38 34 Z" fill="#ffdf7a" stroke="#d49317" stroke-width="2"/>
+          <path d="M60 34 C76 10 96 22 82 34 Z" fill="#ffdf7a" stroke="#d49317" stroke-width="2"/>
+          <circle cx="60" cy="34" r="7" fill="#ffe99c" stroke="#d49317" stroke-width="2"/>
+        </svg>
+      </div>
+
       <h1>বড়দিনের বিশেষ উপহার</h1>
-      <div id="coverName" class="guest-box">প্রিয়জন</div>
-      <p class="sub">আপনার জন্য একটি বিশেষ শুভেচ্ছা ও বড়দিনের আসল গান অপেক্ষা করছে। নিচের বাটনে ট্যাপ করে উপহারটি খুলুন!</p>
-      <button type="button" class="btn btn-gold" onclick="openCard()">🎄 কার্ডটি খুলুন ও গান শুনুন 🎶</button>
+      <div id="coverName" class="guest-plate">প্রিয়জন</div>
+      <p class="sub">শীতের মিষ্টি আবহে আপনার জন্য রয়েছে একটি আন্তরিক শুভেচ্ছা ও বড়দিনের গান। নিচের বাটনে ট্যাপ করে উপহারটি খুলুন!</p>
+      <button type="button" class="btn btn-gold" onclick="openCard()">🎁 উপহারটি খুলুন ও গান শুনুন 🎶</button>
     </div>
 
-    <!-- ধাপ ২: খোলা সুন্দর থিমের কার্ড -->
+    <!-- পর্দা ২: খোলা সিনেম্যাটিক কার্ড -->
     <div id="mainCard" class="card hidden">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+
       <div class="badge">❄️ মেরি ক্রিসমাস ২০২৬ ❄️</div>
 
-      <!-- সোনালি তারাসহ ক্রিসমাস ট্রি -->
-      <div class="tree-box">
-        <svg viewBox="0 0 120 130" width="114" height="124" aria-hidden="true">
-          <polygon class="star-glow" points="60,4 64,14 75,14 66,20 69,30 60,24 51,30 54,20 45,14 56,14" fill="#ffd84d" stroke="#fff3b0" stroke-width="1"/>
-          <polygon points="60,24 34,58 86,58" fill="#1d8f4e" stroke="#47c47a" stroke-width="1"/>
-          <polygon points="60,44 26,82 94,82" fill="#167840" stroke="#3eb56e" stroke-width="1"/>
-          <polygon points="60,64 16,106 104,106" fill="#0f6132" stroke="#33a160" stroke-width="1"/>
-          <rect x="51" y="106" width="18" height="18" rx="3" fill="#7a4620"/>
-          <circle class="orn" cx="54" cy="46" r="4" fill="#ff4d4d"/>
-          <circle class="orn2" cx="68" cy="52" r="3.5" fill="#ffd84d"/>
-          <circle class="orn3" cx="45" cy="70" r="4.2" fill="#5cd6ff"/>
-          <circle class="orn" cx="62" cy="68" r="4" fill="#ff73c6"/>
-          <circle class="orn2" cx="76" cy="75" r="4" fill="#ff4d4d"/>
-          <circle class="orn3" cx="35" cy="94" r="4.5" fill="#ffd84d"/>
-          <circle class="orn" cx="55" cy="92" r="4.2" fill="#4dff88"/>
-          <circle class="orn2" cx="72" cy="96" r="4.5" fill="#5cd6ff"/>
-          <circle class="orn3" cx="87" cy="95" r="4" fill="#ff4d4d"/>
+      <!-- সোনালি তারা ও উপহারসহ আলোকিত ক্রিসমাস ট্রি -->
+      <div class="tree-stage">
+        <div class="tree-aura"></div>
+        <svg class="tree-svg" viewBox="0 0 150 162" aria-hidden="true">
+          <circle class="star-pulse" cx="75" cy="18" r="16" fill="rgba(255, 224, 112, 0.28)"/>
+          <polygon class="star-pulse" points="75,3 79.5,14 91,14.5 82,21.5 85,33 75,26 65,33 68,21.5 59,14.5 70.5,14" fill="#ffe066" stroke="#fff8d6" stroke-width="1.2"/>
+
+          <polygon points="75,26 42,68 108,68" fill="#1b8a4b" stroke="#4ed183" stroke-width="1.2"/>
+          <polygon points="75,48 30,98 120,98" fill="#14733e" stroke="#42bd73" stroke-width="1.2"/>
+          <polygon points="75,74 18,128 132,128" fill="#0d5b30" stroke="#35a662" stroke-width="1.2"/>
+
+          <!-- বরফের প্রলেপ -->
+          <path d="M52,55 Q64,62 75,56 Q86,62 98,55" stroke="rgba(255,255,255,0.58)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <path d="M40,86 Q58,95 75,87 Q92,95 110,86" stroke="rgba(255,255,255,0.58)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+          <!-- সোনালি আলোর ফিতে -->
+          <path d="M54,54 Q75,66 96,58" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <path d="M42,84 Q75,100 108,88" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+          <path d="M30,114 Q75,132 120,116" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+
+          <!-- কাণ্ড -->
+          <rect x="65" y="128" width="20" height="22" rx="3" fill="#703e1c"/>
+
+          <!-- গাছের নিচে ছোট উপহার বক্স -->
+          <rect x="32" y="132" width="24" height="18" rx="3" fill="#e53935" stroke="#ffd966" stroke-width="1.4"/>
+          <rect x="42" y="132" width="4" height="18" fill="#ffd966"/>
+          <rect x="94" y="134" width="24" height="16" rx="3" fill="#29b6f6" stroke="#fff3c4" stroke-width="1.4"/>
+          <rect x="104" y="134" width="4" height="16" fill="#fff3c4"/>
+
+          <!-- ঝিলমিল অর্নামেন্ট বল -->
+          <circle class="tw1" cx="68" cy="48" r="4.2" fill="#ff4d4d"/>
+          <circle class="tw2" cx="84" cy="57" r="4" fill="#ffd84d"/>
+          <circle class="tw3" cx="56" cy="78" r="4.5" fill="#5cd6ff"/>
+          <circle class="tw1" cx="76" cy="76" r="4.2" fill="#ff73c6"/>
+          <circle class="tw2" cx="95" cy="84" r="4.5" fill="#ff4d4d"/>
+          <circle class="tw3" cx="44" cy="108" r="4.8" fill="#ffd84d"/>
+          <circle class="tw1" cx="67" cy="105" r="4.5" fill="#4dff88"/>
+          <circle class="tw2" cx="88" cy="110" r="4.8" fill="#5cd6ff"/>
+          <circle class="tw3" cx="108" cy="112" r="4.5" fill="#ff4d4d"/>
         </svg>
       </div>
 
@@ -406,22 +761,24 @@
       <div id="countdownBox" class="countdown-box">
         <div id="cdTitle" class="cd-title">⏳ বড়দিন আসতে আর বাকি</div>
         <div id="cdGrid" class="cd-grid">
-          <div class="cd-item"><span id="cdD" class="cd-num">0</span><span class="cd-lbl">দিন</span></div>
-          <div class="cd-item"><span id="cdH" class="cd-num">0</span><span class="cd-lbl">ঘণ্টা</span></div>
-          <div class="cd-item"><span id="cdM" class="cd-num">0</span><span class="cd-lbl">মিনিট</span></div>
-          <div class="cd-item"><span id="cdS" class="cd-num">0</span><span class="cd-lbl">সেকেন্ড</span></div>
+          <div class="cd-item"><span id="cdD" class="cd-num">০</span><span class="cd-lbl">দিন</span></div>
+          <div class="cd-item"><span id="cdH" class="cd-num">০</span><span class="cd-lbl">ঘণ্টা</span></div>
+          <div class="cd-item"><span id="cdM" class="cd-num">০</span><span class="cd-lbl">মিনিট</span></div>
+          <div class="cd-item"><span id="cdS" class="cd-num">০</span><span class="cd-lbl">সেকেন্ড</span></div>
         </div>
       </div>
 
       <div id="wishBody" class="wish-box"></div>
       <div id="fromLine" class="from-box"></div>
-      <div id="songTag" class="song-tag">🎶 Jingle Bells চলছে...</div>
+      <div class="tap-hint">✨ পর্দায় যেখানে খুশি ট্যাপ করে ঝিলিক দেখুন ✨</div>
 
-      <button type="button" class="btn btn-outline" onclick="toggleMaker()">🎁 অন্য কারও নামে কার্ড বানান</button>
+      <button type="button" class="btn btn-soft" onclick="toggleMaker()">🎁 অন্য কারও নামে কার্ড পাঠান</button>
 
-      <!-- সবার নামে আলাদা লিঙ্ক বানানোর প্যানেল -->
+      <!-- সবার নামে আলাদা লিঙ্ক বানানোর বক্স -->
       <div id="makerBox" class="maker hidden">
-        <label>এক ট্যাপে পছন্দের সম্পর্ক বেছে নিন:</label>
+        <div class="maker-tip">💡 টিপস: আগে নাম, পরে সম্পর্ক লিখুন — যেমন <b>শুভদীপ দাদা</b>, <b>তপন কাকু</b> বা <b>রিনা পিসি</b>।</div>
+
+        <label>এক ট্যাপে সম্পর্ক বেছে নিন:</label>
         <div class="chips">
           <button type="button" class="chip" onclick="quickPick('বড় মামা','elder')">বড় মামা</button>
           <button type="button" class="chip" onclick="quickPick('মামা','elder')">মামা</button>
@@ -433,12 +790,14 @@
           <button type="button" class="chip" onclick="quickPick('দাদা','dada')">দাদা</button>
           <button type="button" class="chip" onclick="quickPick('দিদি','dada')">দিদি</button>
           <button type="button" class="chip" onclick="quickPick('বন্ধু','friend')">বন্ধু</button>
+          <button type="button" class="chip" onclick="quickPick('ভাই','kid')">ভাই</button>
+          <button type="button" class="chip" onclick="quickPick('বোন','kid')">বোন</button>
         </div>
 
         <label>যাকে পাঠাবেন তার নাম বা ডাকনাম:</label>
-        <input id="inName" type="text" placeholder="যেমন: তপন কাকু, রিনা পিসি বা বন্ধুর নাম" />
+        <input id="inName" type="text" placeholder="যেমন: শুভদীপ দাদা, তপন কাকু বা বন্ধুর নাম" />
 
-        <label>সম্পর্ক ও লেখার ধরন:</label>
+        <label>সম্পর্ক ও শুভেচ্ছার ধরন:</label>
         <select id="inRel">
           <option value="elder">গুরুজন (মামা, কাকু, জেঠু, পিসি - প্রণাম)</option>
           <option value="dadababu">দাদাবাবু / শ্রদ্ধেয়জন (আপনি)</option>
@@ -453,7 +812,7 @@
 
         <button type="button" class="btn btn-wa" onclick="shareWA()">📲 সরাসরি WhatsApp-এ পাঠান</button>
         <button type="button" class="btn btn-gold" style="margin-top:9px;" onclick="copyMessage()">📋 মেসেজ ও লিঙ্ক কপি করুন</button>
-        <button type="button" class="btn btn-outline" style="margin-top:9px;" onclick="previewCard()">👀 ওনার নামের কার্ডটি এখানেই দেখুন</button>
+        <button type="button" class="btn btn-soft" style="margin-top:9px;" onclick="previewCard()">👀 ওনার নামের কার্ডটি এখানেই দেখুন</button>
         <div id="statusMsg" class="status"></div>
       </div>
     </div>
@@ -463,7 +822,7 @@
     var WISHES = {
       elder: {
         title: function(n){ return 'শুভ বড়দিন, শ্রদ্ধেয় ' + n + '!'; },
-        body: 'বড়দিনের এই পবিত্র ও আনন্দময় দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে উঠুক সুস্বাস্থ্য, শান্তি ও অনাবিল আনন্দে। পরিবারের সবার সাথে খুব সুন্দর কাটুক উৎসবের প্রতিটি মুহূর্ত।',
+        body: 'বড়দিনের এই পবিত্র ও আনন্দময় দিনে রইল আমার সশ্রদ্ধ প্রণাম। শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে উঠুক সুস্বাস্থ্য, শান্তি ও অনাবিল আনন্দে। পরিবারের সবার সাথে খুব সুন্দর কাটুক এবারের উৎসব।',
         sign: function(f){ return 'প্রণামান্তে: <b>' + f + '</b>'; },
         wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা কার্ড পাঠালাম। নিচের লিঙ্কে ট্যাপ করে খুলুন ও গানটি শুনুন 👇\n' + u; }
       },
@@ -471,25 +830,25 @@
         title: function(n){ return 'শুভ বড়দিন, শ্রদ্ধেয় ' + n + '!'; },
         body: 'বড়দিনের এই সুন্দর দিনে রইল আমার আন্তরিক শ্রদ্ধা ও উষ্ণ শুভেচ্ছা। শীতের উৎসবের আলোয় আপনার আগামী দিনগুলো হয়ে উঠুক আরও মঙ্গলময়, সুস্থ ও আনন্দঘন। ভালো থাকবেন।',
         sign: function(f){ return 'শ্রদ্ধাবনত: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ কার্ড বানিয়েছি। লিঙ্কে ট্যাপ করে দেখুন 👇\n' + u; }
+        wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! আপনার জন্য বড়দিনের একটি বিশেষ শুভেচ্ছা পাঠালাম। লিঙ্কে ট্যাপ করে দেখুন 👇\n' + u; }
       },
       dada: {
         title: function(n){ return 'শুভ বড়দিন, প্রিয় ' + n + '!'; },
-        body: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। জীবনের সমস্ত ক্লান্তি আর দুশ্চিন্তা মুছে গিয়ে আগামী দিনগুলোয় আসুক অনেক সাফল্য ও আনন্দ। কেক আর ভালোবাসায় দারুণ কাটুক এবারের বড়দিন!',
+        body: 'বড়দিনের পবিত্র আলোয় ভরে উঠুক তোমার প্রতিটি দিন। সব ক্লান্তি আর দুশ্চিন্তা মুছে গিয়ে আগামী দিনগুলোয় আসুক অনেক সাফল্য ও আনন্দ। কেক আর ভালোবাসায় দারুণ কাটুক এবারের বড়দিন!',
         sign: function(f){ return 'তোমার: <b>' + f + '</b>'; },
         wa: function(n, u){ return '🎄 শুভ বড়দিন ' + n + '! তোমার জন্য বড়দিনের একটা বিশেষ কার্ড ও গান পাঠালাম। লিঙ্কে ট্যাপ করে খোলো 👇\n' + u; }
       },
       friend: {
         title: function(n){ return 'মেরি ক্রিসমাস, ' + n + '! 🎄'; },
-        body: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোয় দারুণ কাটুক উৎসবের দিনটা! পুরনো সব মনখারাপ ভুলে নতুন আনন্দে মেতে ওঠো। সবসময় হাসিখুশি থেকো আর ভালো থেকো!',
+        body: 'শীতের আমেজ, কেকের গন্ধ আর বড়দিনের আলোয় দারুণ কাটুক দিনটা! পুরনো সব মনখারাপ ভুলে নতুন আনন্দে মেতে ওঠো। সবসময় হাসিখুশি থেকো আর ভালো থেকো!',
         sign: function(f){ return 'তোমার বন্ধু: <b>' + f + '</b>'; },
         wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোমার জন্য বড়দিনের একটা স্পেশাল কার্ড পাঠালাম, খুলে গানটা শোনো 👇\n' + u; }
       },
       closefriend: {
         title: function(n){ return 'মেরি ক্রিসমাস, ' + n + '! 🎄'; },
-        body: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে ফুর্তিতে থাক। সান্তা তোর সব ইচ্ছে পূরণ করুক—আর হ্যাঁ, কেক খাওয়ানোটা কিন্তু বাকি রইল!',
+        body: 'শীতের ঠান্ডা, কেক আর জমজমাট আড্ডায় দারুণ কাটুক তোর বড়দিন! পুরনো সব চাপ ঝেড়ে ফেলে ফুর্তিতে থাক। সান্তা তোর সব ইচ্ছে পূরণ করুক—আর কেক খাওয়ানোটা কিন্তু বাকি রইল!',
         sign: function(f){ return 'তোর বন্ধু: <b>' + f + '</b>'; },
-        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোর জন্য বড়দিনের একটা স্পেশাল কার্ড বানিয়েছি, খুলে দেখ 👇\n' + u; }
+        wa: function(n, u){ return '🎄 মেরি ক্রিসমাস ' + n + '! তোর জন্য বড়দিনের একটা স্পেশাল কার্ড পাঠালাম, খুলে দেখ 👇\n' + u; }
       },
       kid: {
         title: function(n){ return 'মেরি ক্রিসমাস, সোনামণি ' + n + '! 🎅'; },
@@ -501,8 +860,7 @@
 
     function getParam(key) {
       try {
-        var p = new URLSearchParams(window.location.search);
-        return p.get(key) || '';
+        return new URLSearchParams(window.location.search).get(key) || '';
       } catch (e) {
         return '';
       }
@@ -528,18 +886,19 @@
       var d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
       return String(num).replace(/\d/g, function(ch){ return d[ch]; });
     }
+
     function updateCountdown() {
       var target = new Date('2026-12-25T00:00:00+05:30').getTime();
-      var now = new Date().getTime();
+      var now = Date.now();
       var diff = target - now;
       if (diff <= 0) {
         document.getElementById('cdTitle').textContent = '🎉 আজ শুভ বড়দিন! মেরি ক্রিসমাস ২০২৬! 🎉';
         document.getElementById('cdGrid').classList.add('hidden');
         return;
       }
-      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      var hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      var mins = Math.floor((diff / (1000 * 60)) % 60);
+      var days = Math.floor(diff / 86400000);
+      var hrs  = Math.floor((diff / 3600000) % 24);
+      var mins = Math.floor((diff / 60000) % 60);
       var secs = Math.floor((diff / 1000) % 60);
       document.getElementById('cdD').textContent = toBn(days);
       document.getElementById('cdH').textContent = toBn(hrs);
@@ -549,11 +908,11 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* অডিও (প্রথমে আসল song.mp3, কোনো সমস্যা হলে ব্যাকআপ সুর) */
+    /* আসল song.mp3 প্লেয়ার (নিরবচ্ছিন্ন লুপ ও ব্যাকআপ সুরসহ) */
     var bgMusic = document.getElementById('bgMusic');
     var isPlaying = false;
     var usingFallback = false;
-    var audioCtx = null, timer = null, idx = 0;
+    var audioCtx = null, fbTimer = null, fbIdx = 0;
 
     var MELODY = [
       [659,.4],[659,.4],[659,.8],[659,.4],[659,.4],[659,.8],
@@ -562,25 +921,37 @@
       [659,.4],[587,.4],[587,.4],[659,.4],[587,.8],[784,.8],[0,.3]
     ];
 
+    function setAudioUI(playing) {
+      var eq = document.getElementById('eqBars');
+      var lbl = document.getElementById('soundLabel');
+      if (playing) {
+        eq.classList.remove('paused');
+        lbl.textContent = 'গান চলছে';
+      } else {
+        eq.classList.add('paused');
+        lbl.textContent = 'গান বন্ধ';
+      }
+    }
+
     function playFallbackNote() {
       if (!isPlaying || !audioCtx || !usingFallback) return;
-      var item = MELODY[idx];
-      var freq = item[0], dur = item[1] * 0.45;
+      var item = MELODY[fbIdx];
+      var freq = item[0], dur = item[1] * 0.44;
       if (freq > 0) {
         var osc = audioCtx.createOscillator();
         var g = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
         g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        g.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 0.02);
+        g.gain.linearRampToValueAtTime(0.16, audioCtx.currentTime + 0.02);
         g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur + 0.12);
         osc.connect(g);
         g.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + dur + 0.15);
+        osc.stop(audioCtx.currentTime + dur + 0.14);
       }
-      idx = (idx + 1) % MELODY.length;
-      timer = setTimeout(playFallbackNote, dur * 1000);
+      fbIdx = (fbIdx + 1) % MELODY.length;
+      fbTimer = setTimeout(playFallbackNote, dur * 1000);
     }
 
     function startFallback() {
@@ -590,8 +961,8 @@
         if (!audioCtx) audioCtx = new AC();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         isPlaying = true;
-        idx = 0;
-        document.getElementById('soundToggle').textContent = '🔊 গান চলছে';
+        fbIdx = 0;
+        setAudioUI(true);
         playFallbackNote();
       } catch (e) {}
     }
@@ -599,15 +970,13 @@
     function startMusic() {
       isPlaying = true;
       usingFallback = false;
-      document.getElementById('soundToggle').textContent = '🔊 গান চলছে';
-      document.getElementById('songTag').textContent = '🎶 Jingle Bells চলছে...';
+      setAudioUI(true);
       try {
         bgMusic.volume = 1.0;
+        bgMusic.loop = true;
         var p = bgMusic.play();
         if (p && typeof p.then === 'function') {
-          p.then(function() {
-            isPlaying = true;
-          }).catch(function() {
+          p.catch(function() {
             startFallback();
           });
         }
@@ -615,6 +984,15 @@
         startFallback();
       }
     }
+
+    bgMusic.addEventListener('ended', function() {
+      if (isPlaying && !usingFallback) {
+        try {
+          bgMusic.currentTime = 0;
+          bgMusic.play();
+        } catch (e) {}
+      }
+    });
 
     bgMusic.addEventListener('error', function() {
       if (isPlaying && !usingFallback) {
@@ -626,23 +1004,38 @@
       if (isPlaying) {
         isPlaying = false;
         if (usingFallback) {
-          clearTimeout(timer);
+          clearTimeout(fbTimer);
         } else {
           try { bgMusic.pause(); } catch (e) {}
         }
-        document.getElementById('soundToggle').textContent = '🔇 গান বন্ধ';
-        document.getElementById('songTag').textContent = '🔇 গান বন্ধ করা আছে';
+        setAudioUI(false);
       } else {
         startMusic();
       }
     }
 
+    var opened = false;
     function openCard() {
-      document.getElementById('coverCard').classList.add('hidden');
-      document.getElementById('mainCard').classList.remove('hidden');
-      document.getElementById('soundToggle').style.display = 'block';
+      if (opened) return;
+      opened = true;
+      var cover = document.getElementById('coverCard');
+      var main = document.getElementById('mainCard');
+      var sBtn = document.getElementById('soundToggle');
+
       startMusic();
-      burstSparkles();
+      burstAt(window.innerWidth / 2, window.innerHeight * 0.42, 52);
+      cover.classList.add('cover-pop');
+
+      setTimeout(function() {
+        cover.classList.add('hidden');
+        main.classList.remove('hidden');
+        main.classList.add('card-enter');
+        sBtn.style.display = 'inline-flex';
+        burstAt(window.innerWidth * 0.24, window.innerHeight * 0.24, 26);
+        setTimeout(function() {
+          burstAt(window.innerWidth * 0.76, window.innerHeight * 0.24, 26);
+        }, 280);
+      }, 280);
     }
 
     function toggleMaker() {
@@ -652,7 +1045,7 @@
     function quickPick(name, rel) {
       document.getElementById('inName').value = name;
       document.getElementById('inRel').value = rel;
-      document.getElementById('statusMsg').textContent = '"' + name + '" সিলেক্ট হয়েছে — চাইলে নামের আগে আসল নাম যোগ করুন।';
+      document.getElementById('statusMsg').textContent = '"' + name + '" বেছে নেওয়া হয়েছে — চাইলে আগে আসল নাম যোগ করুন।';
     }
 
     function buildUrl() {
@@ -675,17 +1068,36 @@
       window.open('https://wa.me/?text=' + encodeURIComponent(buildMsg()), '_blank');
     }
 
+    function fallbackCopy(text, st) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করে পাঠান।';
+          return;
+        }
+      } catch (e) {}
+      prompt('এই লেখাটি কপি করুন:', text);
+    }
+
     function copyMessage() {
       var msg = buildMsg();
       var st = document.getElementById('statusMsg');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(msg).then(function() {
-          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করুন।';
+          st.textContent = '✅ মেসেজ ও লিঙ্ক কপি হয়েছে! এখন WhatsApp-এ পেস্ট করে পাঠান।';
         }).catch(function() {
-          prompt('এই লেখাটি কপি করুন:', msg);
+          fallbackCopy(msg, st);
         });
       } else {
-        prompt('এই লেখাটি কপি করুন:', msg);
+        fallbackCopy(msg, st);
       }
     }
 
@@ -694,63 +1106,122 @@
       renderCard(d.n, d.r, d.f);
       document.getElementById('makerBox').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      burstSparkles();
+      burstAt(window.innerWidth / 2, window.innerHeight * 0.35, 36);
     }
 
-    /* তুষারপাত ও ঝিলিক */
-    var c = document.getElementById('snowCanvas');
-    var ctx = c.getContext('2d');
+    /* তুষারপাত, আকাশের তারা, বোকেহ আলো ও টাচ ঝিলিক */
+    var canvas = document.getElementById('fxCanvas');
+    var ctx = canvas.getContext('2d');
     var flakes = [];
+    var stars = [];
+    var bokehs = [];
     var sparkles = [];
 
-    function initSnow() {
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
       flakes = [];
-      for (var i = 0; i < 55; i++) {
+      stars = [];
+      bokehs = [];
+
+      for (var i = 0; i < 66; i++) {
         flakes.push({
-          x: Math.random() * c.width,
-          y: Math.random() * c.height,
-          r: Math.random() * 2.8 + 1.2,
-          s: Math.random() * 1.1 + 0.45,
-          d: Math.random() * 0.6 - 0.3
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.8 + 1.0,
+          vy: Math.random() * 1.15 + 0.42,
+          vx: Math.random() * 0.56 - 0.28,
+          a: Math.random() * 0.55 + 0.35
+        });
+      }
+
+      for (var s = 0; s < 38; s++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * (canvas.height * 0.56),
+          r: Math.random() * 1.45 + 0.45,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.032 + 0.014
+        });
+      }
+
+      var bCols = ['rgba(255,224,118,0.12)', 'rgba(255,98,98,0.09)', 'rgba(92,224,255,0.09)'];
+      for (var b = 0; b < 12; b++) {
+        bokehs.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 24 + 14,
+          vy: -(Math.random() * 0.22 + 0.08),
+          col: bCols[b % bCols.length]
         });
       }
     }
 
-    function burstSparkles() {
-      var colors = ['#ffd84d', '#ff5c5c', '#5cd6ff', '#4dff88', '#ffffff'];
-      for (var i = 0; i < 36; i++) {
-        var angle = Math.random() * Math.PI * 2;
-        var speed = Math.random() * 4.5 + 1.5;
+    function burstAt(x, y, count) {
+      var colors = ['#ffe066', '#ff5c5c', '#5cd6ff', '#4dff88', '#ffffff', '#ffb347'];
+      for (var i = 0; i < count; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = Math.random() * 4.8 + 1.2;
         sparkles.push({
-          x: c.width / 2,
-          y: c.height / 2,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          r: Math.random() * 3.5 + 2,
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.2,
+          r: Math.random() * 3.3 + 1.6,
           life: 1,
           col: colors[i % colors.length]
         });
       }
     }
 
-    function drawSnow() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
-      ctx.beginPath();
+    document.addEventListener('pointerdown', function(e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      burstAt(e.clientX, e.clientY, 15);
+    });
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      /* নরম সোনালি-রঙিন বোকেহ আলো */
+      for (var b = 0; b < bokehs.length; b++) {
+        var bk = bokehs[b];
+        ctx.fillStyle = bk.col;
+        ctx.beginPath();
+        ctx.arc(bk.x, bk.y, bk.r, 0, Math.PI * 2);
+        ctx.fill();
+        bk.y += bk.vy;
+        if (bk.y < -bk.r) {
+          bk.y = canvas.height + bk.r;
+          bk.x = Math.random() * canvas.width;
+        }
+      }
+
+      /* ঝিকিমিকি তারা */
+      for (var s = 0; s < stars.length; s++) {
+        var st = stars[s];
+        st.phase += st.speed;
+        var alpha = 0.22 + 0.68 * (0.5 + 0.5 * Math.sin(st.phase));
+        ctx.fillStyle = 'rgba(255, 246, 212, ' + alpha.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* তুষারপাত */
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        ctx.moveTo(f.x, f.y);
+        ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a.toFixed(2) + ')';
+        ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        f.y += f.s;
-        f.x += f.d;
-        if (f.y > c.height + 5) { f.y = -5; f.x = Math.random() * c.width; }
-        if (f.x > c.width + 5) f.x = -5;
-        if (f.x < -5) f.x = c.width + 5;
+        ctx.fill();
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+        if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+        if (f.x > canvas.width + 6) f.x = -6;
+        if (f.x < -6) f.x = canvas.width + 6;
       }
-      ctx.fill();
 
+      /* ঝিলিক কণা */
       for (var j = sparkles.length - 1; j >= 0; j--) {
         var sp = sparkles[j];
         ctx.globalAlpha = sp.life;
@@ -760,17 +1231,18 @@
         ctx.fill();
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.vy += 0.08;
-        sp.life -= 0.018;
+        sp.vy += 0.085;
+        sp.life -= 0.02;
         if (sp.life <= 0) sparkles.splice(j, 1);
       }
       ctx.globalAlpha = 1;
-      requestAnimationFrame(drawSnow);
+
+      requestAnimationFrame(drawFrame);
     }
 
-    window.addEventListener('resize', initSnow);
-    initSnow();
-    drawSnow();
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    drawFrame();
   </script>
 </body>
 </html>
