@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" translate="no">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Merry Christmas 2026 • শুভ বড়দিন 🎄</title>
-  <meta name="description" content="বড়দিনের একটি বিশেষ উপহার ও আন্তরিক শুভেচ্ছা আপনার জন্য অপেক্ষা করছে। ট্যাপ করে খুলুন!" />
+  <meta name="description" content="বড়দিনের একটি বিশেষ স্বপ্নময় উপহার ও আন্তরিক শুভেচ্ছা আপনার জন্য অপেক্ষা করছে। ট্যাপ করে খুলুন!" />
   <meta property="og:title" content="🎄 Merry Christmas 2026 • আপনার জন্য বিশেষ উপহার 🎁" />
-  <meta property="og:description" content="বড়দিনের উষ্ণ শুভেচ্ছা ও গান শুনতে লিঙ্কে ট্যাপ করে বইটি খুলুন।" />
+  <meta property="og:description" content="বড়দিনের উষ্ণ শুভেচ্ছা, রঙিন আলো ও গান শুনতে লিঙ্কে ট্যাপ করে বইটি খুলুন।" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#3c0610" />
+  <meta name="theme-color" content="#2d040c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --crimson-dark: #2c040b;
-      --crimson: #6a0b1b;
-      --crimson-mid: #4d0713;
-      --crimson-soft: #851225;
-      --gold: #d4af64;
-      --gold-light: #f4dfaa;
-      --gold-deep: #9c742d;
-      --cream: #fcf7ee;
-      --cream-warm: #f6ecda;
-      --pine: #13402c;
-      --pine-deep: #0b291c;
-      --ink: #38181c;
-      --ink-soft: #6d474b;
+      --crimson-dark: #210308;
+      --crimson: #730c1e;
+      --crimson-mid: #4e0614;
+      --crimson-bright: #9e152c;
+      --emerald: #0f4c35;
+      --gold: #d9b25f;
+      --gold-light: #fae7b6;
+      --gold-deep: #946b21;
+      --cream: #fffaf1;
+      --cream-warm: #f6ebd6;
+      --ink: #311216;
+      --ink-soft: #6a454a;
       --serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
       --sans: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
@@ -46,32 +46,36 @@
       color: var(--ink);
       overflow-x: hidden;
       scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ফুল-স্ক্রিন তুষারপাত ও কনফেটি ক্যানভাস */
+    /* গ্লোবাল তুষারপাত, কনফেটি ও রঙিন আতশবাজি ক্যানভাস */
     #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 60;
+      z-index: 70;
     }
 
     /* ===========================
-       ১. ৩ডি ভেলভেট বুক কভার পর্দা
+       ১. স্বপ্নময় ৩ডি লাল ভেলভেট বুক কভার
        =========================== */
     #bookStage {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 60;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px 18px;
-      background: radial-gradient(circle at 50% 35%, #5c0918 0%, #2c040b 65%, #190206 100%);
-      perspective: 1800px;
-      transition: opacity 0.7s ease, visibility 0.7s ease;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(217, 178, 95, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 80% 78%, rgba(16, 110, 74, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 50% 34%, #6a0b1d 0%, #2b040b 60%, #120104 100%);
+      perspective: 2000px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
     #bookStage.is-gone {
@@ -80,22 +84,59 @@
       pointer-events: none;
     }
 
+    /* কভারের পেছনে ভাসমান আলোর আভা */
+    .stage-halo {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 220, 138, 0.24) 0%, rgba(217, 72, 92, 0.08) 48%, transparent 72%);
+      animation: haloBreath 3.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes haloBreath {
+      from { transform: scale(0.92); opacity: 0.72; }
+      to   { transform: scale(1.12); opacity: 1; }
+    }
+
     .book-shell {
       position: relative;
       width: 100%;
-      max-width: 365px;
-      height: min(620px, 84dvh);
+      max-width: 386px;
+      height: min(650px, 86dvh);
       transform-style: preserve-3d;
     }
 
-    /* কভারের নিচে সোনালি-ক্রিম ভেতরের পাতা */
-    .book-inner-peek {
+    /* ডানপাশে বাস্তবের মতো সোনালি পাতার স্তর */
+    .book-pages-edge {
+      position: absolute;
+      top: 9px;
+      bottom: 9px;
+      right: -8px;
+      width: 16px;
+      border-radius: 0 13px 13px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #fff7e6 0px,
+        #fff7e6 1.6px,
+        #d8be8a 1.6px,
+        #d8be8a 3.2px
+      );
+      box-shadow: 5px 14px 30px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+
+    /* কভারের নিচের পরিষ্কার সোনালি পার্সমেন্ট পাতা */
+    .book-inner-page {
       position: absolute;
       inset: 0;
-      border-radius: 8px 20px 20px 8px;
-      background: linear-gradient(160deg, #fffdf8 0%, #f5ebd8 100%);
-      border: 1.5px solid rgba(212, 175, 100, 0.65);
-      box-shadow: inset 18px 0 28px rgba(92, 54, 24, 0.14), 0 24px 60px rgba(0, 0, 0, 0.65);
+      border-radius: 8px 22px 22px 8px;
+      background: radial-gradient(circle at 50% 42%, #fffef9 0%, #f4e6cb 100%);
+      border: 1.6px solid rgba(217, 178, 95, 0.78);
+      box-shadow:
+        inset 22px 0 34px rgba(84, 46, 18, 0.17),
+        0 28px 70px rgba(0, 0, 0, 0.76);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -104,86 +145,127 @@
       text-align: center;
     }
 
-    .peek-title {
+    .inner-star-loader {
+      width: 72px;
+      height: 72px;
+      filter: drop-shadow(0 0 18px rgba(217, 178, 95, 0.55));
+      animation: spinSoft 8s linear infinite;
+    }
+
+    @keyframes spinSoft {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .inner-greeting-line {
       font-family: var(--serif);
-      font-size: 28px;
+      font-size: 25px;
       color: var(--crimson);
-      margin-top: 12px;
+      margin-top: 14px;
       font-weight: 700;
+      letter-spacing: 0.8px;
     }
 
-    .peek-sub {
-      font-size: 14px;
-      color: var(--ink-soft);
-      margin-top: 6px;
-    }
-
-    /* সামনের লাল ভেলভেট মলাট */
+    /* সামনের রাজকীয় লাল ভেলভেট মলাট */
     .book-cover {
       position: absolute;
       inset: 0;
-      border-radius: 8px 20px 20px 8px;
+      border-radius: 8px 22px 22px 8px;
       background:
-        radial-gradient(circle at 50% 36%, rgba(160, 24, 46, 0.42) 0%, rgba(160, 24, 46, 0) 62%),
-        linear-gradient(135deg, #520613 0%, #740d1f 38%, #590816 74%, #3c040d 100%);
+        radial-gradient(circle at 50% 34%, rgba(196, 30, 58, 0.5) 0%, rgba(196, 30, 58, 0) 58%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.016) 0px,
+          rgba(255, 255, 255, 0.016) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(142deg, #5d0717 0%, #861026 36%, #5e0818 70%, #37030c 100%);
       box-shadow:
-        inset 16px 0 24px rgba(0, 0, 0, 0.42),
-        inset -3px 0 8px rgba(255, 224, 152, 0.14),
-        0 26px 65px rgba(0, 0, 0, 0.72);
+        inset 18px 0 30px rgba(0, 0, 0, 0.5),
+        inset -3px 0 10px rgba(255, 228, 162, 0.18),
+        0 30px 72px rgba(0, 0, 0, 0.8);
       transform-origin: left center;
       transform: rotateY(0deg);
-      transition: transform 1.08s cubic-bezier(0.28, 0.84, 0.38, 1);
+      transition: transform 0.96s cubic-bezier(0.24, 0.82, 0.34, 1);
       backface-visibility: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 36px 26px 34px;
+      padding: 34px 26px 32px 34px;
       text-align: center;
       overflow: hidden;
     }
 
     .book-cover.is-opening {
-      transform: rotateY(-132deg);
+      transform: rotateY(-145deg);
     }
 
-    /* বইয়ের বাঁ দিকের স্পাইন রেখা */
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -95%;
+      width: 54%;
+      height: 140%;
+      background: linear-gradient(90deg, transparent, rgba(255, 238, 190, 0.16), transparent);
+      transform: rotate(18deg);
+      animation: coverSheen 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes coverSheen {
+      0%, 14%   { left: -95%; }
+      52%, 100% { left: 158%; }
+    }
+
     .book-cover::before {
       content: "";
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 16px;
-      width: 1px;
-      background: rgba(244, 223, 170, 0.22);
-      box-shadow: -2px 0 6px rgba(0, 0, 0, 0.45);
+      left: 18px;
+      width: 2px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(250, 231, 182, 0.28));
     }
 
-    /* ডাবল সোনালি ফয়েল বর্ডার */
     .cover-frame-outer {
       position: absolute;
-      inset: 14px 14px 14px 24px;
-      border: 1.2px solid rgba(226, 190, 114, 0.68);
-      border-radius: 4px 13px 13px 4px;
+      inset: 14px 14px 14px 26px;
+      border: 1.5px solid rgba(238, 202, 122, 0.8);
+      border-radius: 4px 14px 14px 4px;
       pointer-events: none;
     }
 
     .cover-frame-inner {
       position: absolute;
-      inset: 20px 20px 20px 30px;
-      border: 1px solid rgba(226, 190, 114, 0.34);
-      border-radius: 2px 9px 9px 2px;
+      inset: 21px 21px 21px 33px;
+      border: 1px solid rgba(238, 202, 122, 0.38);
+      border-radius: 2px 10px 10px 2px;
       pointer-events: none;
     }
 
+    .cover-corner {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .cover-corner.tl { top: 20px; left: 32px; }
+    .cover-corner.tr { top: 20px; right: 20px; transform: scaleX(-1); }
+    .cover-corner.bl { bottom: 20px; left: 32px; transform: scaleY(-1); }
+    .cover-corner.br { bottom: 20px; right: 20px; transform: scale(-1); }
+
     .cover-kicker {
-      font-size: 10.5px;
-      letter-spacing: 3.2px;
+      font-size: 11px;
+      letter-spacing: 3.4px;
       text-transform: uppercase;
       color: var(--gold-light);
-      opacity: 0.88;
-      margin-top: 8px;
+      opacity: 0.92;
+      margin-top: 6px;
       position: relative;
       z-index: 2;
     }
@@ -194,151 +276,196 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .cover-emblem {
-      width: 96px;
-      height: 96px;
-      filter: drop-shadow(0 0 18px rgba(244, 223, 170, 0.42));
-      animation: emblemPulse 3s ease-in-out infinite alternate;
+      width: 110px;
+      height: 110px;
+      filter: drop-shadow(0 0 24px rgba(250, 231, 182, 0.52));
+      animation: emblemGlow 2.8s ease-in-out infinite alternate;
     }
 
-    @keyframes emblemPulse {
-      from { transform: scale(0.96); opacity: 0.88; }
-      to   { transform: scale(1.04); opacity: 1; }
+    @keyframes emblemGlow {
+      from { transform: scale(0.95); opacity: 0.9; }
+      to   { transform: scale(1.06); opacity: 1; }
     }
 
     .cover-title {
       font-family: var(--serif);
-      font-size: 32px;
-      line-height: 1.15;
-      letter-spacing: 2.2px;
+      font-size: 36px;
+      line-height: 1.1;
+      letter-spacing: 2px;
       font-weight: 700;
-      background: linear-gradient(180deg, #fff5d6 0%, #e7c275 55%, #c59843 100%);
+      background: linear-gradient(180deg, #fff9e6 0%, #efd28b 52%, #c9963a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.36));
     }
 
     .cover-sub {
-      font-size: 12.5px;
-      letter-spacing: 1.2px;
-      color: #f3dcab;
-      line-height: 1.6;
-      opacity: 0.92;
+      font-size: 13.5px;
+      letter-spacing: 1px;
+      color: #fae5b4;
+      line-height: 1.5;
     }
 
     .cover-recipient {
       display: inline-block;
       margin-top: 2px;
-      padding: 6px 18px;
+      padding: 8px 24px;
       border-radius: 999px;
-      border: 1px solid rgba(244, 223, 170, 0.48);
-      background: rgba(255, 232, 176, 0.1);
-      color: #fff6df;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
+      border: 1.3px solid rgba(250, 231, 182, 0.7);
+      background: linear-gradient(180deg, rgba(255, 238, 188, 0.18), rgba(217, 178, 95, 0.08));
+      color: #fffaf0;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
 
     .cover-open-btn {
       position: relative;
       z-index: 2;
       margin-bottom: 6px;
-      padding: 12px 26px;
+      padding: 13px 28px;
       border-radius: 999px;
-      border: 1.3px solid rgba(244, 223, 170, 0.85);
-      background: linear-gradient(180deg, rgba(244, 223, 170, 0.16), rgba(212, 175, 100, 0.08));
-      color: #fff3d1;
+      border: 1.5px solid rgba(250, 231, 182, 0.95);
+      background: linear-gradient(135deg, rgba(250, 224, 152, 0.26), rgba(185, 134, 42, 0.16));
+      color: #fff8df;
       cursor: pointer;
-      box-shadow: 0 0 26px rgba(244, 223, 170, 0.25);
-      animation: openGlow 2.1s ease-in-out infinite;
+      box-shadow: 0 0 30px rgba(250, 231, 182, 0.32);
+      animation: openPulse 1.9s ease-in-out infinite;
     }
 
     .cover-open-btn .en {
       display: block;
-      font-size: 11px;
+      font-size: 11.5px;
       letter-spacing: 2.4px;
       font-weight: 700;
     }
 
     .cover-open-btn .bn {
       display: block;
-      font-size: 12px;
+      font-size: 13.5px;
       margin-top: 3px;
-      color: #fae5b4;
-      font-weight: 600;
+      color: #ffefc2;
+      font-weight: 700;
     }
 
-    @keyframes openGlow {
-      0%, 100% { box-shadow: 0 0 18px rgba(244, 223, 170, 0.22); transform: scale(1); }
-      50%      { box-shadow: 0 0 32px rgba(244, 223, 170, 0.5); transform: scale(1.03); }
+    @keyframes openPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(250, 231, 182, 0.28); transform: scale(1); }
+      50%      { box-shadow: 0 0 36px rgba(250, 231, 182, 0.62); transform: scale(1.04); }
     }
 
     /* ===========================
-       ২. মূল ভেতরের পার্সমেন্ট অভিজ্ঞতা
+       ২. মূল ভেতরের রঙিন লাক্সারি পাতা
        =========================== */
     #mainExperience {
       display: none;
       width: 100%;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, rgba(212, 175, 100, 0.13) 0%, rgba(212, 175, 100, 0) 36%),
-        radial-gradient(circle at 88% 28%, rgba(133, 18, 37, 0.07) 0%, rgba(133, 18, 37, 0) 40%),
-        linear-gradient(180deg, #fdf9f1 0%, #f9f1e2 50%, #fdf8ef 100%);
+        radial-gradient(circle at 12% 7%, rgba(217, 178, 95, 0.18) 0%, transparent 34%),
+        radial-gradient(circle at 88% 22%, rgba(158, 21, 44, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 16% 58%, rgba(15, 76, 53, 0.08) 0%, transparent 38%),
+        linear-gradient(180deg, #fffcf6 0%, #faefe0 48%, #fef8ee 100%);
       position: relative;
     }
 
     #mainExperience.is-visible {
       display: block;
-      animation: pageFadeIn 0.75s ease forwards;
+      animation: mainReveal 0.7s ease forwards;
     }
 
-    @keyframes pageFadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
+    @keyframes mainReveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ওপরে ঝুলন্ত রঙিন ক্রিসমাস ফেয়ারি লাইট মালা */
+    .fairy-garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      z-index: 42;
+      pointer-events: none;
+    }
+
+    .fairy-garland::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b6a2c, #d9b25f, #8b6a2c);
+      opacity: 0.65;
+    }
+
+    .f-bulb {
+      width: 10px;
+      height: 15px;
+      margin-top: 4px;
+      border-radius: 50% 50% 55% 55%;
+      animation: bulbTwinkle 1.45s ease-in-out infinite alternate;
+    }
+
+    .f-bulb:nth-child(5n+1) { background: #ff4757; box-shadow: 0 0 12px #ff4757; animation-delay: 0s; }
+    .f-bulb:nth-child(5n+2) { background: #ffd32a; box-shadow: 0 0 12px #ffd32a; animation-delay: 0.3s; }
+    .f-bulb:nth-child(5n+3) { background: #2ed573; box-shadow: 0 0 12px #2ed573; animation-delay: 0.6s; }
+    .f-bulb:nth-child(5n+4) { background: #38c6ff; box-shadow: 0 0 12px #38c6ff; animation-delay: 0.9s; }
+    .f-bulb:nth-child(5n+5) { background: #ff7eb6; box-shadow: 0 0 12px #ff7eb6; animation-delay: 1.2s; }
+
+    @keyframes bulbTwinkle {
+      from { opacity: 0.42; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1.14); }
     }
 
     .page-shell {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 0 0 42px;
+      padding: 0 0 58px;
       position: relative;
     }
 
-    /* ফ্লোটিং ভাষা বদলানো ও অডিও বাটন */
+    /* ফ্লোটিং ভাষা ও অডিও বাটন */
     .lang-toggle {
       position: fixed;
-      top: 14px;
+      top: 26px;
       left: 14px;
-      z-index: 45;
-      background: rgba(74, 8, 20, 0.88);
+      z-index: 48;
+      background: rgba(78, 6, 20, 0.9);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1.2px solid rgba(244, 223, 170, 0.72);
-      color: #fff2d1;
-      padding: 6px 13px;
+      border: 1.3px solid rgba(250, 231, 182, 0.8);
+      color: #fff5d8;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: none;
-      box-shadow: 0 6px 18px rgba(44, 4, 11, 0.28);
+      box-shadow: 0 6px 18px rgba(33, 3, 8, 0.32);
     }
 
     .audio-fab {
       position: fixed;
       bottom: 20px;
       right: 16px;
-      z-index: 45;
-      width: 50px;
-      height: 50px;
+      z-index: 48;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #740d1f, #420510);
-      border: 1.6px solid var(--gold-light);
-      box-shadow: 0 10px 26px rgba(44, 4, 11, 0.42);
+      background: linear-gradient(145deg, #8b1227, #420510);
+      border: 1.8px solid var(--gold-light);
+      box-shadow: 0 10px 28px rgba(33, 3, 8, 0.48), 0 0 18px rgba(250, 231, 182, 0.28);
       display: none;
       justify-content: center;
       align-items: center;
@@ -353,20 +480,20 @@
     }
 
     .eq-bars span {
-      width: 3px;
+      width: 3.2px;
       border-radius: 3px;
       background: var(--gold-light);
-      animation: eqDance 0.72s ease-in-out infinite alternate;
+      animation: eqDance 0.68s ease-in-out infinite alternate;
     }
     .eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
-    .eq-bars span:nth-child(2) { height: 16px; animation-delay: 0.18s; }
-    .eq-bars span:nth-child(3) { height: 11px; animation-delay: 0.36s; }
-    .eq-bars span:nth-child(4) { height: 14px; animation-delay: 0.52s; }
+    .eq-bars span:nth-child(2) { height: 18px; animation-delay: 0.16s; }
+    .eq-bars span:nth-child(3) { height: 11px; animation-delay: 0.34s; }
+    .eq-bars span:nth-child(4) { height: 15px; animation-delay: 0.5s; }
 
     .eq-bars.paused span {
       animation: none;
       height: 4px;
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     @keyframes eqDance {
@@ -376,22 +503,22 @@
 
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 86px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      z-index: 55;
-      background: rgba(44, 4, 11, 0.92);
-      color: #ffefc2;
-      border: 1px solid rgba(244, 223, 170, 0.65);
-      padding: 8px 18px;
+      z-index: 65;
+      background: rgba(38, 3, 9, 0.94);
+      color: #fff2c9;
+      border: 1px solid rgba(250, 231, 182, 0.72);
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
     }
 
     .toast.show {
@@ -399,18 +526,29 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* সেকশন সাধারণ স্টাইল */
+    /* স্ক্রল-রিভিল অ্যানিমেশন */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* সাধারণ সেকশন */
     section.block {
-      padding: 32px 20px 24px;
+      padding: 40px 18px 34px;
       position: relative;
       text-align: center;
     }
 
     .divider {
-      width: 150px;
+      width: 185px;
       height: 1px;
-      margin: 4px auto 0;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 100, 0.7), transparent);
+      margin: 4px auto;
+      background: linear-gradient(90deg, transparent, rgba(217, 178, 95, 0.82), transparent);
       position: relative;
     }
 
@@ -422,96 +560,11 @@
       transform: translate(-50%, -50%);
       background: var(--cream);
       color: var(--gold);
-      padding: 0 8px;
-      font-size: 11px;
+      padding: 0 10px;
+      font-size: 13px;
     }
 
     .sec-kicker {
-      font-size: 10.5px;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      color: var(--gold-deep);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .sec-title {
-      font-family: var(--serif);
-      font-size: 26px;
-      color: var(--crimson);
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .sec-sub {
-      font-size: 13px;
-      color: var(--ink-soft);
-      line-height: 1.6;
-      max-width: 320px;
-      margin: 0 auto 18px;
-    }
-
-    /* ===========================
-       সেকশন ২: গোল্ড আর্চ হিরো পাতা
-       =========================== */
-    .hero-section {
-      padding: 52px 20px 26px;
-      position: relative;
-    }
-
-    .corner-holly {
-      position: absolute;
-      width: 64px;
-      height: 64px;
-      opacity: 0.42;
-      pointer-events: none;
-    }
-    .corner-holly.tl { top: 14px; left: 10px; }
-    .corner-holly.tr { top: 14px; right: 10px; transform: scaleX(-1); }
-
-    .hero-arch-outer {
-      width: 100%;
-      max-width: 288px;
-      margin: 0 auto 22px;
-      padding: 8px;
-      border-radius: 150px 150px 14px 14px;
-      border: 1.5px solid var(--gold);
-      background: linear-gradient(180deg, rgba(244, 223, 170, 0.28), rgba(244, 223, 170, 0.06));
-      box-shadow: 0 18px 40px rgba(84, 15, 28, 0.14);
-    }
-
-    .hero-arch-inner {
-      width: 100%;
-      height: 318px;
-      border-radius: 142px 142px 10px 10px;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(212, 175, 100, 0.72);
-      background: radial-gradient(circle at 50% 24%, #1a4b37 0%, #0d2b20 55%, #071913 100%);
-    }
-
-    .arch-scene-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      animation: gentleZoom 11s ease-in-out infinite alternate;
-    }
-
-    @keyframes gentleZoom {
-      from { transform: scale(1); }
-      to   { transform: scale(1.05); }
-    }
-
-    .tw-a { animation: starFade 1.5s infinite alternate; }
-    .tw-b { animation: starFade 1.5s 0.5s infinite alternate; }
-    .tw-c { animation: starFade 1.5s 1s infinite alternate; }
-    @keyframes starFade {
-      from { opacity: 0.35; }
-      to   { opacity: 1; }
-    }
-
-    .hero-kicker {
       font-size: 11px;
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -520,48 +573,149 @@
       margin-bottom: 6px;
     }
 
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 30px;
+      color: var(--crimson);
+      font-weight: 700;
+      line-height: 1.26;
+      margin-bottom: 8px;
+    }
+
+    .sec-sub {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.68;
+      max-width: 350px;
+      margin: 0 auto 22px;
+    }
+
+    /* ===========================
+       সেকশন ২: স্বপ্নময় গোল্ড আর্চ ওয়ান্ডারল্যান্ড হিরো
+       =========================== */
+    .hero-section {
+      min-height: 94dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 66px 18px 32px;
+      position: relative;
+      text-align: center;
+    }
+
+    .corner-holly {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      opacity: 0.52;
+      pointer-events: none;
+    }
+    .corner-holly.tl { top: 28px; left: 6px; }
+    .corner-holly.tr { top: 28px; right: 6px; transform: scaleX(-1); }
+
+    .hero-arch-outer {
+      width: 100%;
+      max-width: 332px;
+      margin: 0 auto 24px;
+      padding: 9px;
+      border-radius: 176px 176px 20px 20px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(250, 231, 182, 0.48), rgba(217, 178, 95, 0.14));
+      box-shadow:
+        0 24px 54px rgba(82, 10, 24, 0.24),
+        0 0 28px rgba(217, 178, 95, 0.24);
+      cursor: pointer;
+    }
+
+    .hero-arch-inner {
+      width: 100%;
+      height: 376px;
+      border-radius: 168px 168px 13px 13px;
+      overflow: hidden;
+      position: relative;
+      border: 1.4px solid rgba(217, 178, 95, 0.88);
+      background: #051120;
+    }
+
+    #archCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .arch-tap-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(8, 16, 28, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(250, 231, 182, 0.55);
+      color: #fff4d2;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-size: 11.5px;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
     .hero-title {
       font-family: var(--serif);
-      font-size: 36px;
-      color: var(--crimson);
-      line-height: 1.15;
+      font-size: 42px;
+      line-height: 1.1;
       font-weight: 700;
-      margin-bottom: 4px;
+      background: linear-gradient(135deg, #8d1328 0%, #5e0818 55%, #a16f1e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
     }
 
     .hero-bn-title {
-      font-size: 20px;
+      font-size: 23px;
       color: var(--crimson-mid);
-      font-weight: 700;
-      margin-bottom: 14px;
+      font-weight: 800;
+      margin-bottom: 15px;
     }
 
     .recipient-pill {
       display: inline-block;
-      padding: 8px 22px;
+      padding: 9px 28px;
       border-radius: 999px;
-      border: 1.3px solid var(--gold);
-      background: linear-gradient(180deg, #fffdf8, #f7ebd3);
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(180deg, #fffef9, #f7e9cc);
       color: var(--crimson-mid);
-      font-size: 17px;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(156, 116, 45, 0.14);
-      margin-bottom: 14px;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(148, 107, 33, 0.18);
+      margin-bottom: 16px;
     }
 
     .hero-wish {
-      font-size: 14.8px;
-      line-height: 1.82;
+      font-size: 16.2px;
+      line-height: 1.88;
       color: var(--ink);
-      max-width: 340px;
-      margin: 0 auto 20px;
+      max-width: 370px;
+      margin: 0 auto 24px;
     }
 
     .scroll-cue {
-      font-size: 11px;
-      letter-spacing: 2px;
+      font-size: 12px;
+      letter-spacing: 1.8px;
       color: var(--gold-deep);
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -571,24 +725,24 @@
 
     @keyframes bounceCue {
       0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(5px); }
+      50%      { transform: translateY(6px); }
     }
 
     /* ===========================
-       সেকশন ৩: টেনে খোলার ট্যাসেল ও কাউন্টডাউন
+       সেকশন ৩: টেনে খোলার রাজকীয় স্ক্রল ও কাউন্টডাউন
        =========================== */
     .scroll-stage {
       width: 100%;
-      max-width: 356px;
+      max-width: 404px;
       margin: 14px auto 0;
       position: relative;
     }
 
     .scroll-rod {
-      height: 16px;
+      height: 20px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #fcebb8 0%, #d4a64a 48%, #9b6f21 100%);
-      box-shadow: 0 5px 14px rgba(84, 52, 12, 0.28);
+      background: linear-gradient(180deg, #fff3c7 0%, #d8a94b 48%, #96671a 100%);
+      box-shadow: 0 7px 18px rgba(84, 52, 12, 0.34);
       position: relative;
       z-index: 4;
     }
@@ -598,108 +752,108 @@
       content: "";
       position: absolute;
       top: -3px;
-      width: 16px;
-      height: 22px;
-      border-radius: 6px;
-      background: linear-gradient(180deg, #fff1c7 0%, #c99636 55%, #845916 100%);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      width: 19px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff5d1 0%, #cc9835 55%, #7e5211 100%);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     }
     .scroll-rod::before { left: -4px; }
     .scroll-rod::after { right: -4px; }
 
     .scroll-paper-wrap {
-      width: 90%;
+      width: 92%;
       margin: -4px auto 0;
       overflow: hidden;
       max-height: 0;
       opacity: 0;
-      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      transition: max-height 0.92s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
 
     .scroll-stage.is-open .scroll-paper-wrap {
-      max-height: 440px;
+      max-height: 480px;
       opacity: 1;
     }
 
     .scroll-paper {
-      background: linear-gradient(180deg, #fffcf6 0%, #fbf3e4 100%);
-      border-left: 1.5px solid var(--gold);
-      border-right: 1.5px solid var(--gold);
-      border-bottom: 1.5px solid var(--gold);
-      border-radius: 0 0 18px 18px;
-      padding: 24px 16px 22px;
-      box-shadow: 0 16px 32px rgba(74, 18, 26, 0.12);
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf0dc 100%);
+      border-left: 1.7px solid var(--gold);
+      border-right: 1.7px solid var(--gold);
+      border-bottom: 1.7px solid var(--gold);
+      border-radius: 0 0 22px 22px;
+      padding: 28px 18px 24px;
+      box-shadow: 0 20px 40px rgba(74, 18, 26, 0.16);
       position: relative;
     }
 
     .scroll-paper::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(212, 175, 100, 0.5);
-      border-radius: 0 0 12px 12px;
+      inset: 9px;
+      border: 1px dashed rgba(217, 178, 95, 0.58);
+      border-radius: 0 0 14px 14px;
       pointer-events: none;
     }
 
     .date-en {
       font-family: var(--serif);
-      font-size: 13.5px;
-      letter-spacing: 1.8px;
+      font-size: 14.5px;
+      letter-spacing: 2px;
       color: var(--crimson);
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .date-bn {
-      font-size: 15px;
+      font-size: 17px;
       color: var(--ink);
-      font-weight: 700;
-      margin-bottom: 14px;
+      font-weight: 800;
+      margin-bottom: 16px;
     }
 
     .cd-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 18px;
     }
 
     .cd-cell {
-      background: linear-gradient(160deg, #740d1f 0%, #440511 100%);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 10px 4px 8px;
+      background: linear-gradient(155deg, #861026 0%, #4b0613 100%);
+      border: 1.3px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 4px 10px;
       color: #fff6dc;
-      box-shadow: 0 6px 14px rgba(68, 5, 17, 0.22);
+      box-shadow: 0 7px 16px rgba(68, 5, 17, 0.28);
     }
 
     .cd-val {
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 700;
       display: block;
       line-height: 1.1;
-      color: #ffeab3;
+      color: #ffefc0;
     }
 
     .cd-unit {
-      font-size: 9.5px;
-      letter-spacing: 1px;
-      color: rgba(255, 234, 179, 0.85);
-      margin-top: 3px;
+      font-size: 11px;
+      color: rgba(255, 239, 192, 0.92);
+      margin-top: 4px;
       display: block;
+      font-weight: 600;
     }
 
     .cd-reached {
       display: none;
-      background: linear-gradient(135deg, #740d1f, #4c0713);
-      color: #ffeab3;
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
+      background: linear-gradient(135deg, #861026, #0f4c35);
+      color: #ffefc0;
+      border: 1.3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 16.5px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .cal-btn {
@@ -708,21 +862,21 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 11px 16px;
+      padding: 13px 18px;
       border-radius: 999px;
-      border: 1.2px solid var(--gold);
-      background: linear-gradient(135deg, #760d1f, #4c0613);
-      color: #fff3d2;
-      font-size: 12.5px;
+      border: 1.4px solid var(--gold);
+      background: linear-gradient(135deg, #830f24, #4e0614);
+      color: #fff5d8;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.4px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(76, 6, 19, 0.25);
+      box-shadow: 0 8px 20px rgba(78, 6, 20, 0.28);
       position: relative;
       z-index: 2;
     }
 
-    /* ঝুলন্ত ট্যাসেল হ্যান্ডেল */
+    /* ঝুলন্ত লাল-সোনালি ট্যাসেল */
     .tassel-handle {
       display: inline-flex;
       flex-direction: column;
@@ -735,69 +889,65 @@
       transition: transform 0.22s ease;
     }
 
-    .tassel-handle:active {
-      cursor: grabbing;
-    }
+    .tassel-handle:active { cursor: grabbing; }
 
     .tassel-cord {
-      width: 3px;
-      height: 26px;
-      background: linear-gradient(180deg, #b8872d, #f1d07e);
+      width: 3.5px;
+      height: 28px;
+      background: linear-gradient(180deg, #b8872d, #f8dc8e);
     }
 
     .tassel-bead {
-      width: 14px;
-      height: 14px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff0bd, #b98527);
+      background: radial-gradient(circle at 35% 35%, #fff5cc, #b98527);
       border: 1px solid #8a5e14;
       margin-top: -2px;
     }
 
     .tassel-skirt {
-      width: 24px;
-      height: 44px;
+      width: 28px;
+      height: 50px;
       margin-top: -2px;
-      border-radius: 6px 6px 10px 10px;
+      border-radius: 7px 7px 12px 12px;
       background: repeating-linear-gradient(
         90deg,
-        #7f0e21 0px,
-        #7f0e21 3px,
-        #4e0613 3px,
-        #4e0613 5px
+        #8e1026 0px,
+        #8e1026 3px,
+        #520614 3px,
+        #520614 5.5px
       );
-      border-top: 4px solid #e7c067;
-      box-shadow: 0 8px 14px rgba(68, 5, 17, 0.25);
+      border-top: 4.5px solid #ecc66e;
+      box-shadow: 0 8px 18px rgba(68, 5, 17, 0.3);
     }
 
     .tassel-pill {
-      margin-top: 10px;
-      padding: 6px 16px;
+      margin-top: 11px;
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(212, 175, 100, 0.72);
-      background: #fffcf6;
+      border: 1.3px solid rgba(217, 178, 95, 0.85);
+      background: #fffdf8;
       color: var(--crimson);
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(74, 18, 26, 0.08);
+      box-shadow: 0 5px 16px rgba(74, 18, 26, 0.12);
       animation: tasselHint 1.8s ease-in-out infinite;
     }
 
-    .scroll-stage.is-open .tassel-pill {
-      animation: none;
-    }
+    .scroll-stage.is-open .tassel-pill { animation: none; }
 
     @keyframes tasselHint {
       0%, 100% { transform: translateY(0); }
-      50%      { transform: translateY(4px); }
+      50%      { transform: translateY(5px); }
     }
 
     /* ===========================
-       সেকশন ৪: সোয়াইপযোগ্য ৪টি শুভেচ্ছা কার্ড
+       সেকশন ৪: রঙিন ৩ডি শুভেচ্ছা কার্ড ডেক
        =========================== */
     .wish-deck-wrap {
       width: 100%;
-      max-width: 350px;
+      max-width: 416px;
       margin: 0 auto;
       position: relative;
       touch-action: pan-y;
@@ -805,24 +955,24 @@
 
     .wish-viewport {
       overflow: hidden;
-      border-radius: 22px;
-      padding: 6px 2px 14px;
+      border-radius: 26px;
+      padding: 10px 2px 18px;
     }
 
     .wish-track {
       display: flex;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .wish-slide {
       min-width: 100%;
-      padding: 0 6px;
+      padding: 0 7px;
     }
 
     .wish-card {
-      border-radius: 22px;
-      padding: 28px 22px 26px;
-      min-height: 230px;
+      border-radius: 26px;
+      padding: 36px 24px 34px;
+      min-height: 268px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -830,187 +980,207 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      border: 1.5px solid rgba(244, 223, 170, 0.78);
-      box-shadow: 0 16px 32px rgba(56, 14, 22, 0.18);
+      border: 1.8px solid rgba(250, 231, 182, 0.88);
+      box-shadow: 0 20px 40px rgba(56, 14, 22, 0.24);
     }
 
     .wish-card::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(255, 240, 200, 0.35);
-      border-radius: 15px;
+      inset: 9px;
+      border: 1px solid rgba(255, 244, 210, 0.42);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    /* কার্ডে নরম রঙিন আলোর আভা */
+    .wish-card::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -30%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
       pointer-events: none;
     }
 
     .theme-gold {
-      background: linear-gradient(155deg, #f8e3ab 0%, #e4bd6d 55%, #c7963d 100%);
-      color: #3d1d06;
+      background: linear-gradient(148deg, #ffefc2 0%, #e7bf68 50%, #c48e2e 100%);
+      color: #3a1a04;
     }
-    .theme-gold .wc-en { color: #6c3f0d; }
-    .theme-gold .wc-text { color: #3f2008; }
+    .theme-gold .wc-en { color: #673a09; }
+    .theme-gold .wc-text { color: #3a1a04; }
 
     .theme-crimson {
-      background: linear-gradient(155deg, #8b1328 0%, #5b0918 58%, #3c040e 100%);
-      color: #fff6df;
+      background: linear-gradient(148deg, #a61731 0%, #680a1c 56%, #3d040f 100%);
+      color: #fff8e6;
     }
 
     .theme-pine {
-      background: linear-gradient(155deg, #1b543b 0%, #103827 58%, #092318 100%);
-      color: #f6fff8;
+      background: linear-gradient(148deg, #1d6b4b 0%, #0f422d 56%, #072418 100%);
+      color: #f4fff8;
     }
 
-    .theme-berry {
-      background: linear-gradient(155deg, #8b3a55 0%, #5f2137 58%, #3e1121 100%);
-      color: #fff4f8;
+    .theme-royal {
+      background: linear-gradient(148deg, #35478c 0%, #1c285e 56%, #10173b 100%);
+      color: #f4f7ff;
     }
 
     .wc-icon {
-      width: 42px;
-      height: 42px;
-      margin-bottom: 12px;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
     }
 
     .wc-title {
-      font-size: 21px;
-      font-weight: 700;
-      margin-bottom: 3px;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
     }
 
     .wc-en {
       font-family: var(--serif);
-      font-size: 11px;
-      letter-spacing: 2.2px;
+      font-size: 11.5px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
-      opacity: 0.85;
-      margin-bottom: 12px;
+      opacity: 0.86;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
     }
 
     .wc-text {
-      font-size: 14px;
-      line-height: 1.75;
-      opacity: 0.95;
+      font-size: 16px;
+      line-height: 1.84;
+      opacity: 0.97;
+      max-width: 326px;
+      position: relative;
+      z-index: 2;
     }
 
     .deck-controls {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
-      margin-top: 6px;
+      gap: 16px;
+      margin-top: 8px;
     }
 
     .deck-arrow {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1.2px solid var(--gold);
-      background: #fffcf6;
+      border: 1.4px solid var(--gold);
+      background: #fffdf8;
       color: var(--crimson);
-      font-size: 18px;
+      font-size: 22px;
       font-weight: 700;
       display: inline-flex;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(74, 18, 26, 0.08);
+      box-shadow: 0 5px 14px rgba(74, 18, 26, 0.12);
     }
 
     .deck-dots {
       display: flex;
-      gap: 7px;
+      gap: 8px;
     }
 
     .deck-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 99px;
-      background: rgba(156, 116, 45, 0.3);
+      background: rgba(148, 107, 33, 0.32);
       transition: width 0.25s ease, background 0.25s ease;
       cursor: pointer;
     }
 
     .deck-dot.active {
-      width: 22px;
+      width: 26px;
       background: var(--crimson);
     }
 
     /* ===========================
-       সেকশন ৫: আর্চ-ফ্রেম আনর্যাপ উপহার কার্ড
+       সেকশন ৫: ৩টি রঙিন আর্চ-ফ্রেম আনর্যাপ উপহার
        =========================== */
     .gifts-rail {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
-      padding: 6px 26px 14px;
+      padding: 10px 26px 20px;
       scrollbar-width: none;
     }
     .gifts-rail::-webkit-scrollbar { display: none; }
 
     .gift-arch-card {
-      flex: 0 0 248px;
+      flex: 0 0 282px;
       scroll-snap-align: center;
-      border-radius: 132px 132px 18px 18px;
-      padding: 7px;
-      border: 1.5px solid var(--gold);
-      background: #fffcf5;
-      box-shadow: 0 14px 28px rgba(68, 12, 24, 0.14);
+      border-radius: 148px 148px 22px 22px;
+      padding: 8px;
+      border: 1.7px solid var(--gold);
+      background: #fffdf7;
+      box-shadow: 0 18px 34px rgba(68, 12, 24, 0.18);
       cursor: pointer;
       transition: transform 0.2s ease;
     }
 
-    .gift-arch-card:active {
-      transform: scale(0.98);
-    }
+    .gift-arch-card:active { transform: scale(0.97); }
 
     .gift-arch-body {
-      height: 286px;
-      border-radius: 124px 124px 12px 12px;
+      height: 326px;
+      border-radius: 140px 140px 15px 15px;
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px 18px;
+      padding: 28px 20px;
       text-align: center;
       transition: background 0.45s ease;
     }
 
     .gift-arch-card.g1 .gift-arch-body {
-      background: linear-gradient(160deg, #7f1023 0%, #4b0713 100%);
-      color: #fff6df;
+      background: radial-gradient(circle at 50% 28%, #aa1832 0%, #560716 100%);
+      color: #fff7e2;
     }
     .gift-arch-card.g2 .gift-arch-body {
-      background: linear-gradient(160deg, #174c35 0%, #0b2b1d 100%);
-      color: #f4fff7;
+      background: radial-gradient(circle at 50% 28%, #1f6b4a 0%, #0b2f20 100%);
+      color: #f4fff8;
     }
     .gift-arch-card.g3 .gift-arch-body {
-      background: linear-gradient(160deg, #7d364f 0%, #4a1729 100%);
-      color: #fff4f8;
+      background: radial-gradient(circle at 50% 28%, #2e488f 0%, #14204c 100%);
+      color: #f4f7ff;
     }
 
-    /* ফিতের ক্রস ডিজাইন */
     .ribbon-v, .ribbon-h {
       position: absolute;
-      background: linear-gradient(180deg, #f9e4a9, #cfa046);
-      opacity: 0.85;
+      background: linear-gradient(180deg, #ffedb8, #d2a142);
+      opacity: 0.92;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.45s ease;
+      transition: opacity 0.35s ease, transform 0.48s ease;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
     }
-    .ribbon-v { top: 0; bottom: 0; left: 50%; width: 12px; transform: translateX(-50%); }
-    .ribbon-h { left: 0; right: 0; top: 47%; height: 12px; transform: translateY(-50%); }
+    .ribbon-v { top: 0; bottom: 0; left: 50%; width: 15px; transform: translateX(-50%); }
+    .ribbon-h { left: 0; right: 0; top: 47%; height: 15px; transform: translateY(-50%); }
 
     .gift-arch-card.unwrapped .ribbon-v,
     .gift-arch-card.unwrapped .ribbon-h {
       opacity: 0;
-      transform: scale(1.25);
+      transform: scale(1.35);
     }
 
     .gift-arch-card.unwrapped .gift-arch-body {
-      background: linear-gradient(180deg, #fffdf8 0%, #f7ebd4 100%);
+      background: linear-gradient(180deg, #fffef9 0%, #f7ebd2 100%);
       color: var(--ink);
     }
 
@@ -1024,71 +1194,79 @@
 
     .gift-revealed {
       display: none;
-      animation: giftRevealAnim 0.55s ease forwards;
+      animation: giftRevealAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .gift-arch-card.unwrapped .gift-front { display: none; }
     .gift-arch-card.unwrapped .gift-revealed { display: flex; }
 
     @keyframes giftRevealAnim {
-      from { opacity: 0; transform: scale(0.9); }
-      to   { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: scale(0.84) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .gift-badge-circle {
-      width: 58px;
-      height: 58px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%;
-      background: rgba(26, 6, 10, 0.72);
-      border: 1.5px solid var(--gold-light);
+      background: rgba(20, 4, 8, 0.8);
+      border: 2px solid var(--gold-light);
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 26px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      font-size: 32px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+      animation: giftWiggle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25%      { transform: rotate(-6deg) scale(1.05); }
+      50%      { transform: rotate(6deg) scale(1.05); }
+      75%      { transform: rotate(-3deg) scale(1.02); }
     }
 
     .gift-tap-pill {
-      padding: 6px 15px;
+      padding: 8px 20px;
       border-radius: 999px;
-      background: rgba(20, 4, 8, 0.74);
-      border: 1px solid rgba(244, 223, 170, 0.8);
-      font-size: 12px;
+      background: rgba(18, 4, 8, 0.82);
+      border: 1.3px solid rgba(250, 231, 182, 0.9);
+      font-size: 13.5px;
       font-weight: 700;
-      color: #fff2ce;
+      color: #fff5d4;
     }
 
     .gift-tap-en {
-      font-size: 10px;
-      letter-spacing: 1.6px;
-      margin-top: 6px;
-      opacity: 0.86;
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      margin-top: 7px;
+      opacity: 0.9;
     }
 
     .gift-rev-icon {
-      font-size: 34px;
-      margin-bottom: 10px;
+      font-size: 42px;
+      margin-bottom: 12px;
     }
 
     .gift-rev-title {
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       color: var(--crimson);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .gift-rev-text {
-      font-size: 13.5px;
-      line-height: 1.7;
+      font-size: 15.2px;
+      line-height: 1.78;
       color: var(--ink);
     }
 
     .gift-caption {
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: var(--gold-deep);
-      font-weight: 600;
-      margin-top: 8px;
+      font-weight: 700;
+      margin-top: 9px;
       padding-bottom: 4px;
       letter-spacing: 0.6px;
     }
@@ -1098,76 +1276,77 @@
        =========================== */
     .closing-card {
       width: 100%;
-      max-width: 358px;
+      max-width: 408px;
       margin: 6px auto 0;
-      border-radius: 26px;
-      padding: 32px 22px 26px;
+      border-radius: 28px;
+      padding: 38px 24px 32px;
       background:
-        radial-gradient(circle at 50% 15%, rgba(168, 28, 52, 0.45) 0%, rgba(168, 28, 52, 0) 58%),
-        linear-gradient(165deg, #6b0b1b 0%, #440511 60%, #2a030a 100%);
-      border: 1.6px solid rgba(244, 223, 170, 0.85);
-      color: #fff6e0;
+        radial-gradient(circle at 50% 14%, rgba(196, 30, 58, 0.5) 0%, transparent 56%),
+        radial-gradient(circle at 18% 85%, rgba(20, 110, 72, 0.25) 0%, transparent 45%),
+        linear-gradient(165deg, #740c1f 0%, #480512 60%, #260209 100%);
+      border: 2px solid rgba(250, 231, 182, 0.9);
+      color: #fff8e6;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 22px 50px rgba(44, 4, 11, 0.36);
+      box-shadow: 0 26px 60px rgba(44, 4, 11, 0.42);
     }
 
     .closing-card::before {
       content: "";
       position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(244, 223, 170, 0.34);
-      border-radius: 19px;
+      inset: 10px;
+      border: 1px solid rgba(250, 231, 182, 0.38);
+      border-radius: 20px;
       pointer-events: none;
     }
 
     .closing-bell {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 12px;
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
       display: block;
-      filter: drop-shadow(0 0 16px rgba(255, 224, 130, 0.48));
-      animation: bellSwing 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 230, 140, 0.56));
+      animation: bellSwing 2.5s ease-in-out infinite;
       transform-origin: top center;
     }
 
     @keyframes bellSwing {
       0%, 100% { transform: rotate(0deg); }
-      25%      { transform: rotate(7deg); }
-      75%      { transform: rotate(-7deg); }
+      25%      { transform: rotate(8deg); }
+      75%      { transform: rotate(-8deg); }
     }
 
     .closing-title {
       font-family: var(--serif);
-      font-size: 27px;
-      color: #ffefc2;
+      font-size: 32px;
+      color: #fff3ca;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .closing-msg {
-      font-size: 14.5px;
-      line-height: 1.85;
-      color: #faead0;
-      margin-bottom: 16px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: #fcf0d8;
+      margin-bottom: 18px;
       position: relative;
       z-index: 2;
     }
 
     .closing-sign {
-      font-size: 16px;
-      color: #ffe39b;
-      font-weight: 700;
-      margin-bottom: 22px;
+      font-size: 18px;
+      color: #ffe8a4;
+      font-weight: 800;
+      margin-bottom: 24px;
       position: relative;
       z-index: 2;
     }
 
     .action-btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 15px 18px;
       border-radius: 999px;
-      font-size: 14.5px;
+      font-size: 15.8px;
       font-weight: 700;
       cursor: pointer;
       border: none;
@@ -1178,24 +1357,24 @@
     .action-btn:active { transform: scale(0.97); }
 
     .btn-confetti {
-      background: linear-gradient(135deg, #fbe39b 0%, #dfb052 55%, #c28e30 100%);
+      background: linear-gradient(135deg, #ffeca8 0%, #e4b552 54%, #c28b29 100%);
       color: #361603;
-      box-shadow: 0 8px 20px rgba(223, 176, 82, 0.34);
+      box-shadow: 0 9px 24px rgba(228, 181, 82, 0.4);
     }
 
     .btn-wa-share {
-      margin-top: 11px;
-      background: linear-gradient(135deg, #1b6b45, #11492e);
-      border: 1.2px solid rgba(244, 223, 170, 0.52);
+      margin-top: 12px;
+      background: linear-gradient(135deg, #1f7d51, #115233);
+      border: 1.3px solid rgba(250, 231, 182, 0.6);
       color: #f4fff8;
-      box-shadow: 0 8px 18px rgba(17, 73, 46, 0.32);
+      box-shadow: 0 9px 22px rgba(17, 82, 51, 0.36);
     }
 
     .footer-note {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-soft);
-      margin-top: 18px;
-      opacity: 0.78;
+      margin-top: 20px;
+      opacity: 0.82;
     }
 
     /* ===========================
@@ -1203,157 +1382,160 @@
        =========================== */
     .maker-wrap {
       width: 100%;
-      max-width: 358px;
-      margin: 18px auto 0;
+      max-width: 408px;
+      margin: 22px auto 0;
       text-align: center;
     }
 
     .maker-toggle-btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: 999px;
-      border: 1.3px dashed var(--gold-deep);
-      background: #fffcf6;
+      border: 1.5px dashed var(--gold-deep);
+      background: #fffdf8;
       color: var(--crimson);
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .maker-panel {
       margin-top: 12px;
-      background: #fffdf8;
-      border: 1.4px solid var(--gold);
-      border-radius: 20px;
-      padding: 16px 14px;
+      background: #fffef9;
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px 16px;
       text-align: left;
-      box-shadow: 0 12px 26px rgba(74, 18, 26, 0.1);
+      box-shadow: 0 14px 28px rgba(74, 18, 26, 0.12);
     }
 
     .maker-tip {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--crimson-mid);
       background: #faf0da;
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      line-height: 1.55;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      line-height: 1.6;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0 10px;
+      gap: 7px;
+      margin: 7px 0 12px;
     }
 
     .chip {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(156, 116, 45, 0.5);
+      border: 1px solid rgba(148, 107, 33, 0.54);
       background: #fdf6e8;
       color: var(--crimson-mid);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .maker-panel label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--crimson);
-      margin: 9px 0 4px;
+      margin: 10px 0 5px;
     }
 
     .maker-panel input,
     .maker-panel select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.2px solid rgba(156, 116, 45, 0.55);
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.3px solid rgba(148, 107, 33, 0.6);
       background: #ffffff;
       color: #1f1416;
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-family: var(--sans);
     }
 
     .maker-status {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
-      margin-top: 10px;
+      margin-top: 11px;
       min-height: 18px;
       color: #14633a;
     }
 
-    .maker-status.warn {
-      color: #b0182b;
-    }
+    .maker-status.warn { color: #b0182b; }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- তুষারপাত ও কনফেটি ক্যানভাস -->
+  <!-- গ্লোবাল তুষারপাত, কনফেটি ও আতশবাজি ক্যানভাস -->
   <canvas id="fxCanvas"></canvas>
 
-  <!-- আসল MP3 গান (GitHub-এর christmas ফোল্ডার থেকে) -->
+  <!-- আসল MP3 গান -->
   <audio id="bgMusic" src="./song.mp3" loop preload="auto" playsinline></audio>
 
-  <!-- ভাষা বদলানোর ফ্লোটিং বাটন -->
+  <!-- ভাষা বদলানোর বাটন -->
   <button id="langBtn" type="button" class="lang-toggle" onclick="toggleLang()">বাংলা / EN</button>
 
-  <!-- নিচে ডানদিকে ভাসমান অডিও ইকুয়ালাইজার বাটন -->
+  <!-- ভাসমান অডিও ইকুয়ালাইজার বাটন -->
   <button id="audioBtn" type="button" class="audio-fab" onclick="toggleMusic()" aria-label="Play or pause music">
     <span id="eqBars" class="eq-bars">
       <span></span><span></span><span></span><span></span>
     </span>
   </button>
 
-  <!-- ছোট নোটিফিকেশন টোস্ট -->
+  <!-- নোটিফিকেশন টোস্ট -->
   <div id="toast" class="toast"></div>
 
   <!-- ============================================
-       ১. লাল ভেলভেট ৩ডি বুক কভার (ট্যাপ করে খুলুন)
+       ১. লাল ভেলভেট ৩ডি বুক কভার
        ============================================ -->
   <div id="bookStage">
+    <div class="stage-halo" aria-hidden="true"></div>
     <div class="book-shell">
-      <!-- মলাটের নিচে ক্রিম পাতা -->
-      <div class="book-inner-peek">
-        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <polygon points="32,6 37,25 56,30 37,35 32,54 27,35 8,30 27,25" fill="#d4af64"/>
+      <div class="book-pages-edge" aria-hidden="true"></div>
+
+      <div class="book-inner-page">
+        <svg class="inner-star-loader" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="32,4 37,25 58,30 37,35 32,56 27,35 6,30 27,25" fill="#d9b25f"/>
+          <circle cx="32" cy="30" r="6" fill="#fff8e0"/>
         </svg>
-        <div class="peek-title">Merry Christmas</div>
-        <div class="peek-sub">শুভ বড়দিন ২০২৬</div>
+        <div class="inner-greeting-line">Merry Christmas</div>
       </div>
 
-      <!-- সামনের ভেলভেট মলাট -->
       <div id="bookCover" class="book-cover" onclick="openBook()">
         <div class="cover-frame-outer"></div>
         <div class="cover-frame-inner"></div>
 
-        <div class="cover-kicker">A FESTIVE KEEPSAKE</div>
+        <svg class="cover-corner tl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2,18 C2,6 6,2 18,2 M2,10 C5,10 10,5 10,2" stroke="#f5dc99" stroke-width="1.4"/></svg>
+        <svg class="cover-corner tr" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2,18 C2,6 6,2 18,2 M2,10 C5,10 10,5 10,2" stroke="#f5dc99" stroke-width="1.4"/></svg>
+        <svg class="cover-corner bl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2,18 C2,6 6,2 18,2 M2,10 C5,10 10,5 10,2" stroke="#f5dc99" stroke-width="1.4"/></svg>
+        <svg class="cover-corner br" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2,18 C2,6 6,2 18,2 M2,10 C5,10 10,5 10,2" stroke="#f5dc99" stroke-width="1.4"/></svg>
+
+        <div class="cover-kicker">A MAGICAL FESTIVE KEEPSAKE</div>
 
         <div class="cover-center">
-          <!-- সোনালি তারা প্রতীক -->
           <svg class="cover-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <circle cx="60" cy="60" r="44" stroke="#f0d592" stroke-width="1" stroke-dasharray="2.5 4" opacity="0.7"/>
-            <circle cx="60" cy="60" r="32" stroke="#f0d592" stroke-width="0.8" opacity="0.45"/>
-            <polygon points="60,12 67,48 104,60 67,72 60,108 53,72 16,60 53,48" fill="url(#starGrad)"/>
-            <polygon points="60,28 65,53 90,60 65,67 60,92 55,67 30,60 55,53" fill="#fff7dd" opacity="0.7"/>
-            <circle cx="60" cy="60" r="6" fill="#ffffff"/>
+            <circle cx="60" cy="60" r="48" stroke="#fae7b6" stroke-width="1" stroke-dasharray="2.5 4" opacity="0.75"/>
+            <circle cx="60" cy="60" r="35" stroke="#fae7b6" stroke-width="0.9" opacity="0.52"/>
+            <polygon points="60,8 67,48 108,60 67,72 60,112 53,72 12,60 53,48" fill="url(#starGrad)"/>
+            <polygon points="60,24 65,53 94,60 65,67 60,96 55,67 26,60 55,53" fill="#fff9e3" opacity="0.78"/>
+            <circle cx="60" cy="60" r="6.5" fill="#ffffff"/>
             <defs>
-              <linearGradient id="starGrad" x1="60" y1="12" x2="60" y2="108" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#fff6d6"/>
-                <stop offset="0.55" stop-color="#e3bc68"/>
+              <linearGradient id="starGrad" x1="60" y1="8" x2="60" y2="112" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff9e2"/>
+                <stop offset="0.55" stop-color="#e8c16c"/>
                 <stop offset="1" stop-color="#b5832c"/>
               </linearGradient>
             </defs>
           </svg>
 
           <div class="cover-title">MERRY<br/>CHRISTMAS</div>
-          <div id="coverSub" class="cover-sub">শুভ বড়দিন ২০২৬ • A FESTIVE GREETING</div>
+          <div class="cover-sub">শুভ বড়দিন ২০২৬ • A FESTIVE GREETING</div>
           <div id="coverGuest" class="cover-recipient">প্রিয় প্রিয়জন</div>
         </div>
 
@@ -1366,113 +1548,51 @@
   </div>
 
   <!-- ============================================
-       ২. বই খোলার পরের মূল লাক্সারি পাতাগুলো
+       ২. বই খোলার পরের স্বপ্নময় লাক্সারি পাতা
        ============================================ -->
   <main id="mainExperience">
+    <!-- ওপরে রঙিন ক্রিসমাস ফেয়ারি লাইট মালা -->
+    <div class="fairy-garland" aria-hidden="true">
+      <span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span>
+      <span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span>
+      <span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span>
+    </div>
+
     <div class="page-shell">
 
-      <!-- সেকশন ২: গোল্ড আর্চ হিরো -->
+      <!-- সেকশন ২: স্বপ্নময় গোল্ড আর্চ ওয়ান্ডারল্যান্ড হিরো -->
       <section class="hero-section">
-        <!-- কোণের সোনালি পাতার নকশা -->
         <svg class="corner-holly tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M12,12 C28,12 40,22 44,38 C28,36 16,26 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.12)"/>
-          <path d="M12,12 C14,32 24,46 42,50 C38,34 28,20 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.08)"/>
-          <circle cx="24" cy="24" r="3" fill="#8b1328"/>
-          <circle cx="31" cy="20" r="2.4" fill="#d4af64"/>
+          <path d="M12,12 C28,12 40,22 44,38 C28,36 16,26 12,12 Z" stroke="#c89f4e" stroke-width="1.4" fill="rgba(21,105,68,0.18)"/>
+          <path d="M12,12 C14,32 24,46 42,50 C38,34 28,20 12,12 Z" stroke="#c89f4e" stroke-width="1.4" fill="rgba(217,178,95,0.14)"/>
+          <circle cx="24" cy="24" r="3.6" fill="#a1142b"/>
+          <circle cx="32" cy="20" r="2.8" fill="#d9b25f"/>
+          <circle cx="21" cy="31" r="2.5" fill="#c9243f"/>
         </svg>
         <svg class="corner-holly tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-          <path d="M12,12 C28,12 40,22 44,38 C28,36 16,26 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.12)"/>
-          <path d="M12,12 C14,32 24,46 42,50 C38,34 28,20 12,12 Z" stroke="#c89f4e" stroke-width="1.3" fill="rgba(212,175,100,0.08)"/>
-          <circle cx="24" cy="24" r="3" fill="#8b1328"/>
-          <circle cx="31" cy="20" r="2.4" fill="#d4af64"/>
+          <path d="M12,12 C28,12 40,22 44,38 C28,36 16,26 12,12 Z" stroke="#c89f4e" stroke-width="1.4" fill="rgba(21,105,68,0.18)"/>
+          <path d="M12,12 C14,32 24,46 42,50 C38,34 28,20 12,12 Z" stroke="#c89f4e" stroke-width="1.4" fill="rgba(217,178,95,0.14)"/>
+          <circle cx="24" cy="24" r="3.6" fill="#a1142b"/>
+          <circle cx="32" cy="20" r="2.8" fill="#d9b25f"/>
+          <circle cx="21" cy="31" r="2.5" fill="#c9243f"/>
         </svg>
 
-        <!-- গোল্ড আর্চ ও আলোকিত ক্রিসমাস ট্রি -->
-        <div class="hero-arch-outer">
+        <!-- গোল্ড আর্চের ভেতর স্বপ্নময় রঙিন ক্রিসমাস ভিলেজ ও আলোকিত ট্রি -->
+        <div class="hero-arch-outer" onclick="sparkleArch(event)">
           <div class="hero-arch-inner">
-            <svg class="arch-scene-svg" viewBox="0 0 280 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <radialGradient id="skyGlow" cx="50%" cy="28%" r="65%">
-                  <stop offset="0%" stop-color="#235b43"/>
-                  <stop offset="55%" stop-color="#0f3023"/>
-                  <stop offset="100%" stop-color="#071a13"/>
-                </radialGradient>
-                <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#fff4c4" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#226849"/>
-                  <stop offset="100%" stop-color="#0d3a27"/>
-                </linearGradient>
-              </defs>
-              <rect width="280" height="320" fill="url(#skyGlow)"/>
-
-              <!-- রাতের তারা -->
-              <circle class="tw-a" cx="56" cy="70" r="1.8" fill="#ffeab3"/>
-              <circle class="tw-b" cx="218" cy="64" r="1.6" fill="#ffffff"/>
-              <circle class="tw-c" cx="84" cy="42" r="1.3" fill="#ffeab3"/>
-              <circle class="tw-a" cx="196" cy="46" r="1.4" fill="#ffeab3"/>
-              <circle class="tw-b" cx="44" cy="142" r="1.5" fill="#ffffff"/>
-              <circle class="tw-c" cx="236" cy="134" r="1.6" fill="#ffeab3"/>
-              <circle class="tw-a" cx="68" cy="192" r="1.2" fill="#ffffff"/>
-              <circle class="tw-b" cx="216" cy="184" r="1.3" fill="#ffeab3"/>
-
-              <!-- চাঁদ -->
-              <circle cx="218" cy="92" r="18" fill="rgba(255, 240, 195, 0.16)"/>
-              <circle cx="218" cy="92" r="11" fill="#fff5d4" opacity="0.9"/>
-
-              <!-- ক্রিসমাস ট্রির পেছনের জ্যোতি -->
-              <circle cx="140" cy="64" r="34" fill="url(#starAura)"/>
-
-              <!-- ক্রিসমাস ট্রি -->
-              <polygon points="140,74 96,138 184,138" fill="url(#treeGrad)" stroke="#e6c474" stroke-width="1.4"/>
-              <polygon points="140,112 78,192 202,192" fill="url(#treeGrad)" stroke="#e6c474" stroke-width="1.4"/>
-              <polygon points="140,154 58,248 222,248" fill="url(#treeGrad)" stroke="#e6c474" stroke-width="1.4"/>
-
-              <!-- সোনালি আলোর মালা -->
-              <path d="M108,126 Q140,142 172,126" stroke="#f7da8d" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
-              <path d="M90,176 Q140,198 190,176" stroke="#f7da8d" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
-              <path d="M72,230 Q140,256 208,230" stroke="#f7da8d" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
-
-              <!-- গাছের কাণ্ড -->
-              <rect x="128" y="248" width="24" height="28" rx="3" fill="#6b3b1c" stroke="#c89a4b" stroke-width="1"/>
-
-              <!-- শীর্ষের সোনালি তারা -->
-              <polygon points="140,46 144.5,58 157,59 147,67 150.5,79 140,72 129.5,79 133,67 123,59 135.5,58" fill="#ffe794" stroke="#fff9e2" stroke-width="1"/>
-
-              <!-- ঝিলমিল বল -->
-              <circle class="tw-a" cx="128" cy="116" r="4" fill="#e63946"/>
-              <circle class="tw-b" cx="154" cy="122" r="3.6" fill="#ffd966"/>
-              <circle class="tw-c" cx="114" cy="164" r="4.2" fill="#ffd966"/>
-              <circle class="tw-a" cx="144" cy="160" r="4" fill="#fff5d6"/>
-              <circle class="tw-b" cx="168" cy="172" r="4.2" fill="#e63946"/>
-              <circle class="tw-c" cx="98" cy="218" r="4.4" fill="#e63946"/>
-              <circle class="tw-a" cx="134" cy="216" r="4.2" fill="#ffd966"/>
-              <circle class="tw-b" cx="164" cy="222" r="4.4" fill="#fff5d6"/>
-              <circle class="tw-c" cx="186" cy="232" r="4" fill="#e63946"/>
-
-              <!-- নিচের বরফের ঢিবি -->
-              <path d="M0,276 Q75,256 145,274 T280,268 L280,320 L0,320 Z" fill="#f9f3e8"/>
-              <path d="M0,292 Q105,272 200,290 T280,284 L280,320 L0,320 Z" fill="#ffffff" opacity="0.88"/>
-
-              <!-- বরফের ওপর ছোট উপহার -->
-              <rect x="92" y="256" width="22" height="18" rx="3" fill="#9c1428" stroke="#f0d07e" stroke-width="1.2"/>
-              <rect x="101" y="256" width="4" height="18" fill="#f0d07e"/>
-              <rect x="166" y="258" width="24" height="16" rx="3" fill="#c89b3c" stroke="#fff6d6" stroke-width="1.2"/>
-              <rect x="176" y="258" width="4" height="16" fill="#7c0e20"/>
-            </svg>
+            <canvas id="archCanvas"></canvas>
+            <div id="archHint" class="arch-tap-badge">✨ ছবিতে ট্যাপ করে জাদু দেখুন</div>
           </div>
         </div>
 
-        <div id="heroKicker" class="hero-kicker">WARMEST WISHES</div>
+        <div class="hero-kicker">WARMEST WISHES</div>
         <h1 class="hero-title">Merry Christmas</h1>
-        <div id="heroBnTitle" class="hero-bn-title">শুভ বড়দিন</div>
+        <div id="heroBnTitle" class="hero-bn-title">শুভ বড়দিন ২০২৬</div>
         <div id="heroGuestPill" class="recipient-pill">প্রিয় প্রিয়জন</div>
         <p id="heroWishText" class="hero-wish"></p>
 
         <div id="scrollCue" class="scroll-cue">
-          <span>SCROLL • নিচে স্ক্রল করুন</span>
+          <span>নিচে স্ক্রল করুন</span>
           <span>⌄</span>
         </div>
       </section>
@@ -1480,8 +1600,8 @@
       <div class="divider"></div>
 
       <!-- সেকশন ৩: টেনে খোলার ট্যাসেল ও লাইভ কাউন্টডাউন -->
-      <section class="block">
-        <div id="cdKicker" class="sec-kicker">SAVE THE DATE</div>
+      <section class="block reveal">
+        <div class="sec-kicker">SAVE THE DATE</div>
         <h2 id="cdHeading" class="sec-title">বিশেষ দিনটির অপেক্ষা</h2>
         <p id="cdSub" class="sec-sub">নিচের লাল ট্যাসেলটি নিচে টানুন অথবা ট্যাপ করে বিশেষ দিনটির কাউন্টডাউন খুলুন</p>
 
@@ -1494,16 +1614,16 @@
               <div id="dateBn" class="date-bn">শুক্রবার, ২৫ ডিসেম্বর ২০২৬</div>
 
               <div id="cdGrid" class="cd-row">
-                <div class="cd-cell"><span id="cdD" class="cd-val">00</span><span class="cd-unit">DAYS</span></div>
-                <div class="cd-cell"><span id="cdH" class="cd-val">00</span><span class="cd-unit">HRS</span></div>
-                <div class="cd-cell"><span id="cdM" class="cd-val">00</span><span class="cd-unit">MINS</span></div>
-                <div class="cd-cell"><span id="cdS" class="cd-val">00</span><span class="cd-unit">SEC</span></div>
+                <div class="cd-cell"><span id="cdD" class="cd-val">০</span><span id="cdDLbl" class="cd-unit">দিন</span></div>
+                <div class="cd-cell"><span id="cdH" class="cd-val">০</span><span id="cdHLbl" class="cd-unit">ঘণ্টা</span></div>
+                <div class="cd-cell"><span id="cdM" class="cd-val">০</span><span id="cdMLbl" class="cd-unit">মিনিট</span></div>
+                <div class="cd-cell"><span id="cdS" class="cd-val">০</span><span id="cdSLbl" class="cd-unit">সেকেন্ড</span></div>
               </div>
               <div id="cdReached" class="cd-reached">🎉 Merry Christmas! আজ শুভ বড়দিন! 🎉</div>
 
               <button id="calBtn" type="button" class="cal-btn" onclick="downloadICS()">
                 <span>📅</span>
-                <span id="calBtnText">ADD TO CALENDAR (.ICS)</span>
+                <span id="calBtnText">ক্যালেন্ডারে যোগ করুন (.ICS)</span>
               </button>
             </div>
           </div>
@@ -1519,62 +1639,62 @@
 
       <div class="divider"></div>
 
-      <!-- সেকশন ৪: সোয়াইপযোগ্য ৪টি শুভেচ্ছা কার্ড -->
-      <section class="block">
-        <div id="deckKicker" class="sec-kicker">SWIPE THROUGH THE WISHES</div>
+      <!-- সেকশন ৪: সোয়াইপযোগ্য ৪টি রঙিন শুভেচ্ছা কার্ড -->
+      <section class="block reveal">
+        <div class="sec-kicker">SWIPE THROUGH THE WISHES</div>
         <h2 id="deckHeading" class="sec-title">বড়দিনের শুভেচ্ছা বার্তা</h2>
 
         <div id="wishDeck" class="wish-deck-wrap">
           <div class="wish-viewport">
             <div id="wishTrack" class="wish-track">
-              <!-- কার্ড ১: শান্তি ও আনন্দ -->
+              <!-- কার্ড ১: শান্তি ও আনন্দ (সোনালি) -->
               <div class="wish-slide">
                 <div class="wish-card theme-gold">
                   <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <polygon points="24,4 28,19 43,24 28,29 24,44 20,29 5,24 20,19" stroke="#5c3409" stroke-width="1.8" fill="rgba(255,255,255,0.4)"/>
+                    <polygon points="24,4 28,19 43,24 28,29 24,44 20,29 5,24 20,19" stroke="#5c3409" stroke-width="1.8" fill="rgba(255,255,255,0.5)"/>
                   </svg>
-                  <div class="wc-title" data-bn="শান্তি ও আনন্দ" data-en="Peace & Joy">শান্তি ও আনন্দ</div>
+                  <div class="wc-title" data-bn="শান্তি ও আনন্দ" data-en="Peace &amp; Joy">শান্তি ও আনন্দ</div>
                   <div class="wc-en">PEACE &amp; JOY</div>
-                  <p class="wc-text" data-bn="আপনার প্রতিটি সকাল শুরু হোক প্রশান্তি নিয়ে, আর প্রতিটি দিন ভরে উঠুক নির্মল আনন্দে। May peace and joy fill your home." data-en="May every morning greet you with quiet peace, and may pure joy brighten every corner of your home.">আপনার প্রতিটি সকাল শুরু হোক প্রশান্তি নিয়ে, আর প্রতিটি দিন ভরে উঠুক নির্মল আনন্দে। May peace and joy fill your home.</p>
+                  <p class="wc-text" data-bn="আপনার প্রতিটি সকাল শুরু হোক গভীর প্রশান্তি নিয়ে, আর প্রতিটি দিন ভরে উঠুক নির্মল হাসি ও আনন্দে।" data-en="May every morning greet you with quiet peace, and may pure joy brighten every corner of your home.">আপনার প্রতিটি সকাল শুরু হোক গভীর প্রশান্তি নিয়ে, আর প্রতিটি দিন ভরে উঠুক নির্মল হাসি ও আনন্দে।</p>
                 </div>
               </div>
 
-              <!-- কার্ড ২: ভালোবাসা ও পরিবার -->
+              <!-- কার্ড ২: ভালোবাসা ও পরিবার (ভেলভেট লাল) -->
               <div class="wish-slide">
                 <div class="wish-card theme-crimson">
                   <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <path d="M24,40 C24,40 8,29 8,17.5 C8,12 12.5,8 17.5,8 C20.8,8 23.1,9.8 24,12 C24.9,9.8 27.2,8 30.5,8 C35.5,8 40,12 40,17.5 C40,29 24,40 24,40 Z" stroke="#f4dfaa" stroke-width="1.8" fill="rgba(244,223,170,0.18)"/>
+                    <path d="M24,40 C24,40 8,29 8,17.5 C8,12 12.5,8 17.5,8 C20.8,8 23.1,9.8 24,12 C24.9,9.8 27.2,8 30.5,8 C35.5,8 40,12 40,17.5 C40,29 24,40 24,40 Z" stroke="#fae7b6" stroke-width="1.8" fill="rgba(250,231,182,0.22)"/>
                   </svg>
-                  <div class="wc-title" data-bn="ভালোবাসা ও পরিবার" data-en="Love & Family">ভালোবাসা ও পরিবার</div>
+                  <div class="wc-title" data-bn="ভালোবাসা ও পরিবার" data-en="Love &amp; Family">ভালোবাসা ও পরিবার</div>
                   <div class="wc-en">LOVE &amp; FAMILY</div>
-                  <p class="wc-text" data-bn="প্রিয়জনদের সান্নিধ্য, মিষ্টি হাসি আর অটুট বন্ধনে খুব সুন্দর কাটুক এবারের উৎসব। Cherish warm moments with loved ones." data-en="May your celebration be filled with warm embraces, shared laughter, and unforgettable time with loved ones.">প্রিয়জনদের সান্নিধ্য, মিষ্টি হাসি আর অটুট বন্ধনে খুব সুন্দর কাটুক এবারের উৎসব। Cherish warm moments with loved ones.</p>
+                  <p class="wc-text" data-bn="প্রিয়জনদের সান্নিধ্য, আন্তরিক আড্ডা আর অটুট ভালোবাসায় দারুণ সুন্দর কাটুক এবারের উৎসব।" data-en="May your celebration glow with warm embraces, shared laughter, and unforgettable time with loved ones.">প্রিয়জনদের সান্নিধ্য, আন্তরিক আড্ডা আর অটুট ভালোবাসায় দারুণ সুন্দর কাটুক এবারের উৎসব।</p>
                 </div>
               </div>
 
-              <!-- কার্ড ৩: উষ্ণ মুহূর্ত -->
+              <!-- কার্ড ৩: শীতের উষ্ণ মুহূর্ত (পাইন সবুজ) -->
               <div class="wish-slide">
                 <div class="wish-card theme-pine">
                   <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <path d="M12,20 H32 V31 C32,36 28,39 22,39 C16,39 12,36 12,31 V20 Z" stroke="#f4dfaa" stroke-width="1.8" fill="rgba(244,223,170,0.16)"/>
-                    <path d="M32,23 H36 C38.5,23 40,24.8 40,27 C40,29.2 38.5,31 36,31 H32" stroke="#f4dfaa" stroke-width="1.8"/>
-                    <path d="M18,15 C18,12 20,12 20,9 M25,15 C25,12 27,12 27,9" stroke="#f4dfaa" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M12,20 H32 V31 C32,36 28,39 22,39 C16,39 12,36 12,31 V20 Z" stroke="#fae7b6" stroke-width="1.8" fill="rgba(250,231,182,0.2)"/>
+                    <path d="M32,23 H36 C38.5,23 40,24.8 40,27 C40,29.2 38.5,31 36,31 H32" stroke="#fae7b6" stroke-width="1.8"/>
+                    <path d="M18,15 C18,12 20,12 20,9 M25,15 C25,12 27,12 27,9" stroke="#fae7b6" stroke-width="1.6" stroke-linecap="round"/>
                   </svg>
-                  <div class="wc-title" data-bn="উষ্ণ মুহূর্ত" data-en="Cozy Moments">উষ্ণ মুহূর্ত</div>
+                  <div class="wc-title" data-bn="শীতের উষ্ণ মুহূর্ত" data-en="Cozy Moments">শীতের উষ্ণ মুহূর্ত</div>
                   <div class="wc-en">COZY MOMENTS</div>
-                  <p class="wc-text" data-bn="শীতের মিষ্টি আমেজ, কেকের সুবাস আর গানে—আপনার কাটুক দারুণ কিছু উষ্ণ সন্ধ্যা। Wishing you warm &amp; cozy holiday vibes." data-en="With winter warmth, festive treats, and gentle melodies—wishing you cozy and magical holiday evenings.">শীতের মিষ্টি আমেজ, কেকের সুবাস আর গানে—আপনার কাটুক দারুণ কিছু উষ্ণ সন্ধ্যা। Wishing you warm &amp; cozy holiday vibes.</p>
+                  <p class="wc-text" data-bn="শীতের মিষ্টি আমেজ, কেকের সুবাস আর মনভালো করা গানে—কাটুক দারুণ কিছু উষ্ণ সন্ধ্যা।" data-en="With winter warmth, festive treats, and gentle melodies—wishing you cozy and magical holiday evenings.">শীতের মিষ্টি আমেজ, কেকের সুবাস আর মনভালো করা গানে—কাটুক দারুণ কিছু উষ্ণ সন্ধ্যা।</p>
                 </div>
               </div>
 
-              <!-- কার্ড ৪: উজ্জ্বল আশীর্বাদ -->
+              <!-- কার্ড ৪: উজ্জ্বল আশীর্বাদ (রয়েল নীল) -->
               <div class="wish-slide">
-                <div class="wish-card theme-berry">
+                <div class="wish-card theme-royal">
                   <svg class="wc-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <circle cx="24" cy="24" r="13" stroke="#f4dfaa" stroke-width="1.6" stroke-dasharray="3 3"/>
-                    <polygon points="24,11 26.8,20.5 36,24 26.8,27.5 24,37 21.2,27.5 12,24 21.2,20.5" fill="#f4dfaa"/>
+                    <circle cx="24" cy="24" r="13" stroke="#fae7b6" stroke-width="1.6" stroke-dasharray="3 3"/>
+                    <polygon points="24,11 26.8,20.5 36,24 26.8,27.5 24,37 21.2,27.5 12,24 21.2,20.5" fill="#fae7b6"/>
                   </svg>
                   <div class="wc-title" data-bn="উজ্জ্বল আশীর্বাদ" data-en="Bright Blessings">উজ্জ্বল আশীর্বাদ</div>
                   <div class="wc-en">BRIGHT BLESSINGS</div>
-                  <p class="wc-text" data-bn="বড়দিনের আলোর মতোই উজ্জ্বল হয়ে উঠুক আগামী প্রতিটি দিন, সফল হোক সব স্বপ্ন। May bright blessings guide your way." data-en="May the golden light of Christmas guide your path ahead and turn every dream into reality.">বড়দিনের আলোর মতোই উজ্জ্বল হয়ে উঠুক আগামী প্রতিটি দিন, সফল হোক সব স্বপ্ন। May bright blessings guide your way.</p>
+                  <p class="wc-text" data-bn="বড়দিনের সোনালি আলোর মতোই উজ্জ্বল হয়ে উঠুক আগামী প্রতিটি দিন, পূর্ণ হোক মনের সব সুন্দর স্বপ্ন।" data-en="May the golden light of Christmas guide your path ahead and turn every dream into reality.">বড়দিনের সোনালি আলোর মতোই উজ্জ্বল হয়ে উঠুক আগামী প্রতিটি দিন, পূর্ণ হোক মনের সব সুন্দর স্বপ্ন।</p>
                 </div>
               </div>
             </div>
@@ -1595,16 +1715,15 @@
 
       <div class="divider"></div>
 
-      <!-- সেকশন ৫: আর্চ-ফ্রেম আনর্যাপ উপহার -->
-      <section class="block" style="padding-left:0; padding-right:0;">
-        <div style="padding:0 20px;">
-          <div id="giftsKicker" class="sec-kicker">SURPRISE BLESSINGS</div>
+      <!-- সেকশন ৫: ৩টি রঙিন আর্চ-ফ্রেম আনর্যাপ উপহার -->
+      <section class="block reveal" style="padding-left:0; padding-right:0;">
+        <div style="padding:0 18px;">
+          <div class="sec-kicker">SURPRISE BLESSINGS</div>
           <h2 id="giftsHeading" class="sec-title">উপহার ও আশীর্বাদ</h2>
           <p id="giftsSub" class="sec-sub">পাশে সোয়াইপ করুন এবং প্রতিটি উপহারে ট্যাপ করে খুলুন 🎁</p>
         </div>
 
         <div class="gifts-rail">
-          <!-- উপহার ১ -->
           <div class="gift-arch-card g1" onclick="unwrapGift(this, event)">
             <div class="gift-arch-body">
               <div class="ribbon-v"></div>
@@ -1620,10 +1739,9 @@
                 <p class="gift-rev-text" data-bn="শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে থাকুক সুস্বাস্থ্য, প্রাণশক্তি আর অনাবিল হাসিতে।" data-en="Wishing you vibrant health, endless energy, and bright smiles all year round.">শীতের মিষ্টি রোদের মতোই আপনার জীবন ভরে থাকুক সুস্বাস্থ্য, প্রাণশক্তি আর অনাবিল হাসিতে।</p>
               </div>
             </div>
-            <div class="gift-caption">Gift 01 • Blessing</div>
+            <div class="gift-caption" data-bn="উপহার ০১ • আশীর্বাদ" data-en="Gift 01 • Blessing">উপহার ০১ • আশীর্বাদ</div>
           </div>
 
-          <!-- উপহার ২ -->
           <div class="gift-arch-card g2" onclick="unwrapGift(this, event)">
             <div class="gift-arch-body">
               <div class="ribbon-v"></div>
@@ -1639,10 +1757,9 @@
                 <p class="gift-rev-text" data-bn="নতুন বছরের দোরগোড়ায় আপনার প্রতিটি প্রচেষ্টা পাক সুন্দর সাফল্য আর সমৃদ্ধির ছোঁয়া।" data-en="May every step you take open doors to wonderful achievements and abundance.">নতুন বছরের দোরগোড়ায় আপনার প্রতিটি প্রচেষ্টা পাক সুন্দর সাফল্য আর সমৃদ্ধির ছোঁয়া।</p>
               </div>
             </div>
-            <div class="gift-caption">Gift 02 • Prosperity</div>
+            <div class="gift-caption" data-bn="উপহার ০২ • সমৃদ্ধি" data-en="Gift 02 • Prosperity">উপহার ০২ • সমৃদ্ধি</div>
           </div>
 
-          <!-- উপহার ৩ -->
           <div class="gift-arch-card g3" onclick="unwrapGift(this, event)">
             <div class="gift-arch-body">
               <div class="ribbon-v"></div>
@@ -1658,24 +1775,24 @@
                 <p class="gift-rev-text" data-bn="আপনার সংসার সবসময় ভরে থাকুক শান্তি, স্নেহ আর ভালোবাসার উজ্জ্বল আলোয়।" data-en="May your home always glow with harmony, kindness, and heartfelt love.">আপনার সংসার সবসময় ভরে থাকুক শান্তি, স্নেহ আর ভালোবাসার উজ্জ্বল আলোয়।</p>
               </div>
             </div>
-            <div class="gift-caption">Gift 03 • Warmth</div>
+            <div class="gift-caption" data-bn="উপহার ০৩ • ভালোবাসা" data-en="Gift 03 • Warmth">উপহার ০৩ • ভালোবাসা</div>
           </div>
         </div>
       </section>
 
       <div class="divider"></div>
 
-      <!-- সেকশন ৬: গ্র্যান্ড ক্লোজিং কার্ড -->
-      <section class="block">
+      <!-- সেকশন ৬: গ্র্যান্ড ক্লোজিং কার্ড ও জাদুকরী আতশবাজি -->
+      <section class="block reveal">
         <div class="closing-card">
           <svg class="closing-bell" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <path d="M32,10 C21,10 15,19 15,31 L11,44 H53 L49,31 C49,19 43,10 32,10 Z" fill="url(#bellGrad)" stroke="#fff4cc" stroke-width="1.6"/>
-            <circle cx="32" cy="49" r="5" fill="#f0c869"/>
-            <circle cx="32" cy="8" r="3" fill="#ffe9a6"/>
+            <path d="M32,10 C21,10 15,19 15,31 L11,44 H53 L49,31 C49,19 43,10 32,10 Z" fill="url(#bellGrad)" stroke="#fff6d4" stroke-width="1.6"/>
+            <circle cx="32" cy="49" r="5" fill="#f2ca68"/>
+            <circle cx="32" cy="8" r="3" fill="#ffeca8"/>
             <defs>
               <linearGradient id="bellGrad" x1="32" y1="10" x2="32" y2="44" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#fff4cc"/>
-                <stop offset="0.55" stop-color="#e3b659"/>
+                <stop stop-color="#fff6d4"/>
+                <stop offset="0.55" stop-color="#e5b858"/>
                 <stop offset="1" stop-color="#a87622"/>
               </linearGradient>
             </defs>
@@ -1685,11 +1802,11 @@
           <p id="closingMsg" class="closing-msg"></p>
           <div id="closingSign" class="closing-sign"></div>
 
-          <button id="confettiBtn" type="button" class="action-btn btn-confetti" onclick="launchCelebration()">
-            ❄️ তুষারপাত ও কনফেটি ✨
+          <button id="confettiBtn" type="button" class="action-btn btn-confetti" onclick="launchGrandFireworks()">
+            🎆 জাদুকরী আতশবাজি ও তুষারপাত ❄️
           </button>
           <button id="waShareBtn" type="button" class="action-btn btn-wa-share" onclick="shareCurrentCard()">
-            💬 Share on WhatsApp
+            💬 WhatsApp-এ শেয়ার করুন
           </button>
         </div>
 
@@ -1835,9 +1952,13 @@
     var currentSender = (getParam('from') || 'বিজয়').trim();
     var currentLang = 'bn';
 
-    /* পাঠানো পার্সোনাল লিঙ্কে মেকার প্যানেল সম্পূর্ণ লুকানো থাকবে */
     if (isPersonalCard) {
       document.getElementById('makerSection').classList.add('hidden');
+    }
+
+    function toBnDigits(str) {
+      var d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(str).replace(/\d/g, function(ch){ return d[ch]; });
     }
 
     function applyText() {
@@ -1855,20 +1976,26 @@
       document.getElementById('closingSign').textContent = isBn ? w.bnSign(sDisplay) : w.enSign(sDisplay);
       document.getElementById('inFrom').value = currentSender;
 
+      document.getElementById('archHint').textContent = isBn ? '✨ ছবিতে ট্যাপ করে জাদু দেখুন' : '✨ Tap scene for magic sparkles';
       document.getElementById('heroBnTitle').style.display = isBn ? 'block' : 'none';
-      document.getElementById('scrollCue').firstElementChild.textContent = isBn ? 'SCROLL • নিচে স্ক্রল করুন' : 'SCROLL TO EXPLORE';
+      document.getElementById('scrollCue').firstElementChild.textContent = isBn ? 'নিচে স্ক্রল করুন' : 'SCROLL TO EXPLORE';
       document.getElementById('cdHeading').textContent = isBn ? 'বিশেষ দিনটির অপেক্ষা' : 'Counting Down to Christmas';
       document.getElementById('cdSub').textContent = isBn
         ? 'নিচের লাল ট্যাসেলটি নিচে টানুন অথবা ট্যাপ করে বিশেষ দিনটির কাউন্টডাউন খুলুন'
         : 'Pull the crimson tassel downward or tap it to unroll the scroll';
       document.getElementById('dateBn').style.display = isBn ? 'block' : 'none';
+      document.getElementById('cdDLbl').textContent = isBn ? 'দিন' : 'DAYS';
+      document.getElementById('cdHLbl').textContent = isBn ? 'ঘণ্টা' : 'HRS';
+      document.getElementById('cdMLbl').textContent = isBn ? 'মিনিট' : 'MINS';
+      document.getElementById('cdSLbl').textContent = isBn ? 'সেকেন্ড' : 'SEC';
+      document.getElementById('cdReached').textContent = isBn ? '🎉 আজ শুভ বড়দিন! মেরি ক্রিসমাস ২০২৬! 🎉' : '🎉 Merry Christmas! Today is the Day! 🎉';
       document.getElementById('calBtnText').textContent = isBn ? 'ক্যালেন্ডারে যোগ করুন (.ICS)' : 'ADD TO CALENDAR (.ICS)';
       document.getElementById('deckHeading').textContent = isBn ? 'বড়দিনের শুভেচ্ছা বার্তা' : 'Warm Festive Wishes';
       document.getElementById('giftsHeading').textContent = isBn ? 'উপহার ও আশীর্বাদ' : 'Tap to Unwrap Gifts';
       document.getElementById('giftsSub').textContent = isBn
         ? 'পাশে সোয়াইপ করুন এবং প্রতিটি উপহারে ট্যাপ করে খুলুন 🎁'
         : 'Swipe sideways & tap each golden arch gift to unwrap 🎁';
-      document.getElementById('confettiBtn').textContent = isBn ? '❄️ তুষারপাত ও কনফেটি ✨' : '❄️ Launch Snowfall & Confetti ✨';
+      document.getElementById('confettiBtn').textContent = isBn ? '🎆 জাদুকরী আতশবাজি ও তুষারপাত ❄️' : '🎆 Launch Fireworks & Snowfall ❄️';
       document.getElementById('waShareBtn').textContent = isBn ? '💬 WhatsApp-এ শেয়ার করুন' : '💬 Share Wish on WhatsApp';
       document.getElementById('langBtn').textContent = isBn ? 'বাংলা / EN' : 'EN / বাংলা';
 
@@ -1881,8 +2008,8 @@
       for (var i = 0; i < nodes.length; i++) {
         nodes[i].textContent = nodes[i].getAttribute(isBn ? 'data-bn' : 'data-en');
       }
+      updateCountdown();
     }
-    applyText();
 
     var toastTimer = null;
     function showToast(msg) {
@@ -2010,15 +2137,534 @@
       var main = document.getElementById('mainExperience');
 
       cover.classList.add('is-opening');
-      burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.45, 36);
+      burstFirework(window.innerWidth * 0.5, window.innerHeight * 0.42, 42);
+
+      setTimeout(function() {
+        stage.classList.add('is-gone');
+      }, 640);
 
       setTimeout(function() {
         main.classList.add('is-visible');
-        stage.classList.add('is-gone');
         document.getElementById('langBtn').style.display = 'inline-block';
         document.getElementById('audioBtn').style.display = 'inline-flex';
         window.scrollTo(0, 0);
-      }, 760);
+        startArchScene();
+        setupRevealObserver();
+      }, 840);
+    }
+
+    function setupRevealObserver() {
+      var els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('in-view');
+              io.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.14 });
+        for (var j = 0; j < els.length; j++) io.observe(els[j]);
+      } else {
+        for (var k = 0; k < els.length; k++) els[k].classList.add('in-view');
+      }
+    }
+
+    /* ===========================
+       ২. স্বপ্নময় রঙিন ক্রিসমাস ভিলেজ ও আলোকিত ট্রি (লাইভ ক্যানভাস)
+       =========================== */
+    var archStarted = false;
+    var archSparks = [];
+    var archW = 310, archH = 376;
+
+    function sparkleArch(ev) {
+      var c = document.getElementById('archCanvas');
+      var rect = c.getBoundingClientRect();
+      var x = ev && ev.clientX ? (ev.clientX - rect.left) : archW / 2;
+      var y = ev && ev.clientY ? (ev.clientY - rect.top) : archH * 0.45;
+      var cols = ['#fff6cc', '#ffd54f', '#ff5e7e', '#4ef2a1', '#5ce1ff', '#ff9f43'];
+      for (var i = 0; i < 32; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = Math.random() * 2.8 + 0.7;
+        archSparks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.7,
+          r: Math.random() * 2.6 + 1.1,
+          life: 1,
+          col: cols[i % cols.length]
+        });
+      }
+    }
+
+    function startArchScene() {
+      if (archStarted) return;
+      archStarted = true;
+
+      var c = document.getElementById('archCanvas');
+      var ctx = c.getContext('2d');
+      var stars = [], snow = [], bokeh = [], lights = [], smoke = [], shooters = [];
+      var sleighX = -85;
+      var frame = 0;
+      var cx = 155, treeTop = 72, treeBot = 290, treeH = 218;
+
+      var baubles = [
+        [0.24, -0.06, '#ff385c'], [0.29, 0.07, '#ffd24c'],
+        [0.41, -0.12, '#38d39f'], [0.43, 0.02, '#ff385c'], [0.46, 0.13, '#ffd24c'],
+        [0.58, -0.18, '#ffd24c'], [0.56, -0.04, '#4fd1ff'], [0.60, 0.09, '#ff385c'], [0.62, 0.19, '#ff7eb6'],
+        [0.74, -0.23, '#ff385c'], [0.73, -0.09, '#ffd24c'], [0.75, 0.06, '#38d39f'], [0.76, 0.22, '#4fd1ff'],
+        [0.88, -0.27, '#ffd24c'], [0.89, -0.11, '#ff7eb6'], [0.87, 0.09, '#ff385c'], [0.90, 0.27, '#ffd24c']
+      ];
+
+      function setupArchSize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        archW = c.clientWidth || 310;
+        archH = c.clientHeight || 376;
+        c.width = archW * dpr;
+        c.height = archH * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        cx = archW * 0.5;
+        treeTop = archH * 0.18;
+        treeBot = archH * 0.77;
+        treeH = treeBot - treeTop;
+
+        stars = [];
+        for (var i = 0; i < 48; i++) {
+          stars.push({
+            x: Math.random() * archW,
+            y: Math.random() * (archH * 0.54),
+            r: Math.random() * 1.5 + 0.4,
+            ph: Math.random() * Math.PI * 2,
+            sp: Math.random() * 0.045 + 0.015
+          });
+        }
+
+        snow = [];
+        for (var j = 0; j < 56; j++) {
+          snow.push({
+            x: Math.random() * archW,
+            y: Math.random() * archH,
+            r: Math.random() * 2.2 + 0.6,
+            vy: Math.random() * 0.72 + 0.26,
+            vx: Math.random() * 0.42 - 0.21,
+            a: Math.random() * 0.62 + 0.25
+          });
+        }
+
+        bokeh = [];
+        var bPal = ['255,226,142', '255,112,148', '92,230,178', '104,205,255'];
+        for (var k = 0; k < 16; k++) {
+          bokeh.push({
+            x: Math.random() * archW,
+            y: Math.random() * (archH * 0.82),
+            r: Math.random() * 17 + 7,
+            ph: Math.random() * Math.PI * 2,
+            col: bPal[k % bPal.length]
+          });
+        }
+
+        /* রঙিন ঝিলমিল ফেয়ারি লাইট মালা */
+        lights = [];
+        var lCols = [
+          '255, 240, 175',
+          '255, 92, 118',
+          '82, 245, 165',
+          '102, 214, 255',
+          '255, 178, 86'
+        ];
+        var garlands = [0.20, 0.36, 0.52, 0.69, 0.85];
+        for (var g = 0; g < garlands.length; g++) {
+          var frac = garlands[g];
+          var yMid = treeTop + treeH * frac;
+          var halfW = (archW * 0.35) * (frac + 0.08);
+          var count = 6 + g * 2;
+          for (var n = 0; n <= count; n++) {
+            var t = n / count;
+            var lx = (cx - halfW) + t * (halfW * 2);
+            var sag = Math.sin(t * Math.PI) * (8 + g * 2.2);
+            lights.push({
+              x: lx,
+              y: yMid + sag,
+              ph: Math.random() * Math.PI * 2,
+              sp: 0.045 + Math.random() * 0.045,
+              col: lCols[(g * 3 + n) % lCols.length]
+            });
+          }
+        }
+      }
+
+      setupArchSize();
+      window.addEventListener('resize', setupArchSize);
+
+      function drawBoughTier(tierY, tierW, tierH, isTop) {
+        var grad = ctx.createLinearGradient(cx, tierY - tierH, cx, tierY + 8);
+        grad.addColorStop(0, '#226b4a');
+        grad.addColorStop(0.55, '#11422e');
+        grad.addColorStop(1, '#072217');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(cx, tierY - tierH);
+        var steps = isTop ? 5 : 7;
+        for (var s = 0; s <= steps; s++) {
+          var p = s / steps;
+          var bx = cx + tierW * p;
+          var by = (tierY - tierH) + tierH * p + Math.sin(s * 2.1) * 3.4;
+          ctx.lineTo(bx, by);
+        }
+        var lobes = isTop ? 4 : 6;
+        for (var l = lobes; l >= 0; l--) {
+          var lp = l / lobes;
+          var lx = (cx - tierW) + lp * (tierW * 2);
+          var ly = tierY + Math.sin(lp * Math.PI) * 9 + ((l % 2 === 0) ? 3 : -3);
+          ctx.lineTo(lx, ly);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        /* ডালের ওপর নরম তুষারের প্রলেপ */
+        ctx.strokeStyle = 'rgba(242, 250, 255, 0.42)';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - tierW * 0.86, tierY + 1);
+        ctx.quadraticCurveTo(cx - tierW * 0.35, tierY + 9, cx, tierY + 5);
+        ctx.quadraticCurveTo(cx + tierW * 0.35, tierY + 9, cx + tierW * 0.86, tierY + 1);
+        ctx.stroke();
+      }
+
+      function drawCottage(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        /* বাড়ির দেয়াল */
+        ctx.fillStyle = '#3b1e24';
+        ctx.fillRect(-16, -12, 32, 22);
+        /* চিমনি */
+        ctx.fillStyle = '#532a2d';
+        ctx.fillRect(6, -24, 5, 11);
+        /* বরফে ঢাকা চাল */
+        ctx.fillStyle = '#f5f8fc';
+        ctx.beginPath();
+        ctx.moveTo(-20, -11);
+        ctx.lineTo(0, -26);
+        ctx.lineTo(20, -11);
+        ctx.closePath();
+        ctx.fill();
+        /* উষ্ণ সোনালি আলোকিত জানালা */
+        var wg = ctx.createRadialGradient(0, -1, 1, 0, -1, 16);
+        wg.addColorStop(0, 'rgba(255, 224, 128, 0.85)');
+        wg.addColorStop(1, 'rgba(255, 190, 90, 0)');
+        ctx.fillStyle = wg;
+        ctx.beginPath();
+        ctx.arc(0, -1, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffe58f';
+        ctx.fillRect(-10, -6, 7, 8);
+        ctx.fillRect(3, -6, 7, 8);
+        ctx.restore();
+      }
+
+      function renderArch() {
+        frame += 0.019;
+        var W = archW, H = archH;
+
+        /* ১. রঙিন স্বপ্নময় রাতের আকাশ */
+        var sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#070f28');
+        sky.addColorStop(0.32, '#13254a');
+        sky.addColorStop(0.62, '#123942');
+        sky.addColorStop(1, '#081f1b');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        /* রঙিন অরোরা বোরিয়ালিস (সবুজ-সোনালি-গোলাপি ঢেউ) */
+        var a1 = ctx.createRadialGradient(W * 0.35 + Math.sin(frame * 0.5) * 20, H * 0.2, 8, W * 0.38, H * 0.24, W * 0.62);
+        a1.addColorStop(0, 'rgba(64, 232, 168, 0.28)');
+        a1.addColorStop(0.5, 'rgba(72, 180, 255, 0.12)');
+        a1.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = a1;
+        ctx.fillRect(0, 0, W, H * 0.62);
+
+        var a2 = ctx.createRadialGradient(W * 0.72 + Math.cos(frame * 0.45) * 18, H * 0.26, 6, W * 0.68, H * 0.28, W * 0.52);
+        a2.addColorStop(0, 'rgba(255, 122, 178, 0.2)');
+        a2.addColorStop(0.55, 'rgba(255, 214, 112, 0.12)');
+        a2.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = a2;
+        ctx.fillRect(0, 0, W, H * 0.62);
+
+        /* ২. ঝিকিমিকি তারা ও হঠাৎ তারা-খসা (Shooting Star) */
+        for (var i = 0; i < stars.length; i++) {
+          var st = stars[i];
+          st.ph += st.sp;
+          var sa = 0.24 + 0.74 * (0.5 + 0.5 * Math.sin(st.ph));
+          ctx.fillStyle = 'rgba(255, 248, 220, ' + sa.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (Math.random() < 0.008 && shooters.length < 2) {
+          shooters.push({
+            x: Math.random() * W * 0.7,
+            y: Math.random() * H * 0.28 + 14,
+            vx: 4.5 + Math.random() * 2,
+            vy: 1.5 + Math.random() * 1.1,
+            life: 1
+          });
+        }
+        for (var sh = shooters.length - 1; sh >= 0; sh--) {
+          var sr = shooters[sh];
+          ctx.strokeStyle = 'rgba(255, 244, 200, ' + sr.life.toFixed(2) + ')';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(sr.x, sr.y);
+          ctx.lineTo(sr.x - sr.vx * 5, sr.y - sr.vy * 5);
+          ctx.stroke();
+          sr.x += sr.vx;
+          sr.y += sr.vy;
+          sr.life -= 0.035;
+          if (sr.life <= 0) shooters.splice(sh, 1);
+        }
+
+        /* ৩. পূর্ণিমা চাঁদ */
+        var mx = W * 0.78, my = H * 0.21;
+        var moonHalo = ctx.createRadialGradient(mx, my, 4, mx, my, 48);
+        moonHalo.addColorStop(0, 'rgba(255, 250, 224, 0.78)');
+        moonHalo.addColorStop(0.4, 'rgba(255, 232, 168, 0.24)');
+        moonHalo.addColorStop(1, 'rgba(255, 232, 168, 0)');
+        ctx.fillStyle = moonHalo;
+        ctx.beginPath();
+        ctx.arc(mx, my, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fffbe8';
+        ctx.beginPath();
+        ctx.arc(mx, my, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* ৪. উড়ন্ত সান্তা ক্লজ ও লাল নাকের রুডলফ হরিণ + সোনালি ধুলো */
+        sleighX += 0.48;
+        if (sleighX > W + 85) sleighX = -85;
+        var sy = H * 0.20 + Math.sin(frame * 1.5) * 4.5;
+        ctx.save();
+        ctx.translate(sleighX, sy);
+        /* সোনালি জাদুর ধুলো */
+        ctx.fillStyle = 'rgba(255, 230, 140, 0.7)';
+        ctx.beginPath(); ctx.arc(-10, 8, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 230, 140, 0.45)';
+        ctx.beginPath(); ctx.arc(-19, 10, 1.3, 0, Math.PI * 2); ctx.fill();
+        /* স্লেজ ও সান্তা */
+        ctx.fillStyle = '#ffe9ae';
+        ctx.fillRect(0, 4, 17, 6);
+        ctx.fillStyle = '#ff4d5a';
+        ctx.beginPath(); ctx.arc(7, 2, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ffd86b';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(-2, 11); ctx.quadraticCurveTo(9, 13, 20, 10);
+        ctx.moveTo(17, 6); ctx.lineTo(44, 4);
+        ctx.stroke();
+        /* দুটি বলগা হরিণ ও লাল নাক */
+        ctx.fillStyle = '#ffe9ae';
+        ctx.beginPath();
+        ctx.ellipse(32, 5, 4.6, 2.3, 0, 0, Math.PI * 2);
+        ctx.ellipse(45, 4, 4.6, 2.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ff384c';
+        ctx.beginPath(); ctx.arc(50, 3.5, 1.6, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        /* ৫. বরফের পাহাড় ও ২টি স্বপ্নময় কাঠের কটেজ + চিমনি ধোঁয়া */
+        ctx.fillStyle = '#0e2d2c';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.74);
+        ctx.quadraticCurveTo(W * 0.24, H * 0.61, W * 0.52, H * 0.72);
+        ctx.quadraticCurveTo(W * 0.80, H * 0.62, W, H * 0.73);
+        ctx.lineTo(W, H); ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        /* চিমনির নরম ধোঁয়া */
+        if (Math.random() < 0.08 && smoke.length < 16) {
+          smoke.push({ x: W * 0.175, y: H * 0.71, r: 2.2, life: 0.7 });
+          smoke.push({ x: W * 0.845, y: H * 0.72, r: 2.0, life: 0.7 });
+        }
+        for (var sm = smoke.length - 1; sm >= 0; sm--) {
+          var sk = smoke[sm];
+          ctx.fillStyle = 'rgba(235, 244, 255, ' + (sk.life * 0.32).toFixed(2) + ')';
+          ctx.beginPath(); ctx.arc(sk.x, sk.y, sk.r, 0, Math.PI * 2); ctx.fill();
+          sk.y -= 0.25;
+          sk.x += Math.sin(frame + sm) * 0.12;
+          sk.r += 0.04;
+          sk.life -= 0.008;
+          if (sk.life <= 0) smoke.splice(sm, 1);
+        }
+
+        drawCottage(W * 0.16, H * 0.77, 0.82);
+        drawCottage(W * 0.83, H * 0.78, 0.76);
+
+        /* ৬. ক্রিসমাস ট্রির পেছনের উষ্ণ জ্যোতি */
+        var treeBackGlow = ctx.createRadialGradient(cx, H * 0.48, 12, cx, H * 0.5, W * 0.52);
+        treeBackGlow.addColorStop(0, 'rgba(255, 220, 128, 0.34)');
+        treeBackGlow.addColorStop(0.55, 'rgba(46, 178, 118, 0.14)');
+        treeBackGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = treeBackGlow;
+        ctx.beginPath();
+        ctx.arc(cx, H * 0.5, W * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* গাছের কাণ্ড */
+        ctx.fillStyle = '#5c3116';
+        ctx.fillRect(cx - 11, treeBot - 4, 22, 34);
+
+        /* ৭. ৭-স্তরের ঘন বরফ-মাখানো ক্রিসমাস ট্রি */
+        drawBoughTier(treeTop + treeH * 0.99, W * 0.37, treeH * 0.33, false);
+        drawBoughTier(treeTop + treeH * 0.83, W * 0.32, treeH * 0.30, false);
+        drawBoughTier(treeTop + treeH * 0.67, W * 0.28, treeH * 0.27, false);
+        drawBoughTier(treeTop + treeH * 0.52, W * 0.23, treeH * 0.24, false);
+        drawBoughTier(treeTop + treeH * 0.38, W * 0.18, treeH * 0.21, false);
+        drawBoughTier(treeTop + treeH * 0.25, W * 0.13, treeH * 0.18, false);
+        drawBoughTier(treeTop + treeH * 0.14, W * 0.085, treeH * 0.15, true);
+
+        /* ৮. ৩ডি চকচকে রঙিন অর্নামেন্ট বল */
+        for (var b = 0; b < baubles.length; b++) {
+          var bx = cx + baubles[b][1] * W;
+          var by = treeTop + baubles[b][0] * treeH;
+          ctx.fillStyle = baubles[b][2];
+          ctx.beginPath();
+          ctx.arc(bx, by, 4.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.72)';
+          ctx.beginPath();
+          ctx.arc(bx - 1.5, by - 1.5, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        /* ৯. ঝিলমিল রঙিন ফেয়ারি লাইট ব্লুম */
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var l = 0; l < lights.length; l++) {
+          var lt = lights[l];
+          lt.ph += lt.sp;
+          var la = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(lt.ph));
+          var lg = ctx.createRadialGradient(lt.x, lt.y, 0.5, lt.x, lt.y, 10.5);
+          lg.addColorStop(0, 'rgba(' + lt.col + ', ' + la.toFixed(2) + ')');
+          lg.addColorStop(1, 'rgba(' + lt.col + ', 0)');
+          ctx.fillStyle = lg;
+          ctx.beginPath();
+          ctx.arc(lt.x, lt.y, 10.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(lt.x, lt.y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        /* ১০. শীর্ষের মহিমান্বিত সোনালি তারা */
+        var starY = treeTop - 4;
+        var starPulse = 1 + Math.sin(frame * 2.4) * 0.16;
+        var sg = ctx.createRadialGradient(cx, starY, 1, cx, starY, 38 * starPulse);
+        sg.addColorStop(0, 'rgba(255, 252, 222, 0.96)');
+        sg.addColorStop(0.36, 'rgba(255, 220, 115, 0.5)');
+        sg.addColorStop(1, 'rgba(255, 220, 115, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(cx, starY, 38 * starPulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#fff5c4';
+        ctx.beginPath();
+        for (var p = 0; p < 10; p++) {
+          var rad = (p % 2 === 0) ? 13 : 5;
+          var ang = -Math.PI / 2 + (p * Math.PI / 5);
+          var sx = cx + Math.cos(ang) * rad;
+          var sy2 = starY + Math.sin(ang) * rad;
+          if (p === 0) ctx.moveTo(sx, sy2);
+          else ctx.lineTo(sx, sy2);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        /* ১১. নিচের তুষারাবৃত জমি ও রঙিন উপহারের বাক্স */
+        var snowGrad = ctx.createLinearGradient(0, H * 0.78, 0, H);
+        snowGrad.addColorStop(0, '#f0f7fc');
+        snowGrad.addColorStop(0.55, '#fbf5ea');
+        snowGrad.addColorStop(1, '#eee2cc');
+        ctx.fillStyle = snowGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.83);
+        ctx.quadraticCurveTo(W * 0.28, H * 0.78, W * 0.54, H * 0.83);
+        ctx.quadraticCurveTo(W * 0.80, H * 0.86, W, H * 0.81);
+        ctx.lineTo(W, H); ctx.lineTo(0, H);
+        ctx.closePath();
+        ctx.fill();
+
+        /* ৩টি রঙিন উপহার */
+        ctx.fillStyle = '#c41630';
+        ctx.fillRect(cx - 52, H * 0.79, 25, 20);
+        ctx.fillStyle = '#ffd559';
+        ctx.fillRect(cx - 41.5, H * 0.79, 4, 20);
+        ctx.fillRect(cx - 52, H * 0.818, 25, 3.5);
+
+        ctx.fillStyle = '#187a52';
+        ctx.fillRect(cx - 12, H * 0.81, 24, 17);
+        ctx.fillStyle = '#ffdf78';
+        ctx.fillRect(cx - 2, H * 0.81, 4, 17);
+
+        ctx.fillStyle = '#2c5cc5';
+        ctx.fillRect(cx + 25, H * 0.795, 26, 19);
+        ctx.fillStyle = '#ff85b3';
+        ctx.fillRect(cx + 36, H * 0.795, 4, 19);
+        ctx.fillRect(cx + 25, H * 0.822, 26, 3.5);
+
+        /* ১২. রঙিন বোকেহ ও তুষারপাত */
+        for (var k = 0; k < bokeh.length; k++) {
+          var bk = bokeh[k];
+          bk.ph += 0.016;
+          var ba = 0.045 + 0.055 * (0.5 + 0.5 * Math.sin(bk.ph));
+          ctx.fillStyle = 'rgba(' + bk.col + ', ' + ba.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(bk.x, bk.y, bk.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (var s = 0; s < snow.length; s++) {
+          var f = snow[s];
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a.toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.03) * 0.2;
+          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+          if (f.x > W + 4) f.x = -4;
+          if (f.x < -4) f.x = W + 4;
+        }
+
+        /* টাচ ঝিলিক কণা */
+        for (var m = archSparks.length - 1; m >= 0; m--) {
+          var sp = archSparks[m];
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.fillStyle = sp.col;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.04;
+          sp.life -= 0.022;
+          if (sp.life <= 0) archSparks.splice(m, 1);
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(renderArch);
+      }
+
+      renderArch();
     }
 
     /* ===========================
@@ -2034,33 +2680,33 @@
         document.getElementById('cdReached').style.display = 'block';
         return;
       }
-      var d = Math.floor(diff / 86400000);
-      var h = Math.floor((diff / 3600000) % 24);
-      var m = Math.floor((diff / 60000) % 60);
-      var s = Math.floor((diff / 1000) % 60);
-      document.getElementById('cdD').textContent = pad2(d);
-      document.getElementById('cdH').textContent = pad2(h);
-      document.getElementById('cdM').textContent = pad2(m);
-      document.getElementById('cdS').textContent = pad2(s);
+      var d = pad2(Math.floor(diff / 86400000));
+      var h = pad2(Math.floor((diff / 3600000) % 24));
+      var m = pad2(Math.floor((diff / 60000) % 60));
+      var s = pad2(Math.floor((diff / 1000) % 60));
+      var isBn = (currentLang === 'bn');
+      document.getElementById('cdD').textContent = isBn ? toBnDigits(d) : d;
+      document.getElementById('cdH').textContent = isBn ? toBnDigits(h) : h;
+      document.getElementById('cdM').textContent = isBn ? toBnDigits(m) : m;
+      document.getElementById('cdS').textContent = isBn ? toBnDigits(s) : s;
     }
-    updateCountdown();
+    applyText();
     setInterval(updateCountdown, 1000);
 
     var scrollRevealed = false;
     function revealScroll() {
       var stage = document.getElementById('scrollStage');
       if (scrollRevealed) {
-        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 24);
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 28);
         return;
       }
       scrollRevealed = true;
       stage.classList.add('is-open');
       applyText();
       var rect = stage.getBoundingClientRect();
-      burstConfetti(rect.left + rect.width / 2, Math.max(120, rect.top + 80), 54);
+      burstConfetti(rect.left + rect.width / 2, Math.max(120, rect.top + 80), 60);
     }
 
-    /* টাচ ড্র্যাগ + ট্যাপ সাপোর্ট (শুধু ট্যাসেল হ্যান্ডেলে) */
     (function setupTassel() {
       var handle = document.getElementById('tasselHandle');
       var dragging = false;
@@ -2080,7 +2726,7 @@
         if (!dragging) return;
         var dy = e.clientY - startY;
         if (dy > 0) {
-          pulled = Math.min(dy, 72);
+          pulled = Math.min(dy, 74);
           handle.style.transform = 'translateY(' + pulled + 'px)';
         }
       });
@@ -2089,7 +2735,7 @@
         if (!dragging) return;
         dragging = false;
         handle.style.transform = 'translateY(0)';
-        if (pulled >= 36 || pulled <= 12) {
+        if (pulled >= 32 || pulled <= 12) {
           revealScroll();
         }
       }
@@ -2098,7 +2744,6 @@
       handle.addEventListener('pointercancel', endDrag);
     })();
 
-    /* .ICS ক্যালেন্ডার ডাউনলোড */
     function downloadICS() {
       var ics = [
         'BEGIN:VCALENDAR',
@@ -2106,7 +2751,7 @@
         'PRODID:-//Christmas Greeting 2026//EN',
         'BEGIN:VEVENT',
         'UID:christmas-2026-wish@card',
-        'DTSTAMP:20261221T100000Z',
+        'DTSTAMP:20261221T120000Z',
         'DTSTART;VALUE=DATE:20261225',
         'DTEND;VALUE=DATE:20261226',
         'SUMMARY:Merry Christmas 2026',
@@ -2132,7 +2777,7 @@
     }
 
     /* ===========================
-       ৪. সোয়াইপযোগ্য ৪টি শুভেচ্ছা কার্ড
+       ৪. সোয়াইপযোগ্য রঙিন শুভেচ্ছা কার্ড
        =========================== */
     var deckIdx = 0;
     var deckTotal = 4;
@@ -2165,7 +2810,7 @@
         active = false;
         var dx = e.changedTouches[0].clientX - sx;
         var dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) {
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 34) {
           moveDeck(dx < 0 ? 1 : -1);
         }
       }, { passive: true });
@@ -2179,16 +2824,20 @@
       el.classList.add('unwrapped');
       var x = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
       var y = ev && ev.clientY ? ev.clientY : window.innerHeight / 2;
-      burstConfetti(x, y, 32);
+      burstFirework(x, y, 36);
+      burstConfetti(x, y, 26);
     }
 
     /* ===========================
-       ৬. শেয়ার ও পার্সোনালাইজড লিঙ্ক মেকার
+       ৬. রঙিন আতশবাজি, শেয়ার ও লিঙ্ক মেকার
        =========================== */
-    function launchCelebration() {
-      burstConfetti(window.innerWidth * 0.5, window.innerHeight * 0.4, 52);
-      setTimeout(function(){ burstConfetti(window.innerWidth * 0.22, window.innerHeight * 0.3, 30); }, 240);
-      setTimeout(function(){ burstConfetti(window.innerWidth * 0.78, window.innerHeight * 0.3, 30); }, 480);
+    function launchGrandFireworks() {
+      var w = window.innerWidth, h = window.innerHeight;
+      burstFirework(w * 0.5, h * 0.34, 52);
+      burstConfetti(w * 0.5, h * 0.42, 42);
+      setTimeout(function(){ burstFirework(w * 0.24, h * 0.26, 40); }, 260);
+      setTimeout(function(){ burstFirework(w * 0.76, h * 0.26, 40); }, 520);
+      setTimeout(function(){ burstFirework(w * 0.5, h * 0.22, 48); }, 820);
     }
 
     function shareCurrentCard() {
@@ -2285,49 +2934,69 @@
       applyText();
       document.getElementById('makerPanel').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      burstConfetti(window.innerWidth / 2, 160, 34);
+      burstFirework(window.innerWidth / 2, 180, 38);
       showToast('👀 "' + d.n + '"-এর নামের কার্ড দেখাচ্ছে');
     }
 
     /* ===========================
-       তুষারপাত ও সোনালি-লাল কনফেটি ক্যানভাস
+       গ্লোবাল তুষারপাত, কনফেটি ও রঙিন আতশবাজি ক্যানভাস
        =========================== */
     var canvas = document.getElementById('fxCanvas');
     var ctx = canvas.getContext('2d');
     var flakes = [];
     var confetti = [];
+    var sparks = [];
 
     function initFx() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       flakes = [];
-      for (var i = 0; i < 42; i++) {
+      for (var i = 0; i < 38; i++) {
         flakes.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          r: Math.random() * 2.5 + 1.0,
-          vy: Math.random() * 0.85 + 0.35,
-          vx: Math.random() * 0.5 - 0.25,
-          gold: (i % 4 === 0),
-          a: Math.random() * 0.45 + 0.25
+          r: Math.random() * 2.5 + 0.9,
+          vy: Math.random() * 0.78 + 0.3,
+          vx: Math.random() * 0.45 - 0.22,
+          gold: (i % 3 === 0),
+          a: Math.random() * 0.48 + 0.24
         });
       }
     }
 
     function burstConfetti(x, y, count) {
-      var cols = ['#d4af64', '#f7df9d', '#9e1429', '#1b6342', '#ffffff', '#e05a6d'];
+      var cols = ['#ffd559', '#ff4757', '#2ed573', '#38c6ff', '#ff7eb6', '#ffffff'];
       for (var i = 0; i < count; i++) {
         var ang = Math.random() * Math.PI * 2;
-        var spd = Math.random() * 5.2 + 1.5;
+        var spd = Math.random() * 5.6 + 1.6;
         confetti.push({
           x: x,
           y: y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 2.2,
-          w: Math.random() * 6 + 3.5,
-          h: Math.random() * 4 + 2.5,
+          vy: Math.sin(ang) * spd - 2.4,
+          w: Math.random() * 6.5 + 3.5,
+          h: Math.random() * 4.5 + 2.5,
           rot: Math.random() * Math.PI,
-          vrot: Math.random() * 0.18 - 0.09,
+          vrot: Math.random() * 0.2 - 0.1,
+          life: 1,
+          col: cols[i % cols.length]
+        });
+      }
+    }
+
+    function burstFirework(x, y, count) {
+      var cols = ['#ffe47a', '#ff526b', '#44f09d', '#5cd6ff', '#ff85c0', '#ffffff'];
+      for (var i = 0; i < count; i++) {
+        var ang = (Math.PI * 2 * i) / count + (Math.random() * 0.2 - 0.1);
+        var spd = Math.random() * 4.8 + 1.6;
+        sparks.push({
+          x: x,
+          y: y,
+          px: x,
+          py: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: Math.random() * 2.4 + 1.2,
           life: 1,
           col: cols[i % cols.length]
         });
@@ -2340,7 +3009,7 @@
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         ctx.fillStyle = f.gold
-          ? 'rgba(218, 178, 92, ' + f.a.toFixed(2) + ')'
+          ? 'rgba(226, 186, 98, ' + f.a.toFixed(2) + ')'
           : 'rgba(255, 255, 255, ' + f.a.toFixed(2) + ')';
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
@@ -2352,6 +3021,29 @@
         if (f.x < -6) f.x = canvas.width + 6;
       }
 
+      /* রঙিন আতশবাজির রেখা */
+      for (var k = sparks.length - 1; k >= 0; k--) {
+        var s = sparks[k];
+        ctx.globalAlpha = Math.max(0, s.life);
+        ctx.strokeStyle = s.col;
+        ctx.lineWidth = s.r;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.px, s.py);
+        ctx.lineTo(s.x, s.y);
+        ctx.stroke();
+
+        s.px = s.x;
+        s.py = s.y;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.97;
+        s.vy = s.vy * 0.97 + 0.07;
+        s.life -= 0.018;
+        if (s.life <= 0) sparks.splice(k, 1);
+      }
+
+      /* রঙিন কনফেটি */
       for (var j = confetti.length - 1; j >= 0; j--) {
         var p = confetti[j];
         ctx.save();
@@ -2368,6 +3060,7 @@
         p.life -= 0.014;
         if (p.life <= 0) confetti.splice(j, 1);
       }
+      ctx.globalAlpha = 1;
 
       requestAnimationFrame(tickFx);
     }
