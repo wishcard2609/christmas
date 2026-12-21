@@ -155,7 +155,7 @@
       to   { opacity: 1; transform: scale(1.12); }
     }
 
-    /* নিচের বরফের পাহাড় ও পাইন গাছের সিলুয়েট */
+    /* নিচের বরফের পাহাড় */
     .hills {
       position: fixed;
       bottom: 0;
@@ -177,7 +177,7 @@
       z-index: 3;
     }
 
-    /* গান চালু/বন্ধ বাটন ও ছোট মিউজিক বার */
+    /* গান চালু/বন্ধ বাটন */
     .sound-btn {
       position: fixed;
       top: 26px;
@@ -260,7 +260,6 @@
       pointer-events: none;
     }
 
-    /* কোণের সূক্ষ্ম সোনালি অলঙ্করণ */
     .corner {
       position: absolute;
       width: 18px;
@@ -307,7 +306,7 @@
       margin-bottom: 14px;
     }
 
-    /* কভার পর্দার সোনালি উপহার বক্স */
+    /* কভার পর্দার উপহার বক্স */
     .gift-stage {
       position: relative;
       width: 138px;
@@ -545,7 +544,7 @@
       padding: 12px 14px;
     }
 
-    /* নাম লিখে আলাদা লিঙ্ক বানানোর প্যানেল */
+    /* নাম লিখে আলাদা লিঙ্ক বানানোর প্যানেল (শুধু মূল লিঙ্কে দেখাবে) */
     .maker {
       margin-top: 14px;
       background: rgba(10, 4, 9, 0.76);
@@ -610,6 +609,10 @@
       min-height: 18px;
       line-height: 1.5;
     }
+
+    .status.warn {
+      color: #ffcf6e;
+    }
   </style>
 </head>
 <body>
@@ -623,32 +626,25 @@
   <div class="sleigh-track" aria-hidden="true">
     <svg class="sleigh" viewBox="0 0 240 64" fill="none">
       <g fill="#ffebb0">
-        <!-- জাদুকরী সোনালি ধুলোর রেখা -->
         <circle cx="34" cy="40" r="2.2" fill="#ffe066" opacity="0.75"/>
         <circle cx="22" cy="43" r="1.8" fill="#ffffff" opacity="0.65"/>
         <circle cx="12" cy="41" r="1.4" fill="#ffe066" opacity="0.5"/>
         <circle cx="42" cy="34" r="1.6" fill="#ffffff" opacity="0.6"/>
-        <!-- হরিণ ১ -->
         <ellipse cx="198" cy="37" rx="10" ry="5"/>
         <circle cx="210" cy="29" r="4"/>
         <circle cx="214" cy="29" r="1.6" fill="#ff5454"/>
         <path d="M209 25 L212 18 M211 24 L216 19" stroke="#ffebb0" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M192 41 L188 49 M204 41 L209 49" stroke="#ffebb0" stroke-width="2" stroke-linecap="round"/>
-        <!-- হরিণ ২ -->
         <ellipse cx="160" cy="39" rx="10" ry="5"/>
         <circle cx="172" cy="31" r="4"/>
         <path d="M171 27 L174 20 M173 26 L178 21" stroke="#ffebb0" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M154 43 L150 51 M166 43 L171 51" stroke="#ffebb0" stroke-width="2" stroke-linecap="round"/>
-        <!-- লাগাম -->
         <path d="M118 35 Q158 33 200 32" stroke="#ffd86b" stroke-width="1.2" fill="none"/>
-        <!-- সান্তার স্লেজ -->
         <path d="M66 39 C66 25 76 25 86 29 L112 29 C122 29 126 37 120 43 L70 43 Z"/>
         <path d="M60 47 Q94 52 128 45" stroke="#ffd86b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <!-- সান্তা -->
         <circle cx="90" cy="21" r="6"/>
         <path d="M84 17 L90 9 L97 17 Z" fill="#ff5454"/>
         <circle cx="90" cy="9" r="2" fill="#ffffff"/>
-        <!-- উপহারের ঝুলি -->
         <circle cx="76" cy="26" r="7" fill="#d9383a"/>
       </g>
     </svg>
@@ -724,25 +720,20 @@
           <polygon points="75,48 30,98 120,98" fill="#14733e" stroke="#42bd73" stroke-width="1.2"/>
           <polygon points="75,74 18,128 132,128" fill="#0d5b30" stroke="#35a662" stroke-width="1.2"/>
 
-          <!-- বরফের প্রলেপ -->
           <path d="M52,55 Q64,62 75,56 Q86,62 98,55" stroke="rgba(255,255,255,0.58)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
           <path d="M40,86 Q58,95 75,87 Q92,95 110,86" stroke="rgba(255,255,255,0.58)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
 
-          <!-- সোনালি আলোর ফিতে -->
           <path d="M54,54 Q75,66 96,58" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
           <path d="M42,84 Q75,100 108,88" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
           <path d="M30,114 Q75,132 120,116" stroke="#ffd966" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
 
-          <!-- কাণ্ড -->
           <rect x="65" y="128" width="20" height="22" rx="3" fill="#703e1c"/>
 
-          <!-- গাছের নিচে ছোট উপহার বক্স -->
           <rect x="32" y="132" width="24" height="18" rx="3" fill="#e53935" stroke="#ffd966" stroke-width="1.4"/>
           <rect x="42" y="132" width="4" height="18" fill="#ffd966"/>
           <rect x="94" y="134" width="24" height="16" rx="3" fill="#29b6f6" stroke="#fff3c4" stroke-width="1.4"/>
           <rect x="104" y="134" width="4" height="16" fill="#fff3c4"/>
 
-          <!-- ঝিলমিল অর্নামেন্ট বল -->
           <circle class="tw1" cx="68" cy="48" r="4.2" fill="#ff4d4d"/>
           <circle class="tw2" cx="84" cy="57" r="4" fill="#ffd84d"/>
           <circle class="tw3" cx="56" cy="78" r="4.5" fill="#5cd6ff"/>
@@ -772,11 +763,11 @@
       <div id="fromLine" class="from-box"></div>
       <div class="tap-hint">✨ পর্দায় যেখানে খুশি ট্যাপ করে ঝিলিক দেখুন ✨</div>
 
-      <button type="button" class="btn btn-soft" onclick="toggleMaker()">🎁 অন্য কারও নামে কার্ড পাঠান</button>
+      <!-- শুধু মূল লিঙ্কে (name না থাকলে) এই বাটন ও ফর্ম দেখাবে; পাঠানো কার্ডে দেখাবে না -->
+      <button id="openMakerBtn" type="button" class="btn btn-soft" onclick="toggleMaker()">🎁 কারও নামে কার্ড বানিয়ে পাঠান</button>
 
-      <!-- সবার নামে আলাদা লিঙ্ক বানানোর বক্স -->
       <div id="makerBox" class="maker hidden">
-        <div class="maker-tip">💡 টিপস: আগে নাম, পরে সম্পর্ক লিখুন — যেমন <b>শুভদীপ দাদা</b>, <b>তপন কাকু</b> বা <b>রিনা পিসি</b>।</div>
+        <div class="maker-tip">💡 টিপস: আগে নাম, পরে সম্পর্ক লিখুন — যেমন <b>শুভদীপ দাদা</b>, <b>তপন কাকু</b> বা বন্ধুর ডাকনাম। পাঠানো লিঙ্কে এই ফর্মটা আর দেখাবে না।</div>
 
         <label>এক ট্যাপে সম্পর্ক বেছে নিন:</label>
         <div class="chips">
@@ -866,10 +857,18 @@
       }
     }
 
-    var guest = (getParam('name') || 'প্রিয়জন').trim();
+    var rawName = getParam('name').trim();
+    var isPersonalCard = rawName.length > 0;
+    var guest = rawName || 'প্রিয়জন';
     var relParam = getParam('rel');
     var relKey = WISHES[relParam] ? relParam : 'elder';
     var sender = (getParam('from') || 'বিজয়').trim();
+
+    /* পাঠানো পার্সোনাল লিঙ্কে মেকার বাটন ও ফর্ম সম্পূর্ণ লুকানো থাকবে */
+    if (isPersonalCard) {
+      document.getElementById('openMakerBtn').classList.add('hidden');
+      document.getElementById('makerBox').classList.add('hidden');
+    }
 
     function renderCard(g, r, s) {
       var w = WISHES[r] || WISHES.elder;
@@ -908,7 +907,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* আসল song.mp3 প্লেয়ার (নিরবচ্ছিন্ন লুপ ও ব্যাকআপ সুরসহ) */
+    /* আসল song.mp3 প্লেয়ার */
     var bgMusic = document.getElementById('bgMusic');
     var isPlaying = false;
     var usingFallback = false;
@@ -1045,27 +1044,38 @@
     function quickPick(name, rel) {
       document.getElementById('inName').value = name;
       document.getElementById('inRel').value = rel;
-      document.getElementById('statusMsg').textContent = '"' + name + '" বেছে নেওয়া হয়েছে — চাইলে আগে আসল নাম যোগ করুন।';
+      var st = document.getElementById('statusMsg');
+      st.classList.remove('warn');
+      st.textContent = '"' + name + '" বেছে নেওয়া হয়েছে — চাইলে আগে আসল নাম যোগ করুন।';
     }
 
-    function buildUrl() {
-      var n = document.getElementById('inName').value.trim() || 'প্রিয়জন';
+    function buildUrl(requireName) {
+      var raw = document.getElementById('inName').value.trim();
+      var st = document.getElementById('statusMsg');
+      if (requireName && !raw) {
+        st.classList.add('warn');
+        st.textContent = '⚠️ আগে উপরের ঘরে যাকে পাঠাবেন তার নাম লিখুন!';
+        document.getElementById('inName').focus();
+        return null;
+      }
+      st.classList.remove('warn');
+      var n = raw || 'প্রিয়জন';
       var r = document.getElementById('inRel').value || 'elder';
       var f = document.getElementById('inFrom').value.trim() || 'বিজয়';
-      var base = window.location.origin + window.location.pathname;
+      var base = (window.location.hostname && window.location.hostname.indexOf('github.io') !== -1)
+        ? (window.location.origin + window.location.pathname)
+        : 'https://wishcard2609.github.io/christmas/';
       return {
         n: n, r: r, f: f,
         url: base + '?name=' + encodeURIComponent(n) + '&rel=' + encodeURIComponent(r) + '&from=' + encodeURIComponent(f)
       };
     }
 
-    function buildMsg() {
-      var d = buildUrl();
-      return WISHES[d.r].wa(d.n, d.url);
-    }
-
     function shareWA() {
-      window.open('https://wa.me/?text=' + encodeURIComponent(buildMsg()), '_blank');
+      var d = buildUrl(true);
+      if (!d) return;
+      var msg = WISHES[d.r].wa(d.n, d.url);
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
     }
 
     function fallbackCopy(text, st) {
@@ -1088,7 +1098,9 @@
     }
 
     function copyMessage() {
-      var msg = buildMsg();
+      var d = buildUrl(true);
+      if (!d) return;
+      var msg = WISHES[d.r].wa(d.n, d.url);
       var st = document.getElementById('statusMsg');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(msg).then(function() {
@@ -1102,7 +1114,8 @@
     }
 
     function previewCard() {
-      var d = buildUrl();
+      var d = buildUrl(true);
+      if (!d) return;
       renderCard(d.n, d.r, d.f);
       document.getElementById('makerBox').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1182,7 +1195,6 @@
     function drawFrame() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      /* নরম সোনালি-রঙিন বোকেহ আলো */
       for (var b = 0; b < bokehs.length; b++) {
         var bk = bokehs[b];
         ctx.fillStyle = bk.col;
@@ -1196,7 +1208,6 @@
         }
       }
 
-      /* ঝিকিমিকি তারা */
       for (var s = 0; s < stars.length; s++) {
         var st = stars[s];
         st.phase += st.speed;
@@ -1207,7 +1218,6 @@
         ctx.fill();
       }
 
-      /* তুষারপাত */
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         ctx.fillStyle = 'rgba(255, 255, 255, ' + f.a.toFixed(2) + ')';
@@ -1221,7 +1231,6 @@
         if (f.x < -6) f.x = canvas.width + 6;
       }
 
-      /* ঝিলিক কণা */
       for (var j = sparkles.length - 1; j >= 0; j--) {
         var sp = sparkles[j];
         ctx.globalAlpha = sp.life;
