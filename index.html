@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="google" content="notranslate" />
-  <meta name="theme-color" content="#2a030a" />
+  <meta name="theme-color" content="#260309" />
   <title>🎄 শুভ বড়দিন ২০২৬ | Merry Christmas 2026 ✨</title>
   <meta name="description" content="একটি বিশেষ ৩ডি বড়দিনের কার্ড, উৎসবের গান ও জাদুকরী উপহার—ট্যাপ করে খুলে দেখুন!" />
 
@@ -32,12 +32,14 @@
       --crimson-dark: #1d0207;
       --crimson: #6b0b1d;
       --gold-light: #fff0c4;
-      --gold: #e2b857;
+      --gold: #e6be5d;
       --gold-deep: #b38122;
-      --glass-bg: rgba(34, 4, 11, 0.56);
-      --glass-border: rgba(246, 216, 134, 0.48);
-      --text-main: #fff8ea;
-      --text-soft: #f5e5c8;
+      /* Lag-free translucent jewel glass — lets the 3D video shine sharply without GPU blur lag! */
+      --glass-bg: rgba(24, 3, 9, 0.48);
+      --glass-strong: rgba(26, 3, 9, 0.62);
+      --glass-border: rgba(250, 224, 148, 0.52);
+      --text-main: #fff9ee;
+      --text-soft: #f7e8cb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -64,7 +66,7 @@
     }
 
     /* =============================================
-       FULL-SCREEN LIVE 3D VIDEO STAGE
+       FULL-SCREEN LIVE 3D VIDEO STAGE (SINGLE ACTIVE DECODER)
     ============================================= */
     #bgStage {
       position: fixed;
@@ -72,6 +74,7 @@
       z-index: 0;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #162e52 0%, #091326 65%, #040812 100%);
+      transform: translateZ(0);
     }
 
     #bgFallbackCanvas {
@@ -90,24 +93,41 @@
       object-fit: cover;
       object-position: center;
       pointer-events: none;
-      transition: opacity 0.9s ease;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      transform: translateZ(0);
     }
-    #heroVideo { z-index: 2; opacity: 0; }
+    #heroVideo { z-index: 2; }
     #heroVideo.ready { opacity: 1; }
-    #celebrateVideo { z-index: 3; opacity: 0; }
+    #celebrateVideo { z-index: 3; }
     #celebrateVideo.active { opacity: 1; }
 
+    /* Very light vignette so 3D video stays vivid and bright */
     .bg-vignette {
       position: absolute;
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(16, 2, 6, 0.42) 0%, rgba(16, 2, 6, 0.14) 36%, rgba(16, 2, 6, 0.24) 70%, rgba(16, 2, 6, 0.56) 100%),
-        radial-gradient(circle at 50% 50%, transparent 48%, rgba(12, 2, 5, 0.45) 100%);
-      transition: opacity 0.5s ease;
+      background: linear-gradient(180deg, rgba(12, 2, 6, 0.34) 0%, rgba(12, 2, 6, 0.04) 30%, rgba(12, 2, 6, 0.08) 70%, rgba(12, 2, 6, 0.42) 100%);
+      transition: opacity 0.4s ease;
     }
-    body.cinema-mode .bg-vignette { opacity: 0.12; }
+    body.cinema-mode .bg-vignette { opacity: 0; }
+
+    /* Top scrim so fixed controls never visually clash with scrolling text */
+    .top-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      z-index: 55;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(12, 2, 6, 0.72) 0%, rgba(12, 2, 6, 0.34) 60%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .top-scrim.visible { opacity: 1; }
+    body.cinema-mode .top-scrim { opacity: 0.45; }
 
     #snowCanvas, #fxCanvas {
       position: fixed;
@@ -119,118 +139,107 @@
     #snowCanvas { z-index: 40; }
     #fxCanvas { z-index: 95; }
 
-    /* Top Fairy Lights */
+    /* Top Fairy Lights (GPU-friendly opacity only) */
     .fairy-lights {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 30px;
+      height: 26px;
       z-index: 60;
       pointer-events: none;
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 0 4px;
+      padding: 0 6px;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.6s ease;
     }
     .fairy-lights.visible { opacity: 1; }
     .fairy-wire {
       position: absolute;
-      top: 4px;
-      left: -10px;
-      right: -10px;
-      height: 12px;
-      border-bottom: 1.5px solid rgba(226, 184, 87, 0.6);
+      top: 3px;
+      left: -8px;
+      right: -8px;
+      height: 10px;
+      border-bottom: 1.5px solid rgba(230, 190, 93, 0.55);
       border-radius: 50%;
     }
     .bulb {
       position: relative;
-      top: 8px;
-      width: 10px;
-      height: 13px;
+      top: 7px;
+      width: 9px;
+      height: 11px;
       border-radius: 50% 50% 55% 55%;
-      animation: twinkle 1.9s infinite ease-in-out alternate;
+      will-change: opacity;
+      animation: twinkle 2s infinite ease-in-out alternate;
     }
     .bulb::before {
       content: '';
       position: absolute;
-      top: -4px;
+      top: -3px;
       left: 2px;
-      width: 6px;
-      height: 4px;
+      width: 5px;
+      height: 3px;
       background: #473215;
       border-radius: 1px;
     }
-    .bulb:nth-child(5n+1) { background: #ff4d5a; box-shadow: 0 0 12px 3px rgba(255,77,90,0.9); animation-delay: 0s; }
-    .bulb:nth-child(5n+2) { background: #ffd859; box-shadow: 0 0 12px 3px rgba(255,216,89,0.9); animation-delay: 0.35s; }
-    .bulb:nth-child(5n+3) { background: #36e08c; box-shadow: 0 0 12px 3px rgba(54,224,140,0.9); animation-delay: 0.7s; }
-    .bulb:nth-child(5n+4) { background: #4cc9ff; box-shadow: 0 0 12px 3px rgba(76,201,255,0.9); animation-delay: 1.05s; }
-    .bulb:nth-child(5n+5) { background: #ff70c8; box-shadow: 0 0 12px 3px rgba(255,112,200,0.9); animation-delay: 1.4s; }
+    .bulb:nth-child(5n+1) { background: #ff4d5a; box-shadow: 0 0 8px 2px rgba(255,77,90,0.8); animation-delay: 0s; }
+    .bulb:nth-child(5n+2) { background: #ffd859; box-shadow: 0 0 8px 2px rgba(255,216,89,0.8); animation-delay: 0.4s; }
+    .bulb:nth-child(5n+3) { background: #36e08c; box-shadow: 0 0 8px 2px rgba(54,224,140,0.8); animation-delay: 0.8s; }
+    .bulb:nth-child(5n+4) { background: #4cc9ff; box-shadow: 0 0 8px 2px rgba(76,201,255,0.8); animation-delay: 1.2s; }
+    .bulb:nth-child(5n+5) { background: #ff70c8; box-shadow: 0 0 8px 2px rgba(255,112,200,0.8); animation-delay: 1.6s; }
     @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.14); }
+      0% { opacity: 0.42; }
+      100% { opacity: 1; }
     }
 
-    /* Breathing Gold Glow on Royal Cards */
-    @keyframes goldBreathe {
-      0%, 100% { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 12px rgba(246, 216, 134, 0.16), inset 0 1px 0 rgba(255, 240, 195, 0.24); }
-      50%      { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 26px rgba(246, 216, 134, 0.34), inset 0 1px 0 rgba(255, 240, 195, 0.38); }
-    }
-
-    /* Top Control Bar */
+    /* Top Control Bar (no backdrop blur to keep 60fps smooth) */
     .lang-toggle {
       position: fixed;
-      top: 28px;
+      top: 26px;
       left: 12px;
       z-index: 80;
       display: flex;
-      background: rgba(34, 4, 11, 0.82);
-      border: 1.5px solid rgba(226, 184, 87, 0.78);
+      background: rgba(34, 4, 11, 0.88);
+      border: 1.5px solid rgba(230, 190, 93, 0.82);
       border-radius: 999px;
-      padding: 3px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      padding: 2.5px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.45);
     }
     .lang-btn {
       border: none;
       background: transparent;
       color: var(--gold-light);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
     .lang-btn.active {
       background: linear-gradient(135deg, #fae298, #c7942a);
       color: #35050d;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
     }
 
     .cinema-btn {
       position: fixed;
-      top: 28px;
+      top: 26px;
       right: 12px;
       z-index: 80;
       display: none;
       align-items: center;
-      gap: 5px;
-      background: rgba(34, 4, 11, 0.82);
-      border: 1.5px solid rgba(226, 184, 87, 0.78);
+      gap: 4px;
+      background: rgba(34, 4, 11, 0.88);
+      border: 1.5px solid rgba(230, 190, 93, 0.82);
       color: var(--gold-light);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.45);
       cursor: pointer;
     }
     .cinema-btn.visible { display: inline-flex; }
@@ -239,34 +248,33 @@
     /* Floating Audio Visualizer Button */
     .audio-fab {
       position: fixed;
-      right: 16px;
-      bottom: 18px;
+      right: 14px;
+      bottom: 16px;
       z-index: 85;
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: 2px solid var(--gold-light);
       background: radial-gradient(circle at 30% 30%, #9b142a, #470611);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(226,184,87,0.4);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.2s ease;
     }
     .audio-fab.visible { display: flex; }
     .audio-fab:active { transform: scale(0.92); }
     .eq-bars {
       display: flex;
       align-items: flex-end;
-      gap: 3.5px;
-      height: 20px;
+      gap: 3px;
+      height: 18px;
     }
     .eq-bar {
-      width: 3.5px;
+      width: 3px;
       background: var(--gold-light);
       border-radius: 3px;
-      height: 6px;
+      height: 5px;
     }
     .audio-fab.playing .eq-bar { animation: eqBounce 0.75s infinite ease-in-out alternate; }
     .audio-fab.playing .eq-bar:nth-child(1) { animation-delay: 0s; }
@@ -274,11 +282,11 @@
     .audio-fab.playing .eq-bar:nth-child(3) { animation-delay: 0.36s; }
     .audio-fab.playing .eq-bar:nth-child(4) { animation-delay: 0.12s; }
     @keyframes eqBounce {
-      0% { height: 5px; }
-      100% { height: 20px; }
+      0% { transform: scaleY(0.35); transform-origin: bottom; height: 18px; }
+      100% { transform: scaleY(1); transform-origin: bottom; height: 18px; }
     }
     .audio-fab.muted .eq-bars { display: none; }
-    .audio-muted-icon { display: none; color: var(--gold-light); font-size: 20px; }
+    .audio-muted-icon { display: none; color: var(--gold-light); font-size: 19px; }
     .audio-fab.muted .audio-muted-icon { display: block; }
 
     /* =============================================
@@ -292,9 +300,9 @@
       align-items: center;
       justify-content: center;
       padding: 24px 18px;
-      background: radial-gradient(circle at 50% 40%, rgba(92, 11, 25, 0.94) 0%, rgba(32, 4, 10, 0.97) 68%, rgba(16, 1, 5, 0.99) 100%);
-      perspective: 1600px;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
+      background: radial-gradient(circle at 50% 40%, #5c0b19 0%, #20040a 68%, #100105 100%);
+      perspective: 1400px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
     #bookOverlay.opened {
       opacity: 0;
@@ -305,9 +313,9 @@
     .book-stage {
       position: relative;
       width: 100%;
-      max-width: 374px;
-      aspect-ratio: 3 / 4.55;
-      max-height: 85dvh;
+      max-width: 360px;
+      aspect-ratio: 3 / 4.45;
+      max-height: 82dvh;
       transform-style: preserve-3d;
       cursor: pointer;
     }
@@ -317,11 +325,11 @@
       inset: 4px 0 4px 10px;
       border-radius: 6px 16px 16px 6px;
       background: linear-gradient(90deg, #e7d8be 0%, #fbf5e8 14%, #f4ead6 92%, #d9c4a1 100%);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.72);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.7);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px;
+      padding: 24px;
       text-align: center;
       color: var(--crimson);
     }
@@ -329,75 +337,50 @@
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
       font-size: 21px;
       font-weight: 700;
-      opacity: 0.88;
     }
 
     .book-cover {
       position: absolute;
       inset: 0;
       border-radius: 8px 18px 18px 8px;
-      background:
-        radial-gradient(circle at 30% 18%, rgba(255,220,150,0.18), transparent 52%),
-        linear-gradient(145deg, #8b1126 0%, #580816 50%, #2d030a 100%);
-      box-shadow:
-        inset 12px 0 22px rgba(0,0,0,0.45),
-        inset -2px 0 6px rgba(252,233,180,0.38),
-        8px 14px 38px rgba(0,0,0,0.6);
+      background: linear-gradient(145deg, #8b1126 0%, #580816 52%, #2d030a 100%);
+      box-shadow: inset 12px 0 20px rgba(0,0,0,0.45), 8px 14px 36px rgba(0,0,0,0.6);
       transform-origin: left center;
-      transition: transform 1.08s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
       backface-visibility: hidden;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 20px 22px 28px;
+      padding: 20px 18px 20px 26px;
       color: var(--gold-light);
       text-align: center;
+      will-change: transform;
     }
-
-    .book-cover::after {
-      content: '';
-      position: absolute;
-      top: -30%;
-      left: -120%;
-      width: 65%;
-      height: 160%;
-      background: linear-gradient(105deg, transparent 20%, rgba(255,238,185,0.16) 50%, transparent 80%);
-      transform: rotate(12deg);
-      animation: coverSheen 4.4s infinite ease-in-out;
-      pointer-events: none;
-    }
-    @keyframes coverSheen {
-      0%, 55% { left: -120%; }
-      100% { left: 165%; }
-    }
-
     .book-spine {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 0;
-      width: 18px;
+      width: 16px;
       background: linear-gradient(90deg, #210207 0%, #4d0814 55%, rgba(252,233,180,0.32) 85%, transparent 100%);
       border-right: 1px solid rgba(252,233,180,0.22);
     }
-
     .cover-border-1 {
       position: absolute;
-      inset: 11px 11px 11px 21px;
+      inset: 10px 10px 10px 20px;
       border: 2px solid var(--gold);
       border-radius: 6px 12px 12px 6px;
       pointer-events: none;
     }
     .cover-border-2 {
       position: absolute;
-      inset: 17px 17px 17px 27px;
-      border: 1px solid rgba(252, 233, 180, 0.42);
+      inset: 16px 16px 16px 26px;
+      border: 1px solid rgba(252, 233, 180, 0.4);
       border-radius: 4px 9px 9px 4px;
       pointer-events: none;
     }
-
     .book-stage.flipping .book-cover {
       transform: rotateY(-124deg);
     }
@@ -406,14 +389,13 @@
       position: relative;
       z-index: 2;
       font-size: 11px;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--gold-light);
-      padding: 4px 13px;
+      padding: 4px 12px;
       border: 1px solid rgba(252, 233, 180, 0.55);
       border-radius: 999px;
-      background: rgba(255, 224, 145, 0.1);
-      margin-top: 2px;
+      background: rgba(255, 224, 145, 0.12);
     }
 
     .cover-poster-frame {
@@ -424,7 +406,7 @@
       padding: 4px;
       border-radius: 14px;
       background: linear-gradient(135deg, #fce7a2, #be8720, #fae295);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.52), 0 0 18px rgba(250, 214, 118, 0.35);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.52);
       overflow: hidden;
     }
     .cover-poster-frame img {
@@ -438,24 +420,23 @@
     .cover-titles { position: relative; z-index: 2; }
     .cover-title {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: clamp(27px, 7.5vw, 34px);
+      font-size: clamp(26px, 7.2vw, 33px);
       line-height: 1.16;
       font-weight: 700;
       color: #fdeab8;
-      text-shadow: 0 3px 14px rgba(0,0,0,0.55);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.55);
       margin-bottom: 4px;
     }
     .cover-sub {
-      font-size: 12.5px;
-      letter-spacing: 1.8px;
+      font-size: 12px;
+      letter-spacing: 1.6px;
       color: #f3d589;
       text-transform: uppercase;
-      opacity: 0.92;
     }
     .cover-recipient-pill {
       display: inline-block;
-      margin-top: 9px;
-      padding: 5px 15px;
+      margin-top: 8px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: rgba(255, 232, 168, 0.16);
       border: 1px solid rgba(252, 233, 180, 0.65);
@@ -476,72 +457,75 @@
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 700;
-      letter-spacing: 0.4px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 18px rgba(250, 212, 114, 0.45);
-      animation: btnPulse 1.9s infinite ease-in-out;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      animation: btnPulse 2s infinite ease-in-out;
       cursor: pointer;
     }
     @keyframes btnPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 14px rgba(250,212,114,0.4); }
-      50% { transform: scale(1.035); box-shadow: 0 10px 26px rgba(0,0,0,0.5), 0 0 26px rgba(250,212,114,0.78); }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
 
     /* =============================================
-       FLOATING ROYAL GLASS CONTENT OVER 3D VIDEO
+       LIGHT, OPEN, ULTRA-SMOOTH FLOATING GLASS CARDS
     ============================================= */
     #mainContent {
       position: relative;
       z-index: 15;
-      max-width: 520px;
+      max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transition: opacity 0.35s ease;
     }
     body.cinema-mode #mainContent {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(14px);
     }
 
     .page-section {
       position: relative;
-      padding: 24px 16px;
+      padding: 16px 14px;
+    }
+
+    /* Big open video breathing room between sections so the 3D video is ALWAYS front and center */
+    .video-breather {
+      height: 15vh;
+      min-height: 82px;
+      pointer-events: none;
     }
 
     .glass-panel {
       position: relative;
-      border-radius: 26px;
-      padding: 26px 18px 24px;
+      border-radius: 22px;
+      padding: 20px 15px 18px;
       background: var(--glass-bg);
-      border: 1.5px solid var(--glass-border);
-      backdrop-filter: blur(11px);
-      -webkit-backdrop-filter: blur(11px);
-      animation: goldBreathe 5s ease-in-out infinite;
+      border: 1.4px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
     }
 
     .section-divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin: 2px auto;
-      width: 72%;
+      gap: 10px;
+      margin: 4px auto;
+      width: 62%;
       color: var(--gold-light);
-      font-size: 13.5px;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+      font-size: 12.5px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
     }
     .section-divider::before,
     .section-divider::after {
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(250, 224, 148, 0.7), transparent);
+      background: linear-gradient(90deg, transparent, rgba(250, 224, 148, 0.72), transparent);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
     .reveal.in-view {
       opacity: 1;
@@ -549,11 +533,11 @@
     }
 
     /* =============================================
-       SECTION 2: CINEMATIC HERO OVER FULL 3D VIDEO
+       SECTION 2: WIDE-OPEN 3D HERO (62% UNOBSTRUCTED!)
     ============================================= */
     .hero-section {
-      min-height: 96dvh;
-      padding: 76px 16px 24px;
+      min-height: 98dvh;
+      padding: 68px 14px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -563,158 +547,147 @@
 
     .hero-top-pill {
       display: inline-block;
-      padding: 6px 18px;
+      padding: 5px 15px;
       border-radius: 999px;
-      background: rgba(34, 4, 11, 0.62);
-      border: 1.5px solid rgba(250, 224, 148, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(24, 3, 9, 0.65);
+      border: 1.2px solid rgba(250, 224, 148, 0.68);
       color: var(--gold-light);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 2.2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7);
     }
 
     .hero-window-spacer {
       flex: 1;
-      min-height: 36dvh;
+      min-height: 50dvh;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 14px;
+      padding-bottom: 10px;
     }
 
     .tap-spark-chip {
       display: inline-block;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(18, 4, 9, 0.56);
-      border: 1px solid rgba(252, 233, 180, 0.48);
+      background: rgba(16, 3, 8, 0.58);
+      border: 1px solid rgba(252, 233, 180, 0.45);
       color: #fff3cc;
-      font-size: 12px;
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      font-size: 11.5px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
     }
 
     .hero-bottom-glass {
       width: 100%;
-      padding: 24px 18px 20px;
-      border-radius: 26px;
-      background: rgba(30, 4, 10, 0.62);
-      border: 1.5px solid rgba(246, 216, 134, 0.58);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      animation: goldBreathe 5s ease-in-out infinite;
+      padding: 18px 16px 14px;
+      border-radius: 22px;
+      background: rgba(24, 3, 9, 0.52);
+      border: 1.4px solid rgba(250, 224, 148, 0.58);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.42);
     }
 
     .hero-title {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: clamp(29px, 8vw, 37px);
+      font-size: clamp(27px, 7.6vw, 34px);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.18;
       color: #fdeab8;
-      text-shadow: 0 3px 16px rgba(0,0,0,0.65);
-      margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+      margin-bottom: 2px;
     }
     .hero-recipient {
       font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
-      font-size: clamp(23px, 6.6vw, 30px);
+      font-size: clamp(22px, 6.2vw, 28px);
       font-weight: 700;
       color: #ffd76a;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
-      margin-bottom: 12px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.85);
+      margin-bottom: 8px;
     }
     .hero-subline {
-      font-size: 15.8px;
-      line-height: 1.66;
-      color: #fff4df;
-      max-width: 390px;
-      margin: 0 auto 16px;
+      font-size: 14.8px;
+      line-height: 1.56;
+      color: #fff6e6;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+      max-width: 380px;
+      margin: 0 auto 10px;
     }
 
     .scroll-cue {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
       color: var(--gold-light);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      opacity: 0.92;
+      letter-spacing: 1.4px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
       animation: bounceCue 1.8s infinite;
     }
     @keyframes bounceCue {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
+      50% { transform: translateY(4px); }
     }
-
-    /* =============================================
-       SECTION 3: SCRATCH-TO-REVEAL MAGIC FROST CARD
-    ============================================= */
-    .frost-section { text-align: center; }
 
     .section-heading {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: clamp(23px, 6.4vw, 28px);
+      font-size: clamp(21px, 5.8vw, 26px);
       font-weight: 700;
       color: #fdeab8;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
-      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+      margin-bottom: 4px;
     }
     .section-sub {
-      font-size: 14.5px;
+      font-size: 13.8px;
       color: var(--text-soft);
-      margin-bottom: 18px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+      margin-bottom: 14px;
     }
+
+    /* =============================================
+       SECTION 3: SCRATCH-TO-REVEAL MAGIC FROST
+    ============================================= */
+    .frost-section { text-align: center; }
 
     .frost-frame {
       position: relative;
-      max-width: 376px;
-      height: 220px;
-      margin: 0 auto 14px;
-      padding: 5px;
-      border-radius: 22px;
+      max-width: 356px;
+      height: 192px;
+      margin: 0 auto 12px;
+      padding: 4px;
+      border-radius: 20px;
       background: linear-gradient(135deg, #fce7a2, #b9821c, #fae295);
-      box-shadow: 0 14px 32px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
     }
 
     .frost-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 17px;
+      border-radius: 16px;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(255, 220, 128, 0.25), transparent 60%),
-        linear-gradient(155deg, #831126 0%, #490612 65%, #270309 100%);
+      background: linear-gradient(155deg, rgba(131,17,38,0.92) 0%, rgba(56,6,15,0.95) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px 16px;
+      padding: 14px;
       text-align: center;
     }
-
-    .frost-secret-badge {
-      font-size: 28px;
-      margin-bottom: 6px;
-    }
+    .frost-secret-badge { font-size: 24px; margin-bottom: 4px; }
     .frost-secret-name {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: 21px;
+      font-size: 19.5px;
       font-weight: 700;
       color: #ffd86b;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .frost-secret-msg {
-      font-size: 15px;
-      line-height: 1.56;
+      font-size: 14.5px;
+      line-height: 1.5;
       color: #fff6e2;
-      max-width: 310px;
+      max-width: 300px;
     }
 
     #frostCanvas {
@@ -725,25 +698,22 @@
       z-index: 4;
       cursor: crosshair;
       touch-action: none;
-      transition: opacity 0.7s ease;
+      transition: opacity 0.55s ease;
     }
-    #frostCanvas.cleared {
-      opacity: 0;
-      pointer-events: none;
-    }
+    #frostCanvas.cleared { opacity: 0; pointer-events: none; }
 
     .frost-quick-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(250, 224, 148, 0.65);
-      background: rgba(255, 232, 168, 0.14);
+      border: 1px solid rgba(250, 224, 148, 0.72);
+      background: rgba(34, 4, 11, 0.65);
       color: #fff4d6;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -751,20 +721,20 @@
 
     /* =============================================
        SECTION 4: PULL-TO-REVEAL TASSEL + COUNTDOWN
-                  & FULL-SCREEN DEC 25 DHAMAKA
+                  & DEC 25 DHAMAKA
     ============================================= */
     .scroll-section { text-align: center; }
 
     .scroll-rod-wrap {
       position: relative;
-      max-width: 396px;
+      max-width: 376px;
       margin: 0 auto;
     }
     .scroll-rod {
-      height: 18px;
+      height: 16px;
       border-radius: 999px;
       background: linear-gradient(180deg, #fae39e 0%, #c69128 55%, #845a10 100%);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
       position: relative;
       z-index: 3;
     }
@@ -772,36 +742,34 @@
       content: '';
       position: absolute;
       top: -4px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #fff0bb, #b9821c);
       box-shadow: 0 3px 8px rgba(0,0,0,0.4);
     }
-    .scroll-rod::before { left: -8px; }
-    .scroll-rod::after { right: -8px; }
+    .scroll-rod::before { left: -7px; }
+    .scroll-rod::after { right: -7px; }
 
     .scroll-paper {
-      width: 94%;
-      margin: -4px auto 0;
-      background: rgba(34, 4, 11, 0.72);
+      width: 95%;
+      margin: -3px auto 0;
+      background: rgba(28, 3, 9, 0.66);
       border-left: 2px solid var(--gold);
       border-right: 2px solid var(--gold);
       border-bottom: 3px solid var(--gold);
-      border-radius: 0 0 20px 20px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
       max-height: 0;
       opacity: 0;
       overflow: hidden;
-      padding: 0 16px;
-      transition: max-height 0.95s cubic-bezier(0.22, 1, 0.36, 1), padding 0.7s ease, opacity 0.6s ease;
+      padding: 0 14px;
+      transition: max-height 0.75s ease, padding 0.55s ease, opacity 0.45s ease;
     }
     .scroll-paper.unrolled {
-      max-height: 760px;
+      max-height: 680px;
       opacity: 1;
-      padding: 24px 16px 24px;
+      padding: 18px 14px 18px;
     }
 
     .tassel-zone {
@@ -809,12 +777,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 6px 0 8px;
+      padding: 5px 0 6px;
       cursor: grab;
       user-select: none;
       touch-action: none;
-      transition: transform 0.25s ease, opacity 0.4s ease, max-height 0.5s ease;
-      max-height: 190px;
+      transition: transform 0.25s ease, opacity 0.35s ease, max-height 0.45s ease;
+      max-height: 170px;
       overflow: visible;
     }
     .tassel-zone.hidden-after {
@@ -826,85 +794,81 @@
     }
     .tassel-cord {
       width: 4px;
-      height: 42px;
+      height: 36px;
       background: repeating-linear-gradient(45deg, #f3d27a, #f3d27a 4px, #a51630 4px, #a51630 8px);
       border-radius: 4px;
     }
     .tassel-knot {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #f9df8e, #b6801d);
       border: 2px solid #750d1f;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
     }
     .tassel-fringe {
-      width: 30px;
-      height: 46px;
-      margin-top: -4px;
+      width: 28px;
+      height: 40px;
+      margin-top: -3px;
       background: linear-gradient(180deg, #b81732 0%, #610716 100%);
       clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
       border-top: 4px solid #e6be60;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
     }
     .tassel-label {
-      margin-top: 10px;
+      margin-top: 8px;
       display: inline-block;
       background: linear-gradient(135deg, #f9df8e, #cf9829);
       color: #3a050e;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 8px 20px;
+      padding: 7px 18px;
       border-radius: 999px;
       border: 1.5px solid #fff3c7;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
       animation: btnPulse 2s infinite;
     }
 
     .event-date-pill {
       display: inline-block;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: rgba(250, 224, 148, 0.14);
       border: 1px solid rgba(250, 224, 148, 0.65);
       color: #fdeab8;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .scroll-wish-line {
-      font-size: 15.5px;
-      line-height: 1.64;
+      font-size: 14.8px;
+      line-height: 1.56;
       color: #fff3dd;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
     .cd-box {
-      background: linear-gradient(160deg, rgba(132, 16, 36, 0.88) 0%, rgba(58, 6, 15, 0.94) 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 13px;
-      padding: 11px 4px;
+      background: linear-gradient(160deg, rgba(132, 16, 36, 0.9) 0%, rgba(58, 6, 15, 0.94) 100%);
+      border: 1.4px solid var(--gold);
+      border-radius: 12px;
+      padding: 9px 4px;
       color: #fff6dc;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
     }
     .cd-num {
       display: block;
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.1;
       color: #fde6a4;
     }
     .cd-unit {
       display: block;
-      font-size: 11.5px;
-      margin-top: 3px;
+      font-size: 11px;
+      margin-top: 2px;
       color: #f3d589;
       font-weight: 600;
     }
@@ -912,110 +876,105 @@
     .scroll-btn-row {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       align-items: center;
     }
     .dhamaka-trigger-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
-      max-width: 310px;
-      padding: 12px 20px;
+      max-width: 296px;
+      padding: 11px 16px;
       border-radius: 999px;
       border: 1.5px solid #fff3c7;
       background: linear-gradient(135deg, #fae294 0%, #cf9829 100%);
       color: #3a050e;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 13.8px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
-      animation: btnPulse 2.1s infinite;
     }
     .cal-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
-      max-width: 310px;
-      padding: 11px 20px;
+      max-width: 296px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1.5px solid rgba(250, 224, 148, 0.65);
+      border: 1.4px solid rgba(250, 224, 148, 0.65);
       background: rgba(255, 232, 168, 0.14);
       color: #fff4d6;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .cal-btn:active, .dhamaka-trigger-btn:active { transform: scale(0.96); }
 
     .dhamaka-banner {
       display: none;
-      margin-top: 14px;
-      padding: 18px 14px;
-      border-radius: 18px;
-      background: linear-gradient(150deg, rgba(132, 16, 36, 0.85), rgba(45, 5, 12, 0.9));
-      border: 2px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 22px rgba(250, 214, 118, 0.35);
-      animation: popIn 0.6s ease;
+      margin-top: 12px;
+      padding: 15px 12px;
+      border-radius: 16px;
+      background: linear-gradient(150deg, rgba(132, 16, 36, 0.86), rgba(45, 5, 12, 0.9));
+      border: 1.6px solid var(--gold);
     }
     .dhamaka-banner.active { display: block; }
     .dhamaka-badge {
       display: inline-block;
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
       background: linear-gradient(135deg, #fae294, #cf9829);
       color: #3a050e;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .dhamaka-title {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: #fdeab8;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .dhamaka-desc {
-      font-size: 14.5px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.54;
       color: #faecd0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .dhamaka-btn-pair {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       align-items: center;
     }
     .dhamaka-spark-btn {
       width: 100%;
-      max-width: 280px;
-      padding: 11px 18px;
+      max-width: 268px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1.5px solid #fff2c4;
+      border: 1.4px solid #fff2c4;
       background: linear-gradient(135deg, #f9df8e, #cf9829);
       color: #3a050e;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .dhamaka-view-btn {
       width: 100%;
-      max-width: 280px;
-      padding: 10px 18px;
+      max-width: 268px;
+      padding: 9px 16px;
       border-radius: 999px;
-      border: 1.5px solid rgba(250, 224, 148, 0.7);
-      background: rgba(255, 255, 255, 0.12);
+      border: 1.4px solid rgba(250, 224, 148, 0.72);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff6dc;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1027,98 +986,96 @@
 
     .deck-wrapper {
       position: relative;
-      max-width: 370px;
+      max-width: 356px;
       margin: 0 auto;
       touch-action: pan-y;
     }
     .deck-stage {
       position: relative;
-      height: 295px;
-      perspective: 1000px;
+      height: 245px;
+      perspective: 900px;
     }
     .wish-card {
       position: absolute;
       inset: 0;
-      border-radius: 22px;
-      padding: 26px 22px;
+      border-radius: 20px;
+      padding: 20px 18px;
       color: #fff9eb;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      border: 2px solid rgba(252, 233, 180, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      border: 1.8px solid rgba(252, 233, 180, 0.72);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.38s ease, opacity 0.35s ease;
       user-select: none;
+      will-change: transform, opacity;
     }
     .wish-card::before {
       content: '';
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(255, 240, 198, 0.36);
-      border-radius: 15px;
+      inset: 7px;
+      border: 1px solid rgba(255, 240, 198, 0.34);
+      border-radius: 13px;
       pointer-events: none;
     }
-    .wish-card[data-theme="gold"]    { background: linear-gradient(145deg, rgba(181,124,22,0.86) 0%, rgba(114,72,8,0.9) 100%); }
-    .wish-card[data-theme="crimson"] { background: linear-gradient(145deg, rgba(152,21,44,0.86) 0%, rgba(72,7,18,0.92) 100%); }
-    .wish-card[data-theme="pine"]    { background: linear-gradient(145deg, rgba(25,102,62,0.86) 0%, rgba(11,50,30,0.92) 100%); }
-    .wish-card[data-theme="royal"]   { background: linear-gradient(145deg, rgba(35,58,118,0.86) 0%, rgba(16,26,62,0.92) 100%); }
+    .wish-card[data-theme="gold"]    { background: linear-gradient(145deg, rgba(175,118,20,0.84) 0%, rgba(102,64,7,0.88) 100%); }
+    .wish-card[data-theme="crimson"] { background: linear-gradient(145deg, rgba(145,19,42,0.84) 0%, rgba(68,6,17,0.9) 100%); }
+    .wish-card[data-theme="pine"]    { background: linear-gradient(145deg, rgba(23,94,56,0.84) 0%, rgba(10,46,27,0.9) 100%); }
+    .wish-card[data-theme="royal"]   { background: linear-gradient(145deg, rgba(33,54,110,0.84) 0%, rgba(14,23,56,0.9) 100%); }
 
-    .wish-card.pos-active { transform: translateX(0) scale(1) rotate(0deg); opacity: 1; z-index: 4; }
-    .wish-card.pos-next   { transform: translateX(16px) translateY(10px) scale(0.94) rotate(2deg); opacity: 0.72; z-index: 3; }
-    .wish-card.pos-prev   { transform: translateX(-16px) translateY(10px) scale(0.94) rotate(-2deg); opacity: 0.72; z-index: 2; }
-    .wish-card.pos-back   { transform: translateY(18px) scale(0.88); opacity: 0.32; z-index: 1; }
+    .wish-card.pos-active { transform: translateX(0) scale(1); opacity: 1; z-index: 4; }
+    .wish-card.pos-next   { transform: translateX(14px) translateY(8px) scale(0.94); opacity: 0.65; z-index: 3; }
+    .wish-card.pos-prev   { transform: translateX(-14px) translateY(8px) scale(0.94); opacity: 0.65; z-index: 2; }
+    .wish-card.pos-back   { transform: translateY(15px) scale(0.88); opacity: 0.28; z-index: 1; }
 
-    .wish-icon { font-size: 46px; margin-bottom: 12px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.38)); }
+    .wish-icon { font-size: 38px; margin-bottom: 8px; }
     .wish-title {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 700;
       color: #fdeab8;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .wish-text {
-      font-size: 16px;
-      line-height: 1.66;
+      font-size: 15px;
+      line-height: 1.58;
       color: #fff6e3;
-      max-width: 298px;
+      max-width: 286px;
     }
 
     .carousel-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin-top: 20px;
+      gap: 14px;
+      margin-top: 16px;
     }
     .nav-circle {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
-      background: rgba(34, 4, 11, 0.78);
+      background: rgba(34, 4, 11, 0.85);
       color: var(--gold-light);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
-    .nav-circle:active { transform: scale(0.92); background: rgba(132, 16, 36, 0.9); }
-    .dots { display: flex; gap: 8px; }
+    .nav-circle:active { transform: scale(0.92); }
+    .dots { display: flex; gap: 7px; }
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: rgba(255, 240, 195, 0.35);
+      background: rgba(255, 240, 195, 0.38);
       transition: all 0.25s ease;
     }
-    .dot.active { width: 24px; border-radius: 999px; background: var(--gold-light); }
+    .dot.active { width: 22px; border-radius: 999px; background: var(--gold-light); }
 
     /* =============================================
        SECTION 6: 3 INTERACTIVE UNWRAP GIFTS
@@ -1127,42 +1084,37 @@
 
     .gifts-track {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 6px 8px 16px;
+      padding: 4px 8px 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .gifts-track::-webkit-scrollbar { display: none; }
 
     .gift-arch-card {
-      flex: 0 0 82%;
-      max-width: 286px;
+      flex: 0 0 80%;
+      max-width: 266px;
       scroll-snap-align: center;
       position: relative;
-      border-radius: 145px 145px 22px 22px;
-      padding: 6px;
+      border-radius: 135px 135px 20px 20px;
+      padding: 5px;
       background: linear-gradient(155deg, #f8e09b, #bf8922, #f5d684);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42);
       cursor: pointer;
-      transition: transform 0.25s ease;
     }
-    .gift-arch-card:active { transform: scale(0.98); }
-
     .gift-arch-inner {
       position: relative;
-      min-height: 288px;
-      border-radius: 139px 139px 17px 17px;
-      background: rgba(34, 4, 11, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      min-height: 254px;
+      border-radius: 130px 130px 16px 16px;
+      background: rgba(34, 4, 11, 0.88);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px 22px;
+      padding: 22px 14px 18px;
     }
 
     .gift-wrap {
@@ -1173,31 +1125,29 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 18px;
       color: #fdeab8;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transition: transform 0.6s ease, opacity 0.5s ease;
       z-index: 3;
     }
     .gift-wrap::before {
       content: '';
       position: absolute;
       top: 0; bottom: 0; left: 50%;
-      width: 18px;
+      width: 16px;
       transform: translateX(-50%);
       background: linear-gradient(90deg, #c7932a, #fce5a2, #c7932a);
-      opacity: 0.92;
     }
     .gift-wrap::after {
       content: '';
       position: absolute;
       left: 0; right: 0; top: 52%;
-      height: 18px;
+      height: 16px;
       transform: translateY(-50%);
       background: linear-gradient(180deg, #c7932a, #fce5a2, #c7932a);
-      opacity: 0.92;
     }
     .gift-arch-card.unwrapped .gift-wrap {
-      transform: translateY(-108%) scale(0.94);
+      transform: translateY(-108%);
       opacity: 0;
       pointer-events: none;
     }
@@ -1205,158 +1155,123 @@
     .gift-bow {
       position: relative;
       z-index: 2;
-      font-size: 52px;
-      margin-bottom: 14px;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
-      animation: emblemFloat 2.8s infinite ease-in-out;
-    }
-    @keyframes emblemFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-5px) scale(1.05); }
+      font-size: 46px;
+      margin-bottom: 12px;
     }
     .gift-wrap-cta {
       position: relative;
       z-index: 2;
-      background: rgba(34, 4, 11, 0.9);
+      background: rgba(34, 4, 11, 0.92);
       border: 1.5px solid #f7dc91;
       color: #fff4d2;
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    .gift-reveal-icon { font-size: 46px; margin-bottom: 10px; }
+    .gift-reveal-icon { font-size: 40px; margin-bottom: 8px; }
     .gift-reveal-title {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: #fdeab8;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .gift-reveal-text {
-      font-size: 15px;
-      line-height: 1.62;
+      font-size: 14.5px;
+      line-height: 1.56;
       color: #fff3dd;
     }
 
     .all-gifts-banner {
       display: none;
-      margin: 10px auto 0;
-      max-width: 360px;
-      padding: 12px 18px;
-      border-radius: 14px;
+      margin: 8px auto 0;
+      max-width: 340px;
+      padding: 10px 16px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #8b1227, #4a0612);
       border: 1.5px solid var(--gold);
       color: #fde9ae;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      animation: popIn 0.5s ease;
     }
     .all-gifts-banner.show { display: block; }
-    @keyframes popIn {
-      0% { transform: scale(0.88); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
 
     /* =============================================
        SECTION 7: GRAND CLOSING + PERSONAL STATUS POSTER
     ============================================= */
-    .closing-section { padding-bottom: 28px; }
+    .closing-section { padding-bottom: 24px; }
 
     .grand-card {
       position: relative;
-      border-radius: 26px;
-      padding: 32px 20px 28px;
+      border-radius: 22px;
+      padding: 26px 16px 22px;
       text-align: center;
       color: #fff6df;
-      background:
-        radial-gradient(circle at 50% 15%, rgba(252, 224, 130, 0.16), transparent 55%),
-        rgba(56, 6, 15, 0.78);
-      border: 2px solid var(--gold);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      animation: goldBreathe 5s ease-in-out infinite;
+      background: rgba(44, 5, 12, 0.72);
+      border: 1.8px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
     .grand-card::before {
       content: '';
       position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(252, 233, 180, 0.42);
-      border-radius: 18px;
+      inset: 8px;
+      border: 1px solid rgba(252, 233, 180, 0.36);
+      border-radius: 15px;
       pointer-events: none;
     }
-    .grand-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 14px rgba(252, 218, 120, 0.65));
-    }
+    .grand-icon { font-size: 40px; margin-bottom: 8px; }
     .grand-heading {
       font-family: 'Noto Serif Bengali', 'Playfair Display', serif;
-      font-size: clamp(24px, 6.5vw, 30px);
+      font-size: clamp(22px, 6vw, 27px);
       font-weight: 700;
       color: #fdeab8;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .grand-message {
-      font-size: 16px;
-      line-height: 1.72;
+      font-size: 15px;
+      line-height: 1.66;
       color: #faeed5;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .grand-sign {
       font-family: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
-      font-size: 21px;
+      font-size: 19.5px;
       font-weight: 700;
       color: #f7d887;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .grand-actions {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
+    }
+    .btn-fx, .btn-poster, .btn-wa {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .btn-fx {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
       border: 1.5px solid #fff0be;
       background: linear-gradient(135deg, #f9df8e 0%, #cf9829 100%);
       color: #3a050e;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
     .btn-poster {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
       border: 1.5px solid rgba(250, 224, 148, 0.85);
       background: linear-gradient(135deg, #98152c 0%, #580716 100%);
       color: #fff6dc;
-      font-family: inherit;
-      font-size: 14.8px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.38);
     }
     .btn-wa {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
       border: 1.5px solid #9df2be;
       background: linear-gradient(135deg, #25d366 0%, #128c45 100%);
       color: #ffffff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
     }
     .btn-fx:active, .btn-poster:active, .btn-wa:active { transform: scale(0.97); }
 
@@ -1364,68 +1279,61 @@
        SECTION 8: SENDER LINK MAKER (BASE URL ONLY!)
     ============================================= */
     #makerSection {
-      padding: 0 16px 46px;
+      padding: 0 14px 40px;
       text-align: center;
     }
     #makerSection.hidden-for-recipient { display: none !important; }
 
     .maker-toggle-btn {
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 18px;
+      padding: 13px 16px;
+      border-radius: 16px;
       border: 2px dashed var(--gold);
-      background: rgba(34, 4, 11, 0.78);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(34, 4, 11, 0.8);
       color: #fdeab8;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
     .maker-box {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: left;
-      background: rgba(255, 250, 240, 0.96);
+      background: rgba(255, 250, 240, 0.97);
       color: #341118;
       border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
     .maker-box.open { display: block; }
     .maker-title {
       font-family: 'Noto Serif Bengali', serif;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--crimson);
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .field-group { margin-bottom: 14px; }
+    .field-group { margin-bottom: 12px; }
     .field-label {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #341118;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .field-input, .field-select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
       border: 1.5px solid rgba(169, 122, 32, 0.65);
       background: #fffdf8;
       color: #341118;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 15px;
       outline: none;
-    }
-    .field-input:focus, .field-select:focus {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px rgba(102, 11, 27, 0.14);
     }
     .maker-error {
       display: none;
@@ -1433,63 +1341,60 @@
       background: #fef2f2;
       border: 1px solid #fecaca;
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13.5px;
+      padding: 8px 10px;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
     }
     .maker-error.show { display: block; }
     .maker-btns {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 9px;
+      margin-top: 12px;
     }
     .btn-preview {
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 11px;
+      border-radius: 11px;
       border: 1.5px solid var(--crimson);
       background: #fff5f6;
       color: var(--crimson);
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
     .btn-copy {
       width: 100%;
-      padding: 12px;
-      border-radius: 12px;
+      padding: 11px;
+      border-radius: 11px;
       border: 1.5px solid var(--gold-deep);
       background: linear-gradient(135deg, #f9e29c, #dca73a);
       color: #3a050e;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Cinema Mode Exit Pill */
     .cinema-exit-pill {
       position: fixed;
       left: 50%;
-      bottom: 24px;
+      bottom: 22px;
       transform: translateX(-50%);
       z-index: 90;
       display: none;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
       border: 1.5px solid var(--gold-light);
-      background: rgba(34, 4, 11, 0.85);
+      background: rgba(34, 4, 11, 0.88);
       color: var(--gold-light);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
       cursor: pointer;
     }
     body.cinema-mode .cinema-exit-pill { display: inline-block; }
@@ -1497,22 +1402,21 @@
     #toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
-      transform: translateX(-50%) translateY(20px);
+      bottom: 80px;
+      transform: translateX(-50%) translateY(16px);
       background: rgba(38, 4, 10, 0.94);
       color: #fff3cc;
       border: 1px solid var(--gold);
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       z-index: 100;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.3s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
       max-width: 90vw;
       text-align: center;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
     }
     #toast.show {
       opacity: 1;
@@ -1521,10 +1425,10 @@
 
     footer {
       text-align: center;
-      padding: 0 18px 34px;
-      font-size: 12.5px;
-      color: rgba(255, 240, 205, 0.82);
-      text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+      padding: 0 18px 30px;
+      font-size: 12px;
+      color: rgba(255, 240, 205, 0.85);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
     }
   </style>
 </head>
@@ -1536,9 +1440,13 @@
   <div id="bgStage" aria-hidden="true">
     <canvas id="bgFallbackCanvas"></canvas>
     <video id="heroVideo" class="bg-video" src="./hero.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
-    <video id="celebrateVideo" class="bg-video" src="./celebrate.mp4" loop muted playsinline webkit-playsinline preload="metadata"></video>
+    <!-- preload="none" so celebrate.mp4 NEVER downloads or decodes until Dec 25 or button tap! -->
+    <video id="celebrateVideo" class="bg-video" src="./celebrate.mp4" muted playsinline webkit-playsinline preload="none"></video>
     <div class="bg-vignette"></div>
   </div>
+
+  <!-- Top dark scrim for clean control readability -->
+  <div class="top-scrim" id="topScrim" aria-hidden="true"></div>
 
   <!-- Fullscreen Snow & Fireworks Canvases -->
   <canvas id="snowCanvas"></canvas>
@@ -1573,7 +1481,6 @@
     <span class="audio-muted-icon">🔇</span>
   </button>
 
-  <!-- Toast -->
   <div id="toast"></div>
 
   <!-- ==========================================
@@ -1608,11 +1515,11 @@
   </div>
 
   <!-- ==========================================
-       FLOATING ROYAL GLASS PAGES OVER 3D VIDEO
+       FLOATING OPEN GLASS CARDS OVER FULL 3D VIDEO
   =========================================== -->
   <main id="mainContent">
 
-    <!-- SECTION 2: FULL-SCREEN HERO WINDOW + GLASS GREETING -->
+    <!-- SECTION 2: 60% OPEN 3D HERO SCENE -->
     <section class="hero-section">
       <div class="hero-top-pill reveal" id="heroKicker">✦ ২৫ ডিসেম্বর ২০২৬ ✦</div>
 
@@ -1631,7 +1538,7 @@
       </div>
     </section>
 
-    <div class="section-divider">❄ ✦ ❄</div>
+    <div class="video-breather"></div>
 
     <!-- SECTION 3: SCRATCH-TO-REVEAL MAGIC FROST -->
     <section class="page-section frost-section reveal">
@@ -1652,7 +1559,7 @@
       </div>
     </section>
 
-    <div class="section-divider">🔔 ✦ 🔔</div>
+    <div class="video-breather"></div>
 
     <!-- SECTION 4: PULL-TO-REVEAL TASSEL + COUNTDOWN & DEC 25 DHAMAKA -->
     <section class="page-section scroll-section reveal">
@@ -1700,7 +1607,7 @@
       </div>
     </section>
 
-    <div class="section-divider">★ ✦ ★</div>
+    <div class="video-breather"></div>
 
     <!-- SECTION 5: SWIPEABLE 3D WISHES CAROUSEL -->
     <section class="page-section carousel-section reveal">
@@ -1746,7 +1653,7 @@
       </div>
     </section>
 
-    <div class="section-divider">🎁 ✦ 🎁</div>
+    <div class="video-breather"></div>
 
     <!-- SECTION 6: 3 INTERACTIVE UNWRAP GIFTS -->
     <section class="page-section gifts-section reveal">
@@ -1795,6 +1702,8 @@
         <div class="all-gifts-banner" id="allGiftsBanner">🎉 সব ৩টি উপহার খোলা হয়েছে! শুভ বড়দিন! 🎉</div>
       </div>
     </section>
+
+    <div class="section-divider">❄ ✦ ❄</div>
 
     <!-- SECTION 7: GRAND CLOSING CARD + ONE-TAP STATUS POSTER -->
     <section class="page-section closing-section reveal">
@@ -1901,9 +1810,7 @@
     }
 
     function vibrate(pattern) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(pattern);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
     }
 
     const TARGET_TS = new Date('2026-12-25T00:00:00+05:30').getTime();
@@ -2268,9 +2175,12 @@
     function setCinemaMode(on) {
       document.body.classList.toggle('cinema-mode', on);
       if (on) {
-        tryPlayHeroVideo();
-        if (dhamakaActive) tryPlayCelebrateVideo();
-        playBellChime(880, 0.22);
+        if (dhamakaActive) {
+          switchToCelebrateVideo();
+        } else {
+          tryPlayHeroVideo();
+        }
+        playBellChime(880, 0.2);
       }
     }
     cinemaBtn.addEventListener('click', (e) => {
@@ -2302,7 +2212,6 @@
       }
     }
 
-    // Sweet metallic sleigh-bell / glockenspiel harmonic chime
     function playBellChime(freq, dur) {
       if (isMuted) return;
       try {
@@ -2314,7 +2223,7 @@
           const gain = audioCtx.createGain();
           osc.type = idx === 0 ? 'sine' : 'triangle';
           osc.frequency.setValueAtTime(freq * mult, now);
-          const vol = idx === 0 ? 0.075 : 0.022;
+          const vol = idx === 0 ? 0.072 : 0.02;
           gain.gain.setValueAtTime(0.001, now);
           gain.gain.linearRampToValueAtTime(vol, now + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0006, now + dur);
@@ -2329,7 +2238,7 @@
     function playSleighBellCascade() {
       if (isMuted) return;
       [659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
-        setTimeout(() => playBellChime(f, 0.34), idx * 65);
+        setTimeout(() => playBellChime(f, 0.32), idx * 65);
       });
     }
 
@@ -2339,7 +2248,7 @@
         ensureAudioCtx();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        const bufSize = Math.floor(audioCtx.sampleRate * 0.14);
+        const bufSize = Math.floor(audioCtx.sampleRate * 0.13);
         const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
         const data = buf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) {
@@ -2351,8 +2260,8 @@
         filt.type = 'bandpass';
         filt.frequency.value = 1150;
         const g = audioCtx.createGain();
-        g.gain.setValueAtTime(0.09, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        g.gain.setValueAtTime(0.085, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
         src.connect(filt);
         filt.connect(g);
         g.connect(audioCtx.destination);
@@ -2399,7 +2308,7 @@
 
     audioFab.addEventListener('click', (e) => {
       e.stopPropagation();
-      vibrate(18);
+      vibrate(15);
       isMuted = !isMuted;
       if (isMuted) {
         bgMusic.pause();
@@ -2416,17 +2325,23 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (musicStarted && !isMuted) bgMusic.pause();
+        heroVideo.pause();
+        celebrateVideo.pause();
       } else {
         if (musicStarted && !isMuted) bgMusic.play().catch(() => {});
         if (bookOpened) {
-          tryPlayHeroVideo();
-          if (dhamakaActive) tryPlayCelebrateVideo();
+          if (dhamakaActive) {
+            switchToCelebrateVideo();
+          } else {
+            tryPlayHeroVideo();
+          }
         }
       }
     });
 
     // =============================================
-    // 3. FULL-SCREEN 3D VIDEOS (hero.mp4 + celebrate.mp4)
+    // 3. SINGLE-DECODER ZERO-LAG 3D VIDEO SWITCHER
+    //    (Never runs both MP4s together + zero 0s flash!)
     // =============================================
     const heroVideo = document.getElementById('heroVideo');
     const celebrateVideo = document.getElementById('celebrateVideo');
@@ -2435,59 +2350,89 @@
     let heroReady = false;
     let dhamakaActive = false;
     let celebrateStartOffset = 0;
+    let celebrateMetaLoaded = false;
 
     function markHeroReady() {
       heroReady = true;
-      heroVideo.classList.add('ready');
+      if (!dhamakaActive) heroVideo.classList.add('ready');
     }
     heroVideo.addEventListener('playing', markHeroReady);
     heroVideo.addEventListener('canplay', () => {
-      if (bookOpened && heroVideo.paused) tryPlayHeroVideo();
+      if (bookOpened && !dhamakaActive && heroVideo.paused) tryPlayHeroVideo();
     });
 
     function tryPlayHeroVideo() {
-      if (!heroVideo) return;
+      if (!heroVideo || dhamakaActive) return;
       heroVideo.muted = true;
-      const vp = heroVideo.play();
-      if (vp && typeof vp.then === 'function') {
-        vp.then(markHeroReady).catch(() => {});
-      }
+      heroVideo.play().then(markHeroReady).catch(() => {});
+    }
+
+    function revealCelebrateWhenPositioned() {
+      if (!dhamakaActive) return;
+      celebrateVideo.play().then(() => {
+        // Pause heroVideo once celebrateVideo actually paints so only 1 GPU decoder runs!
+        celebrateVideo.classList.add('active');
+        heroVideo.classList.remove('ready');
+        setTimeout(() => { if (dhamakaActive) heroVideo.pause(); }, 350);
+      }).catch(() => {});
     }
 
     celebrateVideo.addEventListener('loadedmetadata', () => {
-      if (celebrateVideo.duration && celebrateVideo.duration >= 15) {
-        celebrateStartOffset = 10;
-      } else {
-        celebrateStartOffset = 0;
+      celebrateMetaLoaded = true;
+      celebrateStartOffset = (celebrateVideo.duration && celebrateVideo.duration >= 15) ? 10.15 : 0;
+      if (dhamakaActive) {
+        if (celebrateStartOffset > 0) {
+          try { celebrateVideo.currentTime = celebrateStartOffset; } catch (e) { revealCelebrateWhenPositioned(); }
+        } else {
+          revealCelebrateWhenPositioned();
+        }
       }
     });
+
+    celebrateVideo.addEventListener('seeked', () => {
+      if (dhamakaActive) revealCelebrateWhenPositioned();
+    });
+
+    // Seamless manual loop strictly inside the finale segment (no flash back to 0s moon scene!)
     celebrateVideo.addEventListener('timeupdate', () => {
-      if (celebrateStartOffset > 0 && celebrateVideo.currentTime < celebrateStartOffset - 0.5 && dhamakaActive) {
+      if (!dhamakaActive || !celebrateVideo.duration) return;
+      if (celebrateStartOffset > 0 && celebrateVideo.currentTime >= celebrateVideo.duration - 0.35) {
         try { celebrateVideo.currentTime = celebrateStartOffset; } catch (e) {}
       }
     });
 
-    function tryPlayCelebrateVideo() {
+    celebrateVideo.addEventListener('ended', () => {
+      if (!dhamakaActive) return;
+      try { celebrateVideo.currentTime = celebrateStartOffset; } catch (e) {}
+      celebrateVideo.play().catch(() => {});
+    });
+
+    function switchToCelebrateVideo() {
       if (!celebrateVideo) return;
       celebrateVideo.muted = true;
-      if (celebrateStartOffset > 0 && celebrateVideo.currentTime < celebrateStartOffset) {
-        try { celebrateVideo.currentTime = celebrateStartOffset; } catch (e) {}
+      if (celebrateVideo.preload === 'none') {
+        celebrateVideo.preload = 'auto';
+        celebrateVideo.load();
       }
-      const cp = celebrateVideo.play();
-      if (cp && typeof cp.then === 'function') {
-        cp.then(() => {
-          celebrateVideo.classList.add('active');
-        }).catch(() => {});
+      if (celebrateMetaLoaded) {
+        if (celebrateStartOffset > 0 && celebrateVideo.currentTime < celebrateStartOffset - 0.2) {
+          try { celebrateVideo.currentTime = celebrateStartOffset; } catch (e) { revealCelebrateWhenPositioned(); }
+        } else {
+          revealCelebrateWhenPositioned();
+        }
+      } else {
+        // Keep hero visible cleanly while celebrate.mp4 loads metadata & seeks
+        celebrateVideo.play().catch(() => {});
       }
     }
 
     let sw = window.innerWidth, sh = window.innerHeight;
-    const bgStars = Array.from({length: 65}, () => ({
-      x: Math.random(), y: Math.random() * 0.72, r: 0.8 + Math.random() * 1.8, tw: Math.random() * 6.28
+    const bgStars = Array.from({length: 40}, () => ({
+      x: Math.random(), y: Math.random() * 0.72, r: 0.8 + Math.random() * 1.6, tw: Math.random() * 6.28
     }));
 
     function drawFallbackSky(t) {
-      if (heroReady) return;
+      if (heroReady || celebrateVideo.classList.contains('active')) return;
       const g = bctx.createLinearGradient(0, 0, 0, sh);
       g.addColorStop(0, '#070f24');
       g.addColorStop(0.55, '#132648');
@@ -2496,7 +2441,7 @@
       bctx.fillRect(0, 0, sw, sh);
 
       bgStars.forEach(s => {
-        const al = 0.4 + 0.6 * Math.sin(t * 0.0025 + s.tw);
+        const al = 0.4 + 0.6 * Math.sin(t * 0.002 + s.tw);
         bctx.fillStyle = `rgba(255, 245, 200, ${al})`;
         bctx.beginPath();
         bctx.arc(s.x * sw, s.y * sh, s.r, 0, Math.PI * 2);
@@ -2506,7 +2451,7 @@
     }
 
     // =============================================
-    // 4. SCRATCH-TO-REVEAL MAGIC FROST ENGINE
+    // 4. SCRATCH-TO-REVEAL MAGIC FROST
     // =============================================
     const frostCanvas = document.getElementById('frostCanvas');
     const frCtx = frostCanvas.getContext('2d');
@@ -2517,30 +2462,28 @@
 
     function drawFrostCover() {
       const rect = frostCanvas.getBoundingClientRect();
-      const w = Math.max(260, Math.round(rect.width || 330));
-      const h = Math.max(180, Math.round(rect.height || 210));
+      const w = Math.max(260, Math.round(rect.width || 320));
+      const h = Math.max(160, Math.round(rect.height || 184));
       frostCanvas.width = w;
       frostCanvas.height = h;
 
       frCtx.globalCompositeOperation = 'source-over';
       const grad = frCtx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, '#dbeafe');
-      grad.addColorStop(0.45, '#bfdbfe');
+      grad.addColorStop(0.5, '#bfdbfe');
       grad.addColorStop(1, '#e0f2fe');
       frCtx.fillStyle = grad;
       frCtx.fillRect(0, 0, w, h);
 
-      // Crystalline icy sparkles
-      for (let i = 0; i < 80; i++) {
-        frCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.65)' : 'rgba(147,197,253,0.45)';
+      for (let i = 0; i < 48; i++) {
+        frCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.68)' : 'rgba(147,197,253,0.45)';
         frCtx.beginPath();
-        frCtx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 3.5, 0, Math.PI * 2);
+        frCtx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 0, Math.PI * 2);
         frCtx.fill();
       }
 
-      // Prompt text on the frost
       frCtx.fillStyle = '#1e3a5f';
-      frCtx.font = '700 18px "Hind Siliguri", sans-serif';
+      frCtx.font = '700 17px "Hind Siliguri", sans-serif';
       frCtx.textAlign = 'center';
       frCtx.textBaseline = 'middle';
       frCtx.fillText(getPack().frostOverlay, w / 2, h / 2);
@@ -2551,9 +2494,9 @@
       frostRevealed = true;
       frostCanvas.classList.add('cleared');
       frostQuickBtn.classList.add('done');
-      vibrate([30, 40, 50]);
+      vibrate([25, 35, 45]);
       playSleighBellCascade();
-      spawnBurst(cx || sw / 2, cy || sh * 0.45, 48);
+      spawnBurst(cx || sw / 2, cy || sh * 0.45, 36);
     }
 
     function scratchAt(clientX, clientY) {
@@ -2568,13 +2511,8 @@
       frCtx.fill();
 
       frostStrokes++;
-      if (frostStrokes % 6 === 0) {
-        spawnBurst(clientX, clientY, 6);
-        vibrate(10);
-      }
-      if (frostStrokes >= 24) {
-        finishFrostReveal(clientX, clientY);
-      }
+      if (frostStrokes % 8 === 0) spawnBurst(clientX, clientY, 5);
+      if (frostStrokes >= 20) finishFrostReveal(clientX, clientY);
     }
 
     frostCanvas.addEventListener('pointerdown', (e) => {
@@ -2601,25 +2539,33 @@
     const bookOverlay = document.getElementById('bookOverlay');
     const bookStage = document.getElementById('bookStage');
     const fairyLights = document.getElementById('fairyLights');
+    const topScrim = document.getElementById('topScrim');
     let bookOpened = false;
 
     function openBook() {
       if (bookOpened) return;
       bookOpened = true;
-      vibrate([25, 35, 45]);
+      vibrate([20, 30, 40]);
       ensureAudioCtx();
       playSleighBellCascade();
       startMusic();
-      tryPlayHeroVideo();
+
+      if (isChristmasArrived()) {
+        dhamakaActive = true;
+        switchToCelebrateVideo();
+      } else {
+        tryPlayHeroVideo();
+      }
 
       bookStage.classList.add('flipping');
       const rect = bookStage.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 54);
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
 
       setTimeout(() => {
         bookOverlay.classList.add('opened');
         document.body.classList.remove('book-locked');
         fairyLights.classList.add('visible');
+        topScrim.classList.add('visible');
         cinemaBtn.classList.add('visible');
         drawFrostCover();
         triggerVisibleReveals();
@@ -2627,7 +2573,7 @@
         if (isChristmasArrived()) {
           activateDhamaka(true);
         }
-      }, 650);
+      }, 600);
     }
 
     bookStage.addEventListener('click', (e) => { e.stopPropagation(); openBook(); });
@@ -2646,7 +2592,7 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     revealEls.forEach(el => io.observe(el));
 
     function triggerVisibleReveals() {
@@ -2657,7 +2603,7 @@
     }
 
     // =============================================
-    // 7. TASSEL, COUNTDOWN & DEC 25 DHAMAKA ENGINE
+    // 7. TASSEL, COUNTDOWN & DEC 25 DHAMAKA
     // =============================================
     const tasselZone = document.getElementById('tasselZone');
     const scrollPaper = document.getElementById('scrollPaper');
@@ -2671,11 +2617,11 @@
     function unrollScroll(clientX, clientY) {
       if (tasselOpened) return;
       tasselOpened = true;
-      vibrate([20, 30, 35]);
+      vibrate([20, 30]);
       playSleighBellCascade();
       scrollPaper.classList.add('unrolled');
       tasselZone.classList.add('hidden-after');
-      spawnBurst(clientX || sw / 2, clientY || sh * 0.45, 50);
+      spawnBurst(clientX || sw / 2, clientY || sh * 0.45, 38);
     }
 
     function activateDhamaka(isAuto) {
@@ -2683,10 +2629,10 @@
       unrollScroll();
       dhamakaBanner.classList.add('active');
       document.getElementById('openDhamakaBtn').style.display = 'none';
-      tryPlayCelebrateVideo();
-      vibrate([35, 45, 55, 45, 70]);
+      switchToCelebrateVideo();
+      vibrate([30, 40, 50]);
       playSleighBellCascade();
-      launchFireworksShow(10);
+      launchFireworksShow(7);
       if (!isAuto) {
         showToast(currentLang === 'bn' ? '🎆 ফুল-স্ক্রিন ৩ডি ধামাকা চালু হয়েছে!' : '🎆 Full-screen 3D celebration activated!');
       }
@@ -2699,16 +2645,16 @@
 
     document.getElementById('dhamakaSparkBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      vibrate([25, 35, 45]);
-      tryPlayCelebrateVideo();
+      vibrate([20, 35]);
+      switchToCelebrateVideo();
       playSleighBellCascade();
-      launchFireworksShow(9);
+      launchFireworksShow(7);
     });
 
     document.getElementById('dhamakaCinemaBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       setCinemaMode(true);
-      launchFireworksShow(7);
+      launchFireworksShow(6);
     });
 
     tasselZone.addEventListener('pointerdown', (e) => {
@@ -2720,9 +2666,9 @@
     });
     tasselZone.addEventListener('pointermove', (e) => {
       if (!isDraggingTassel || tasselOpened) return;
-      dragDelta = Math.max(0, Math.min(72, e.clientY - dragStartY));
+      dragDelta = Math.max(0, Math.min(64, e.clientY - dragStartY));
       tasselZone.style.transform = `translateY(${dragDelta}px)`;
-      if (dragDelta > 42) {
+      if (dragDelta > 38) {
         isDraggingTassel = false;
         tasselZone.style.transform = '';
         unrollScroll(e.clientX, e.clientY);
@@ -2756,9 +2702,9 @@
           dhamakaBanner.classList.add('active');
           applyTexts();
           if (bookOpened) {
-            tryPlayCelebrateVideo();
+            switchToCelebrateVideo();
             playSleighBellCascade();
-            launchFireworksShow(10);
+            launchFireworksShow(8);
           }
         }
         return;
@@ -2785,8 +2731,8 @@
 
     document.getElementById('calBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      vibrate(20);
-      playBellChime(784, 0.22);
+      vibrate(15);
+      playBellChime(784, 0.2);
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -2833,8 +2779,8 @@
 
     function stepCard(dir) {
       activeCard = (activeCard + dir + cards.length) % cards.length;
-      vibrate(14);
-      playBellChime(dir > 0 ? 740 : 622, 0.18);
+      vibrate(12);
+      playBellChime(dir > 0 ? 740 : 622, 0.16);
       renderDeck();
     }
 
@@ -2850,7 +2796,7 @@
     deckWrapper.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         stepCard(dx < 0 ? 1 : -1);
       }
     }, { passive: true });
@@ -2865,20 +2811,20 @@
       card.addEventListener('click', (e) => {
         e.stopPropagation();
         if (unwrappedSet.has(idx)) {
-          vibrate(15);
-          playBellChime(880, 0.16);
-          spawnBurst(e.clientX, e.clientY, 20);
+          vibrate(12);
+          playBellChime(880, 0.14);
+          spawnBurst(e.clientX, e.clientY, 16);
           return;
         }
         unwrappedSet.add(idx);
         card.classList.add('unwrapped');
-        vibrate([25, 30, 45]);
+        vibrate([20, 25, 35]);
         playSleighBellCascade();
-        spawnBurst(e.clientX, e.clientY, 40);
+        spawnBurst(e.clientX, e.clientY, 32);
 
         if (unwrappedSet.size === 3) {
           document.getElementById('allGiftsBanner').classList.add('show');
-          setTimeout(() => launchFireworksShow(7), 260);
+          setTimeout(() => launchFireworksShow(6), 240);
         }
       });
     });
@@ -2906,14 +2852,13 @@
 
     function generateStatusPoster() {
       try {
-        vibrate([20, 30, 40]);
+        vibrate([20, 30]);
         playSleighBellCascade();
         const c = document.createElement('canvas');
         c.width = 1080;
         c.height = 1920;
         const ctx = c.getContext('2d');
 
-        // Deep Royal Velvet Gradient
         const bg = ctx.createRadialGradient(540, 620, 120, 540, 960, 1180);
         bg.addColorStop(0, '#7d1024');
         bg.addColorStop(0.55, '#3f0510');
@@ -2921,18 +2866,13 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, 1080, 1920);
 
-        // Soft golden bokeh stars
-        for (let i = 0; i < 90; i++) {
-          const sx = Math.random() * 1080;
-          const sy = Math.random() * 1920;
-          const sr = 2 + Math.random() * 7;
+        for (let i = 0; i < 80; i++) {
           ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 224, 130, 0.35)' : 'rgba(255, 255, 255, 0.25)';
           ctx.beginPath();
-          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.arc(Math.random() * 1080, Math.random() * 1920, 2 + Math.random() * 6, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Double Gold Frame
         ctx.strokeStyle = '#e5be5c';
         ctx.lineWidth = 6;
         ctx.strokeRect(48, 48, 984, 1824);
@@ -2940,13 +2880,11 @@
         ctx.lineWidth = 2;
         ctx.strokeRect(68, 68, 944, 1784);
 
-        // Top Pill
         ctx.fillStyle = '#f8e09b';
         ctx.font = '700 32px "Hind Siliguri", Georgia, serif';
         ctx.textAlign = 'center';
         ctx.fillText('✦  ২৫ ডিসেম্বর ২০২৬  ✦', 540, 165);
 
-        // Main Title
         ctx.fillStyle = '#fdeab8';
         ctx.font = '700 84px "Noto Serif Bengali", Georgia, serif';
         ctx.fillText(currentLang === 'bn' ? 'শুভ বড়দিন' : 'Merry Christmas', 540, 290);
@@ -2954,7 +2892,6 @@
         ctx.font = '600 38px Georgia, serif';
         ctx.fillText('MERRY CHRISTMAS 2026', 540, 355);
 
-        // Embed the 3D preview.jpg poster inside a gold frame!
         const posterImg = document.getElementById('coverPosterImg');
         if (posterImg && posterImg.complete && posterImg.naturalWidth > 0) {
           ctx.fillStyle = '#e2b857';
@@ -2962,12 +2899,10 @@
           ctx.drawImage(posterImg, 112, 432, 856, 484);
         }
 
-        // Recipient Name in glowing gold
         ctx.fillStyle = '#ffd86b';
         ctx.font = '700 64px "Noto Serif Bengali", Georgia, serif';
         ctx.fillText(getRecipientDisplay(), 540, 1065);
 
-        // Divider
         const divG = ctx.createLinearGradient(220, 0, 860, 0);
         divG.addColorStop(0, 'transparent');
         divG.addColorStop(0.5, '#f2cf74');
@@ -2979,17 +2914,14 @@
         ctx.lineTo(860, 1120);
         ctx.stroke();
 
-        // Heartfelt Message
         ctx.fillStyle = '#fff5e0';
         ctx.font = '500 40px "Hind Siliguri", Georgia, serif';
         wrapCanvasText(ctx, getPack().heroSub, 540, 1215, 840, 64);
 
-        // Signature
         ctx.fillStyle = '#f8df93';
         ctx.font = '700 46px "Noto Serif Bengali", Georgia, serif';
         ctx.fillText(getSignatureDisplay(), 540, 1610);
 
-        // Bottom Festive Footer
         ctx.fillStyle = 'rgba(255, 240, 200, 0.72)';
         ctx.font = '600 28px "Hind Siliguri", sans-serif';
         ctx.fillText('🎄  Peace • Joy • Warm Wishes  ✨', 540, 1785);
@@ -3013,7 +2945,7 @@
     });
 
     // =============================================
-    // 11. AMBIENT SNOW + FIREWORKS + TOUCH STARLIGHT
+    // 11. LIGHTWEIGHT SNOW + FIREWORKS (LAG-FREE!)
     // =============================================
     const snowCanvas = document.getElementById('snowCanvas');
     const sctx = snowCanvas.getContext('2d');
@@ -3036,28 +2968,31 @@
     window.addEventListener('resize', () => sizeFullCanvases(false));
     window.addEventListener('orientationchange', () => setTimeout(() => sizeFullCanvases(true), 200));
 
-    const snowFlakes = Array.from({length: 52}, () => ({
+    // Lighter particle count because the 3D videos already contain rich snow & sparkles
+    const snowFlakes = Array.from({length: 24}, () => ({
       x: Math.random() * sw,
       y: Math.random() * sh,
-      r: 1.2 + Math.random() * 2.5,
-      vy: 0.45 + Math.random() * 1.05,
-      vx: (Math.random() - 0.5) * 0.4,
-      gold: Math.random() < 0.38
+      r: 1.2 + Math.random() * 2.2,
+      vy: 0.45 + Math.random() * 0.9,
+      vx: (Math.random() - 0.5) * 0.35,
+      gold: Math.random() < 0.42
     }));
 
     function animateSnow() {
-      sctx.clearRect(0, 0, sw, sh);
-      for (let i = 0; i < snowFlakes.length; i++) {
-        const f = snowFlakes[i];
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
-        if (f.y > sh + 6) { f.y = -6; f.x = Math.random() * sw; }
-        if (f.x > sw + 6) f.x = -6;
-        if (f.x < -6) f.x = sw + 6;
-        sctx.fillStyle = f.gold ? 'rgba(252, 224, 130, 0.82)' : 'rgba(255, 255, 255, 0.78)';
-        sctx.beginPath();
-        sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        sctx.fill();
+      if (!document.hidden) {
+        sctx.clearRect(0, 0, sw, sh);
+        for (let i = 0; i < snowFlakes.length; i++) {
+          const f = snowFlakes[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.2;
+          if (f.y > sh + 6) { f.y = -6; f.x = Math.random() * sw; }
+          if (f.x > sw + 6) f.x = -6;
+          if (f.x < -6) f.x = sw + 6;
+          sctx.fillStyle = f.gold ? 'rgba(252, 224, 130, 0.78)' : 'rgba(255, 255, 255, 0.72)';
+          sctx.beginPath();
+          sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sctx.fill();
+        }
       }
       requestAnimationFrame(animateSnow);
     }
@@ -3068,17 +3003,18 @@
     let fxRunning = false;
 
     function spawnBurst(x, y, count) {
+      if (particles.length > 160) count = Math.min(count, 16);
       for (let i = 0; i < count; i++) {
         const ang = Math.random() * Math.PI * 2;
-        const spd = 1.4 + Math.random() * 5.2;
+        const spd = 1.4 + Math.random() * 4.8;
         particles.push({
           x, y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 1.1,
-          r: 1.8 + Math.random() * 3.2,
+          vy: Math.sin(ang) * spd - 1,
+          r: 1.8 + Math.random() * 2.8,
           color: FX_COLORS[i % FX_COLORS.length],
           life: 1,
-          decay: 0.014 + Math.random() * 0.015
+          decay: 0.018 + Math.random() * 0.016
         });
       }
       if (!fxRunning) {
@@ -3093,8 +3029,8 @@
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.085;
-        p.vx *= 0.985;
+        p.vy += 0.09;
+        p.vx *= 0.982;
         p.life -= p.decay;
         if (p.life <= 0) { particles.splice(i, 1); continue; }
         fctx.globalAlpha = Math.max(0, p.life);
@@ -3115,31 +3051,31 @@
       for (let b = 0; b < bursts; b++) {
         setTimeout(() => {
           const rx = sw * (0.16 + Math.random() * 0.68);
-          const ry = sh * (0.14 + Math.random() * 0.44);
-          spawnBurst(rx, ry, 44);
+          const ry = sh * (0.14 + Math.random() * 0.42);
+          spawnBurst(rx, ry, 30);
           playFireworkPop();
-        }, b * 250);
+        }, b * 240);
       }
     }
 
     document.addEventListener('click', (e) => {
       if (!bookOpened) return;
       if (e.target.closest('input, select, textarea, #frostCanvas')) return;
-      spawnBurst(e.clientX, e.clientY, 16);
-      if (heroVideo.paused) tryPlayHeroVideo();
+      spawnBurst(e.clientX, e.clientY, 12);
+      if (!dhamakaActive && heroVideo.paused) tryPlayHeroVideo();
     });
 
     document.getElementById('launchFxBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      vibrate([25, 40, 50]);
+      vibrate([20, 35]);
       playSleighBellCascade();
-      launchFireworksShow(9);
+      launchFireworksShow(7);
     });
 
     document.getElementById('shareWaBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      vibrate(18);
-      playBellChime(740, 0.18);
+      vibrate(15);
+      playBellChime(740, 0.16);
       let msg = '';
       if (isPersonalized) {
         msg = currentLang === 'bn'
@@ -3155,7 +3091,7 @@
     });
 
     // =============================================
-    // 12. SENDER PERSONALIZED LINK MAKER (BASE URL)
+    // 12. SENDER PERSONALIZED LINK MAKER
     // =============================================
     const makerToggleBtn = document.getElementById('makerToggleBtn');
     const makerBox = document.getElementById('makerBox');
@@ -3167,8 +3103,8 @@
     if (makerToggleBtn) {
       makerToggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        vibrate(15);
-        playBellChime(620, 0.16);
+        vibrate(12);
+        playBellChime(620, 0.15);
         makerBox.classList.toggle('open');
         if (makerBox.classList.contains('open')) {
           setTimeout(() => makerBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
@@ -3254,10 +3190,9 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
-    // Initialize UI
     applyTexts();
     renderDeck();
   })();
